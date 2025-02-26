@@ -2,7 +2,8 @@ INSERT INTO players(
                     player_name
 ) VALUES ('Daan'),
          ('Alexandra'),
-         ('Shaheer');
+         ('Shaheer'),
+         ('Deniss');
 INSERT INTO game_sessions(
                         game_status, duration, player_id, winner)
 VALUES (FALSE,3647,1,1),
@@ -33,4 +34,5 @@ INSERT INTO turns(
          (2,7),
          (3,5),
          (3,3);
+
 SELECT * FROM players;
