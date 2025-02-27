@@ -27,7 +27,7 @@ public class LudusRomanusLoginView extends BorderPane {
 
         players = new ComboBox<>();
         ObservableList<String> playersList = FXCollections.observableArrayList(
-                "Shaheer", "Alexandra", "Daan"
+                "Shaheer", "Alexandra", "Daan","Deniss"
         );
         players.setItems(playersList);
         players.getSelectionModel().select(0);
