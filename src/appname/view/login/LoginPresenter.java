@@ -5,7 +5,7 @@ import appname.model.ModelName;
 import appname.view.board.BoardPresenter;
 import appname.view.board.LudusRomanusBoardView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
-import appname.view.mainmenu.MenuPresentor;
+import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -60,7 +60,7 @@ public class LoginPresenter {
                     "-fx-background-repeat: no-repeat;");
 
             ModelName model = new ModelName();
-            new MenuPresentor(model, view, stage);
+            new MenuPresenter(model, view, stage);
 
             Scene scene = new Scene(view);
 
