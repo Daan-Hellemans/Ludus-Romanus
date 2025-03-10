@@ -1,7 +1,11 @@
 package appname.view.leaderboard;
 
 import javafx.geometry.Insets;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.control.*;
 
 import java.awt.*;
 
@@ -30,9 +34,8 @@ public class LudusRomanusLeaderboardView extends BorderPane {
 
     }
     private void layoutNodes() {
-        final javafx.scene.control.Menu fileMenu = new javafx.scene.control.Menu("File");
-        final javafx.scene.control.Menu fileMenu2 = new javafx.scene.control.Menu("File");
-        final javafx.scene.control.MenuBar menuBar = new javafx.scene.control.MenuBar(fileMenu, fileMenu2);
+        final Menu fileMenu = new Menu("Filter",null,playerName,wins,losses,winRate,averageMoveCount,averageTurnDuration);
+        final MenuBar menuBar = new MenuBar(fileMenu);
         setTop(menuBar);
         BorderPane.setMargin(menuBar,
                 new Insets(0.0, 0.0, 100.0, 0.0));
