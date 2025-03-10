@@ -1,7 +1,9 @@
 package appname.view.mainmenu;
 import appname.model.LoginModel;
 import appname.model.ModelName;
-import appname.view.rules.LudusRomanusRules;
+import appname.view.leaderboard.LeaderboardPresenter;
+import appname.view.leaderboard.LudusRomanusLeaderboardView;
+import appname.view.rules.LudusRomanusRulesView;
 import appname.view.rules.RulesPresenter;
 import appname.view.login.LoginPresenter;
 import appname.view.login.LudusRomanusLoginView;
@@ -39,6 +41,8 @@ public class MenuPresenter {
             view.getPlayButton().setOnAction(event -> switchToGameScene());
 
             view.getRulesButton().setOnAction(event -> switchToRulesScene());
+
+            view.getLeaderboardButton().setOnAction(event -> switchToLeaderBoardScene());
         }
     }
     private void updateView() {
@@ -64,7 +68,7 @@ public class MenuPresenter {
         stage.show();
     }
     private void switchToRulesScene() {
-        LudusRomanusRules rules = new LudusRomanusRules();
+        LudusRomanusRulesView rules = new LudusRomanusRulesView();
         rules.setStyle("-fx-background-image: url('/rules.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
@@ -76,6 +80,23 @@ public class MenuPresenter {
         stage.setFullScreen(true);
         stage.setTitle("LUDUS ROMANUS RULES");
         stage.show();
+
+
+    }
+    private void switchToLeaderBoardScene() {
+        LudusRomanusLeaderboardView leaderboard = new LudusRomanusLeaderboardView();
+        leaderboard.setStyle("-fx-background-image: url('/Image.jpg');" +
+        "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+        ModelName model3 = new ModelName();
+        new LeaderboardPresenter(model3,stage);
+        Scene scene3 = new Scene(leaderboard);
+        stage.setScene(scene3);
+        stage.setFullScreen(true);
+        stage.setTitle("LUDUS ROMANUS LEADERBOARD");
+        stage.show();
+
 
 
     }

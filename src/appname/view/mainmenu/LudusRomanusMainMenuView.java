@@ -34,4 +34,7 @@ public class LudusRomanusMainMenuView extends BorderPane {
     public Button getRulesButton() {
         return button3;
     }
+    public Button getLeaderboardButton() {
+        return button4;
+    }
 }

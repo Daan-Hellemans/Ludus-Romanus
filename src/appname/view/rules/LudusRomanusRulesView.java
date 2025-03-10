@@ -4,10 +4,10 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 
-public class LudusRomanusRules extends BorderPane {
+public class LudusRomanusRulesView extends BorderPane {
     private Button back;
 
-    public LudusRomanusRules() {
+    public LudusRomanusRulesView() {
         initialiseNodes();
         layoutNodes();
     }

@@ -8,11 +8,11 @@ import javafx.stage.Stage;
 
 public class RulesPresenter {
     private final ModelName model;
-    private final LudusRomanusRules rulesview;
+    private final LudusRomanusRulesView rulesview;
     private final Stage stage;
 
     public RulesPresenter(
-            ModelName model, LudusRomanusRules rulesview, Stage stage
+            ModelName model, LudusRomanusRulesView rulesview, Stage stage
     ) {
         this.model = model;
         this.stage = stage;
