@@ -2,19 +2,19 @@ package appname.view.mainmenu;
 import appname.model.LoginModel;
 import appname.model.ModelName;
 import appname.view.rules.LudusRomanusRules;
-import appname.view.rules.RulesPresentor;
+import appname.view.rules.RulesPresenter;
 import appname.view.login.LoginPresenter;
 import appname.view.login.LudusRomanusLoginView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class MenuPresentor {
+public class MenuPresenter {
     private final  ModelName model;
     private final LudusRomanusMainMenuView view;
     private final LudusRomanusLoginView loginView;
     private final Stage stage;
 
-    public MenuPresentor(
+    public MenuPresenter(
             ModelName model, LudusRomanusMainMenuView view, Stage stage) {
         this.model = model;
         this.view = view;
@@ -23,7 +23,7 @@ public class MenuPresentor {
         addEventHandlers();
         updateView();
     }
-    public MenuPresentor(
+    public MenuPresenter(
             ModelName model, LudusRomanusLoginView loginView, Stage stage
     ){
         this.model = model;
@@ -70,7 +70,7 @@ public class MenuPresentor {
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
         ModelName model3 = new ModelName();
-        new RulesPresentor(model3, rules,stage);
+        new RulesPresenter(model3, rules,stage);
         Scene scene3 = new Scene(rules);
         stage.setScene(scene3);
         stage.setFullScreen(true);

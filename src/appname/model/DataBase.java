@@ -38,5 +38,10 @@ public class DataBase {
         }
     }
 
+    public void endScreen(int game_id){
+
+
+    }
+
 
 }
