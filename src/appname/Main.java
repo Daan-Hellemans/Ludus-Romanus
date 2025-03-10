@@ -2,7 +2,7 @@ package appname;
 
 import appname.model.ModelName;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
-import appname.view.mainmenu.MenuPresentor;
+import appname.view.mainmenu.MenuPresenter;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -23,7 +23,7 @@ public class Main extends Application {
                 "-fx-background-repeat: no-repeat;");
 
         ModelName model = new ModelName();
-        new MenuPresentor(model, view, primaryStage);
+        new MenuPresenter(model, view, primaryStage);
 
         Scene scene = new Scene(view);
 
