@@ -12,7 +12,7 @@ public class LudusRomanusLoginView extends BorderPane {
     private TextField name;
     private Label label;
     private ComboBox<String> players;
-    private Button loginButton;
+    private Button loginButton, backButton;
     private LoginPresenter presenter;
 
     public LudusRomanusLoginView() {
@@ -27,7 +27,7 @@ public class LudusRomanusLoginView extends BorderPane {
 
         players = new ComboBox<>();
         ObservableList<String> playersList = FXCollections.observableArrayList(
-                "Shaheer", "Alexandra", "Daan"
+                "Denis", "Shaheer", "Alexandra", "Daan"
         );
         players.setItems(playersList);
         players.getSelectionModel().select(0);
@@ -38,10 +38,13 @@ public class LudusRomanusLoginView extends BorderPane {
                 presenter.onLoginButtonClicked(name.getText(), players.getValue());
             }
         });
+
+        backButton = new Button("Back");
+
     }
 
     private void layoutNodes() {
-        VBox formLayout = new VBox(10, label, name, players, loginButton);
+        VBox formLayout = new VBox(10, label, name, players, loginButton, backButton);
         formLayout.setAlignment(Pos.CENTER);
         formLayout.setPadding(new Insets(20));
 
@@ -55,5 +58,9 @@ public class LudusRomanusLoginView extends BorderPane {
     public void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
         alert.showAndWait();
+    }
+
+    public Button getBackButton() {
+        return backButton;
     }
 }

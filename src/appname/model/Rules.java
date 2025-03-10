@@ -5,6 +5,10 @@ public class Rules {
 
     public static boolean checkValidMove(Placement place){
         // if not valid return false and ask for another move
+        // if () {
+
+        // }
+
         return true;
 
     }
