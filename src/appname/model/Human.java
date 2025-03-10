@@ -5,6 +5,7 @@ public class Human extends Player{
     private int playerID;
 
     public Human(String playerName, int playerID) {
+        super("How to get input name?");
         this.playerName = playerName;
         this.playerID = playerID;
     }

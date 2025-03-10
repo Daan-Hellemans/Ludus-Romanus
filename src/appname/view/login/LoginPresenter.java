@@ -4,6 +4,8 @@ import appname.model.LoginModel;
 import appname.model.ModelName;
 import appname.view.board.BoardPresenter;
 import appname.view.board.LudusRomanusBoardView;
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresentor;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -17,6 +19,8 @@ public class LoginPresenter {
         this.view = view;
         this.view.setPresenter(this);
         this.stage = stage;
+
+        handleBackButton();
     }
 
     public void onLoginButtonClicked(String username, String selectedPlayer) {
@@ -44,5 +48,28 @@ public class LoginPresenter {
         stage.setFullScreen(true);
         stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
+    }
+
+    public void handleBackButton() {
+        view.getBackButton().setOnAction(e -> {
+            LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
+
+            view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
+                    "-fx-background-size: 100% 100%;" +
+                    "-fx-background-position: center center;" +
+                    "-fx-background-repeat: no-repeat;");
+
+            ModelName model = new ModelName();
+            new MenuPresentor(model, view, stage);
+
+            Scene scene = new Scene(view);
+
+            stage.setScene(scene);
+            stage.setFullScreen(true);
+            stage.setTitle("LUDUS ROMANUS");
+            stage.show();
+
+
+        });
     }
 }
