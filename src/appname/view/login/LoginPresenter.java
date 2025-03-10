@@ -2,7 +2,7 @@ package appname.view.login;
 
 import appname.model.LoginModel;
 import appname.model.ModelName;
-import appname.view.board.BoardPresentor;
+import appname.view.board.BoardPresenter;
 import appname.view.board.LudusRomanusBoardView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -36,7 +36,7 @@ public class LoginPresenter {
                 "-fx-background-repeat: no-repeat;");
 
         ModelName model2= new ModelName();
-        new BoardPresentor(model2, board);
+        new BoardPresenter(model2, board);
 
         Scene scene2 = new Scene(board);
 
