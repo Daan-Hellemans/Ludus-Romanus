@@ -30,12 +30,12 @@ public class LudusRomanusLeaderboardView extends BorderPane {
 
     }
     private void layoutNodes() {
-        final Menu fileMenu = new Menu();
-        fileMenu.add(rank);
-        final MenuBar menuBar = new MenuBar();
-        menuBar.add(fileMenu);
+        final javafx.scene.control.Menu fileMenu = new javafx.scene.control.Menu("File");
+        final javafx.scene.control.Menu fileMenu2 = new javafx.scene.control.Menu("File");
+        final javafx.scene.control.MenuBar menuBar = new javafx.scene.control.MenuBar(fileMenu, fileMenu2);
         setTop(menuBar);
-
+        BorderPane.setMargin(menuBar,
+                new Insets(0.0, 0.0, 100.0, 0.0));
         }
 
     public MenuItem getPlayerName() {
