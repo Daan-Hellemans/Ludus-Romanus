@@ -93,10 +93,8 @@ GROUP BY p.player_name, p.player_id
                 long totalDuration = result.getLong(8);
                 int totalTurns = result.getInt(9);
 
-                // Calculate average turn duration, ensure no division by zero
                 double avgTurnDuration = totalTurns > 0 ? (double) totalDuration / totalTurns : 0;
 
-                // Ensure avgMoves is calculated properly, i.e., if totalGamesPlayed is zero, set avgMoves to zero
                 avgMoves = totalGamesPlayed > 0 ? (double) totalMoves / totalGamesPlayed : 0;
 
                 double winPercentage = totalGamesPlayed > 0 ? (double) totalWins / totalGamesPlayed * 100 : 0;
