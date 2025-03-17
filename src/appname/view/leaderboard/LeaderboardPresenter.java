@@ -3,6 +3,9 @@ package appname.view.leaderboard;
 import appname.model.DataBase;
 import appname.model.Leaderboard;
 import appname.model.Model;
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresenter;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class LeaderboardPresenter {
@@ -43,6 +46,9 @@ public class LeaderboardPresenter {
             view.getAverageTurnDuration().setOnAction(event -> {
                filterTurnDuration();
             });
+            view.getButton().setOnAction(event -> {
+                switchToMainMenu();
+            });
         }
 
 
@@ -60,19 +66,61 @@ public class LeaderboardPresenter {
         view.getLeaderboardTextArea().setText(leaderboard.filterName(view1.getText()));
     }
     private void filterLosses(){
+        DataBase.getConnection();
+
+        Leaderboard leaderboard = new Leaderboard();
+        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(5));
+
 
     }
     private void filterWins(){
+        DataBase.getConnection();
+
+        Leaderboard leaderboard = new Leaderboard();
+        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(4));
 
     }
     private void filterWinRate(){
+        DataBase.getConnection();
+
+        Leaderboard leaderboard = new Leaderboard();
+        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(6));
+
 
     }
     private void filterMoveCount(){
+        DataBase.getConnection();
+
+        Leaderboard leaderboard = new Leaderboard();
+        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(7));
+
 
     }
     private void filterTurnDuration(){
+        DataBase.getConnection();
 
+        Leaderboard leaderboard = new Leaderboard();
+        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(8));
+
+
+    }
+    private void switchToMainMenu() {
+        LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
+
+        view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+
+        Model model = new Model();
+        new MenuPresenter(model, view, stage);
+
+        Scene scene = new Scene(view);
+
+        stage.setScene(scene);
+        stage.setFullScreen(true);
+        stage.setTitle("LUDUS ROMANUS");
+        stage.show();
     }
 
 

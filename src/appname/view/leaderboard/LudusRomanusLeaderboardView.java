@@ -1,10 +1,8 @@
 package appname.view.leaderboard;
 
 import javafx.geometry.Insets;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextArea;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 
 public class LudusRomanusLeaderboardView extends BorderPane {
@@ -16,6 +14,7 @@ public class LudusRomanusLeaderboardView extends BorderPane {
     private MenuItem averageMoveCount;
     private MenuItem averageTurnDuration;
     private TextArea leaderboardTextArea;
+    private Button menuButton;
 
     public LudusRomanusLeaderboardView() {
         initialiseNodes();
@@ -23,6 +22,7 @@ public class LudusRomanusLeaderboardView extends BorderPane {
     }
 
     private void initialiseNodes() {
+        menuButton = new Button("MAIN MENU");
         rank = new MenuItem("Rank");
         playerName = new MenuItem("Player Name");
         wins = new MenuItem("Wins");
@@ -40,7 +40,7 @@ public class LudusRomanusLeaderboardView extends BorderPane {
                 "-fx-text-fill: #ed21cd;"+
                 "-fx-font-weight: bold;"+
                 "-fx-font-style: italic;"+
-                "-fx-font-size: 40px;"+
+                "-fx-font-size: 20px;"+
                 "-fx-padding: 100px;");
     }
 
@@ -50,6 +50,8 @@ public class LudusRomanusLeaderboardView extends BorderPane {
         setTop(menuBar);
         setCenter(leaderboardTextArea);
         BorderPane.setMargin(menuBar, new Insets(0.0, 0.0, 100.0, 0.0));
+        setBottom(menuButton);
+        setAlignment(menuButton, Pos.BOTTOM_CENTER);
     }
 
     public MenuItem getPlayerName() {
@@ -78,5 +80,9 @@ public class LudusRomanusLeaderboardView extends BorderPane {
 
     public TextArea getLeaderboardTextArea() {
         return leaderboardTextArea;
+    }
+
+    public Button getButton() {
+        return menuButton;
     }
 }
