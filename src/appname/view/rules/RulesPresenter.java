@@ -46,6 +46,5 @@ public class RulesPresenter {
         stage.setFullScreen(true);
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
-
     }
 }
