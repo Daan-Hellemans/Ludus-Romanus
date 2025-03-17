@@ -13,7 +13,7 @@ public class LudusRomanusBoardView extends GridPane {
 
     private static final int SIZE = 8;
     private static final int TILE_SIZE = 50;
-    private final StackPane[][] grid = new StackPane[SIZE][SIZE];
+    private static final StackPane[][] grid = new StackPane[SIZE][SIZE];
 
 
     public LudusRomanusBoardView() {
@@ -52,7 +52,7 @@ public class LudusRomanusBoardView extends GridPane {
 
     }
 
-    public StackPane[][] getGrid() {
+    public static StackPane[][] getGrid() {
         return grid;
     }
 
