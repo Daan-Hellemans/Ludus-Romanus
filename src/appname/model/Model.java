@@ -8,7 +8,6 @@ public class Model {
         // Constructor
     }
 
-
     // methods with business logic
 
     // necessary getters and setters
