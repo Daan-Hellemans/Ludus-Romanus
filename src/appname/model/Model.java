@@ -1,12 +1,13 @@
 package appname.model;
 
-public class ModelName{
+public class Model {
 
     // private attributes
 
-    public ModelName() {
+    public Model() {
         // Constructor
     }
+
 
     // methods with business logic
 

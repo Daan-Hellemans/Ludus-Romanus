@@ -7,7 +7,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class BoardPresenter {
-    private final ModelName model;
+    private final Model model;
     private final LudusRomanusBoardView boardView;
     private int blocks = 0;
     private StackPane selectedSquare = null;
@@ -15,7 +15,7 @@ public class BoardPresenter {
     private int selectedX = -1;
     private int selectedY = -1;
 
-    public BoardPresenter(ModelName model, LudusRomanusBoardView boardView) {
+    public BoardPresenter(Model model, LudusRomanusBoardView boardView) {
         this.model = model;
         this.boardView = boardView;
         addEventHandlers();

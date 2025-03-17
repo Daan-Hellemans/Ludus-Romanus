@@ -1,7 +1,7 @@
 package appname.view.login;
 
 import appname.model.LoginModel;
-import appname.model.ModelName;
+import appname.model.Model;
 import appname.view.board.BoardPresenter;
 import appname.view.board.LudusRomanusBoardView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
@@ -39,7 +39,7 @@ public class LoginPresenter {
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        ModelName model2= new ModelName();
+        Model model2= new Model();
         new BoardPresenter(model2, board);
 
         Scene scene2 = new Scene(board);
@@ -59,7 +59,7 @@ public class LoginPresenter {
                     "-fx-background-position: center center;" +
                     "-fx-background-repeat: no-repeat;");
 
-            ModelName model = new ModelName();
+            Model model = new Model();
             new MenuPresenter(model, view, stage);
 
             Scene scene = new Scene(view);

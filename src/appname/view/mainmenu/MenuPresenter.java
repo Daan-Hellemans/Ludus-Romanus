@@ -1,6 +1,8 @@
 package appname.view.mainmenu;
 import appname.model.LoginModel;
-import appname.model.ModelName;
+import appname.model.Model;
+import appname.view.end_screen.EndPresenter;
+import appname.view.end_screen.LudusRomanusEndScreenView;
 import appname.view.leaderboard.LeaderboardPresenter;
 import appname.view.leaderboard.LudusRomanusLeaderboardView;
 import appname.view.rules.LudusRomanusRulesView;
@@ -11,13 +13,13 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class MenuPresenter {
-    private final  ModelName model;
+    private final Model model;
     private final LudusRomanusMainMenuView view;
     private final LudusRomanusLoginView loginView;
     private final Stage stage;
 
     public MenuPresenter(
-            ModelName model, LudusRomanusMainMenuView view, Stage stage) {
+            Model model, LudusRomanusMainMenuView view, Stage stage) {
         this.model = model;
         this.view = view;
         this.loginView = null;
@@ -26,7 +28,7 @@ public class MenuPresenter {
         updateView();
     }
     public MenuPresenter(
-            ModelName model, LudusRomanusLoginView loginView, Stage stage
+            Model model, LudusRomanusLoginView loginView, Stage stage
     ){
         this.model = model;
         this.stage = stage;
@@ -43,6 +45,8 @@ public class MenuPresenter {
             view.getRulesButton().setOnAction(event -> switchToRulesScene());
 
             view.getLeaderboardButton().setOnAction(event -> switchToLeaderBoardScene());
+
+            view.getEndScreenButton().setOnAction(event -> stage.close());
         }
     }
     private void updateView() {
@@ -73,7 +77,7 @@ public class MenuPresenter {
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
-        ModelName model3 = new ModelName();
+        Model model3 = new Model();
         new RulesPresenter(model3, rules,stage);
         Scene scene3 = new Scene(rules);
         stage.setScene(scene3);
@@ -89,7 +93,7 @@ public class MenuPresenter {
         "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
-        ModelName model3 = new ModelName();
+        Model model3 = new Model();
         new LeaderboardPresenter(model3,stage,leaderboard);
         Scene scene3 = new Scene(leaderboard);
         stage.setScene(scene3);
@@ -98,6 +102,21 @@ public class MenuPresenter {
         stage.show();
 
 
+
+    }
+    private void switchToEndScreenScene() {
+        LudusRomanusEndScreenView endScreen = new LudusRomanusEndScreenView();
+        endScreen.setStyle("-fx-background-image: url('/Image.jpg');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+        Model model3 = new Model();
+        new EndPresenter(model3,stage,endScreen);
+        Scene scene3 = new Scene(endScreen);
+        stage.setScene(scene3);
+        stage.setFullScreen(true);
+        stage.setTitle("LUDUS ROMANUS END SCREEN");
+        stage.show();
 
     }
 }

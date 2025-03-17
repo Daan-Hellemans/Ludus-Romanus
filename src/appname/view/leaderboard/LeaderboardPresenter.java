@@ -1,17 +1,16 @@
 package appname.view.leaderboard;
 
-import appname.model.ModelName;
-import appname.view.login.LudusRomanusLoginView;
-import appname.view.mainmenu.LudusRomanusMainMenuView;
-import javafx.scene.layout.BorderPane;
+import appname.model.DataBase;
+import appname.model.Leaderboard;
+import appname.model.Model;
 import javafx.stage.Stage;
 
 public class LeaderboardPresenter {
 
-    private final ModelName model;
+    private final Model model;
     private final Stage stage;
     private final LudusRomanusLeaderboardView view;
-    public LeaderboardPresenter(ModelName model, Stage stage, LudusRomanusLeaderboardView view) {
+    public LeaderboardPresenter(Model model, Stage stage, LudusRomanusLeaderboardView view) {
         this.model = model;
         this.stage = stage;
         this.view = view;
@@ -48,11 +47,17 @@ public class LeaderboardPresenter {
 
 
     }
-    private void updateView() {/* fills view*/}
+    private void updateView() {
+    }
 
     private void filterName(){
+        DataBase.getConnection();
 
-
+        TextPopUpView view1 = new TextPopUpView();
+        new TextPopUpPresenter(view1);
+        view1.showAndWait();
+        Leaderboard leaderboard = new Leaderboard();
+        view.getLeaderboardTextArea().setText(leaderboard.filterName(view1.getText()));
     }
     private void filterLosses(){
 

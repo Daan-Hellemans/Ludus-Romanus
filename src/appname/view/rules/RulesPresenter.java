@@ -1,18 +1,18 @@
 package appname.view.rules;
 
-import appname.model.ModelName;
+import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class RulesPresenter {
-    private final ModelName model;
+    private final Model model;
     private final LudusRomanusRulesView rulesview;
     private final Stage stage;
 
     public RulesPresenter(
-            ModelName model, LudusRomanusRulesView rulesview, Stage stage
+            Model model, LudusRomanusRulesView rulesview, Stage stage
     ) {
         this.model = model;
         this.stage = stage;
@@ -37,7 +37,7 @@ public class RulesPresenter {
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        ModelName model = new ModelName();
+        Model model = new Model();
         new MenuPresenter(model, view, stage);
 
         Scene scene = new Scene(view);
