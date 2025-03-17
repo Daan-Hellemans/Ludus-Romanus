@@ -2,7 +2,7 @@ package appname.view.mainmenu;
 import appname.model.LoginModel;
 import appname.model.Model;
 import appname.view.endScreen.EndPresenter;
-import appname.view.endScreen.LudusRomanusEndScreenView;
+import appname.view.endscreen.LudusRomanusEndScreenView;
 import appname.view.leaderboard.LeaderboardPresenter;
 import appname.view.leaderboard.LudusRomanusLeaderboardView;
 import appname.view.rules.LudusRomanusRulesView;
@@ -105,7 +105,7 @@ public class MenuPresenter {
 
     }
     private void switchToEndScreenScene() {
-        LudusRomanusEndScreenView endScreen = new LudusRomanusEndScreenView();
+        appname.view.endscreen.LudusRomanusEndScreenView endScreen = new LudusRomanusEndScreenView();
         endScreen.setStyle("-fx-background-image: url('/Image.jpg');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +

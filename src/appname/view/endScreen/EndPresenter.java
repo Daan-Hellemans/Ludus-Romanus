@@ -6,7 +6,8 @@ import appname.model.Model;
 import appname.view.leaderboard.LeaderboardPresenter;
 import appname.view.leaderboard.LudusRomanusLeaderboardView;
 import appname.view.linechart.LineChartPresenter;
-import appname.view.linechart.LineChartView;
+import appname.view.linechart.LudusRomanusLineChartView;
+import appname.view.linechart.LudusRomanusLineChartView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -14,8 +15,8 @@ public class EndPresenter {
     private final Model model;
     private final Stage stage;
     private EndScreenDataBase endScreenDataBase;
-    private LudusRomanusEndScreenView view;
-    public EndPresenter(Model model, Stage stage, LudusRomanusEndScreenView view) {
+    private appname.view.endscreen.LudusRomanusEndScreenView view;
+    public EndPresenter(Model model, Stage stage, appname.view.endscreen.LudusRomanusEndScreenView view) {
         this.model = model;
         this.stage = stage;
         this.view = view;
@@ -33,7 +34,7 @@ public class EndPresenter {
     private void updateView() {/* fills view*/}
 
     private void switchToGraph(){
-        LineChartView linechart = new LineChartView();
+        LudusRomanusLineChartView linechart = new LudusRomanusLineChartView();
         linechart.setStyle("-fx-background-image: url('/Image.jpg');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +

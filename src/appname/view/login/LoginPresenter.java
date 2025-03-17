@@ -31,6 +31,7 @@ public class LoginPresenter {
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
                 "Welcome, " + finalName + "!", ButtonType.OK);
         successAlert.showAndWait();
+
         // TODO: Navigate to the game screen after successful login
     }
 

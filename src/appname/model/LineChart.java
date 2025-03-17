@@ -17,15 +17,13 @@ public class LineChart {
             WHERE game_id = ?;
     """;
 
-        // List to store the duration values retrieved from the database
         ArrayList<Double> durationsList = new ArrayList<>();
 
         try (PreparedStatement stm = db.connection.prepareStatement(query)) {
-            stm.setInt(1, game_id);  // Set the game_id parameter for the query
+            stm.setInt(1, game_id);
             ResultSet result = stm.executeQuery();
 
             while (result.next()) {
-                // Add each duration value to the list
                 durationsList.add(result.getDouble("duration"));
             }
 
@@ -41,5 +39,6 @@ public class LineChart {
 
         return durationsArray;
     }
+
 
 }
