@@ -27,14 +27,14 @@ public class Leaderboard {
         StringBuilder leaderboard = new StringBuilder();
 
         try (PreparedStatement stm = db.connection.prepareStatement(query)) {
-            stm.setString(1, "%" + name.toLowerCase() + "%"); // Use parameterized query to prevent SQL injection
+            stm.setString(1, "%" + name.toLowerCase() + "%");
             ResultSet result = stm.executeQuery();
 
             int place = 1;
             while (result.next()) {
                 int totalGamesPlayed = result.getInt(3);
                 int totalWins = result.getInt(4);
-                int totalLosses = result.getInt(5);  // Get total losses
+                int totalLosses = result.getInt(5);
                 int totalMoves = result.getInt(6);
                 double avgMoves = result.getDouble(7);
                 long totalDuration = result.getLong(8);
