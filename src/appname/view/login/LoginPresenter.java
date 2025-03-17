@@ -2,74 +2,57 @@ package appname.view.login;
 
 import appname.model.LoginModel;
 import appname.model.Model;
-import appname.view.board.BoardPresenter;
-import appname.view.board.LudusRomanusBoardView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 public class LoginPresenter {
-    private LoginModel model;
     private LudusRomanusLoginView view;
     private Stage stage;
 
-    public LoginPresenter(LoginModel model, LudusRomanusLoginView view, Stage stage) {
-        this.model = model;
+    public LoginPresenter(LoginModel model1, LudusRomanusLoginView view, Stage primaryStage) {
         this.view = view;
+        this.stage = primaryStage;
         this.view.setPresenter(this);
-        this.stage = stage;
-
-        handleBackButton();
+        addEventHandlers();
+        updateView();
     }
 
-    public void onLoginButtonClicked(String username, String selectedPlayer) {
-        if (username == null || username.trim().isEmpty()) {
-            view.showError("Name cannot be empty!");
-            return;
-        }
-        model.setCurrentUser(username, selectedPlayer);
-        System.out.println("Login successful for: " + username + " as " + selectedPlayer);
+    private void addEventHandlers() {
+        view.getButton().setOnAction(event -> switchToMainMenu());
+    }
 
-        Stage thirdStage = new Stage();
-        LudusRomanusBoardView board = new LudusRomanusBoardView();
+    public void addEventHandlers(String finalName) {
+        System.out.println("Logging in as " + finalName);
 
-        board.setStyle("-fx-background-image: url('/board.jpg');" +
+        Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
+                "Welcome, " + finalName + "!", ButtonType.OK);
+        successAlert.showAndWait();
+        // TODO: Navigate to the game screen after successful login
+    }
+
+    private void updateView() {/* fills view*/}
+
+    private void switchToMainMenu() {
+        LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
+
+        view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        Model model2= new Model();
-        new BoardPresenter(model2, board);
+        Model model = new Model();
+        new MenuPresenter(model, view, stage);
 
-        Scene scene2 = new Scene(board);
+        Scene scene = new Scene(view);
 
-        stage.setScene(scene2);
+        stage.setScene(scene);
         stage.setFullScreen(true);
-        stage.setTitle("LUDUS ROMANUS BOARD");
+        stage.setTitle("LUDUS ROMANUS");
         stage.show();
-    }
 
-    public void handleBackButton() {
-        view.getBackButton().setOnAction(e -> {
-            LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
-
-            view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
-                    "-fx-background-size: 100% 100%;" +
-                    "-fx-background-position: center center;" +
-                    "-fx-background-repeat: no-repeat;");
-
-            Model model = new Model();
-            new MenuPresenter(model, view, stage);
-
-            Scene scene = new Scene(view);
-
-            stage.setScene(scene);
-            stage.setFullScreen(true);
-            stage.setTitle("LUDUS ROMANUS");
-            stage.show();
-
-
-        });
     }
 }

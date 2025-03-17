@@ -1,54 +1,87 @@
 package appname.view.login;
 
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresenter;
+import appname.model.Model;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class LudusRomanusLoginView extends BorderPane {
-    private TextField name;
+    private TextField nameField;
     private Label label;
-    private ComboBox<String> players;
+    private ComboBox<String> playersDropdown;
     private Button loginButton, backButton;
     private LoginPresenter presenter;
+    private Stage primaryStage;
 
     public LudusRomanusLoginView() {
+        this.primaryStage = primaryStage; // Store stage reference
         initialiseNodes();
         layoutNodes();
+        setupEventHandlers();
     }
 
     private void initialiseNodes() {
-        label = new Label("Enter Name:");
-        name = new TextField();
-        name.setEditable(true);
+        label = new Label("Enter Name or Select from List:");
+        nameField = new TextField();
+        nameField.setPromptText("Type your name...");
 
-        players = new ComboBox<>();
+        playersDropdown = new ComboBox<>();
         ObservableList<String> playersList = FXCollections.observableArrayList(
-                "Denis", "Shaheer", "Alexandra", "Daan"
+                "Deniss", "Shaheer", "Alexandra", "Daan"
         );
-        players.setItems(playersList);
-        players.getSelectionModel().select(0);
+        playersDropdown.setItems(playersList);
+        playersDropdown.getSelectionModel().select(null); // No default selection
 
         loginButton = new Button("Login");
-        loginButton.setOnAction(e -> {
-            if (presenter != null) {
-                presenter.onLoginButtonClicked(name.getText(), players.getValue());
-            }
-        });
-
-        backButton = new Button("Back");
-
+        backButton = new Button("Main Menu");
     }
 
     private void layoutNodes() {
-        VBox formLayout = new VBox(10, label, name, players, loginButton, backButton);
+        VBox formLayout = new VBox(10, label, nameField, playersDropdown, loginButton, backButton);
         formLayout.setAlignment(Pos.CENTER);
         formLayout.setPadding(new Insets(20));
 
         setCenter(formLayout);
+    }
+
+    private void setupEventHandlers() {
+        loginButton.setOnAction(e -> handleLogin());
+        backButton.setOnAction(e -> handleBack()); // Add back button event
+    }
+
+    private void handleLogin() {
+        String typedName = nameField.getText().trim();
+        String selectedPlayer = playersDropdown.getValue();
+
+        String finalName = !typedName.isEmpty() ? typedName : selectedPlayer;
+
+        if (finalName == null || finalName.isEmpty()) {
+            showError("Please enter a name or select one from the list.");
+            return;
+        }
+
+        if (presenter != null) {
+            presenter.addEventHandlers(finalName);
+        } else {
+            showError("No presenter attached!");
+        }
+    }
+
+    private void handleBack() {
+        // Navigate back to Main Menu
+        LudusRomanusMainMenuView mainMenuView = new LudusRomanusMainMenuView();
+        new MenuPresenter(new Model(), mainMenuView, primaryStage);
+
+        Scene mainMenuScene = new Scene(mainMenuView);
+        primaryStage.setScene(mainMenuScene);
     }
 
     public void setPresenter(LoginPresenter presenter) {
@@ -60,7 +93,7 @@ public class LudusRomanusLoginView extends BorderPane {
         alert.showAndWait();
     }
 
-    public Button getBackButton() {
+    public Button getButton() {
         return backButton;
     }
 }
