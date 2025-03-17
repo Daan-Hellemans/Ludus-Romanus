@@ -7,17 +7,13 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.layout.BorderPane;
 
-import java.time.Month;
-import java.time.format.TextStyle;
-import java.util.Locale;
-
-public class LineChartView extends BorderPane {
+public class LudusRomanusLineChartView extends BorderPane {
     private LineChart<String, Number> lineChart;
     private static final Double[] x  = {1.0};
     private appname.model.LineChart chart = new appname.model.LineChart();
     private Double[] values;
 
-    public LineChartView() {
+    public LudusRomanusLineChartView() {
         initialiseNodes();
         layoutNodes();
     }

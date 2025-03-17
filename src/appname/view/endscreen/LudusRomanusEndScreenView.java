@@ -1,4 +1,4 @@
-package appname.view.endScreen;
+package appname.view.endscreen;
 
 import appname.model.DataBase;
 import appname.model.EndScreenDataBase;
@@ -6,8 +6,6 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.text.Text;
 
 public class LudusRomanusEndScreenView extends BorderPane {
     private TextArea endScreenText;
