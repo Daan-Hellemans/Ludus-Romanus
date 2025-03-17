@@ -90,7 +90,7 @@ public class MenuPresenter {
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
         ModelName model3 = new ModelName();
-        new LeaderboardPresenter(model3,stage);
+        new LeaderboardPresenter(model3,stage,leaderboard);
         Scene scene3 = new Scene(leaderboard);
         stage.setScene(scene3);
         stage.setFullScreen(true);
