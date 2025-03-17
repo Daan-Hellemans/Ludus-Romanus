@@ -1,4 +1,4 @@
-package appname.view.leaderboard;
+package appname.view.popup;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;

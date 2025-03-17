@@ -10,6 +10,9 @@ VALUES (FALSE,3647,1,1),
        (TRUE,183,2,2),
        (FALSE,345,3,3),
        (FALSE,777,2,2);
+INSERT INTO game_sessions(game_status, duration, player_id, winner) VALUES
+       (FALSE,4,2,0);
+
 INSERT INTO squares(
                    posx, posy, square_value)
 VALUES (2,4,1),

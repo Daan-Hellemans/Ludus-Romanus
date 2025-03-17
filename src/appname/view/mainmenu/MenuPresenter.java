@@ -1,8 +1,8 @@
 package appname.view.mainmenu;
 import appname.model.LoginModel;
 import appname.model.Model;
-import appname.view.end_screen.EndPresenter;
-import appname.view.end_screen.LudusRomanusEndScreenView;
+import appname.view.endScreen.EndPresenter;
+import appname.view.endScreen.LudusRomanusEndScreenView;
 import appname.view.leaderboard.LeaderboardPresenter;
 import appname.view.leaderboard.LudusRomanusLeaderboardView;
 import appname.view.rules.LudusRomanusRulesView;
@@ -46,7 +46,7 @@ public class MenuPresenter {
 
             view.getLeaderboardButton().setOnAction(event -> switchToLeaderBoardScene());
 
-            view.getEndScreenButton().setOnAction(event -> stage.close());
+            view.getEndScreenButton().setOnAction(event -> switchToEndScreenScene());
         }
     }
     private void updateView() {

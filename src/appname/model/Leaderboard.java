@@ -40,10 +40,8 @@ public class Leaderboard {
                 long totalDuration = result.getLong(8);
                 int totalTurns = result.getInt(9);
 
-                // Calculate average turn duration, ensure no division by zero
                 double avgTurnDuration = totalTurns > 0 ? (double) totalDuration / totalTurns : 0;
 
-                // Ensure avgMoves is calculated properly, i.e., if totalGamesPlayed is zero, set avgMoves to zero
                 avgMoves = totalGamesPlayed > 0 ? avgMoves : 0;
 
                 double winPercentage = totalGamesPlayed > 0 ? (double) totalWins / totalGamesPlayed * 100 : 0;
@@ -62,20 +60,21 @@ public class Leaderboard {
 
         return leaderboard.toString().isEmpty() ? "No results found.\n" : leaderboard.toString();
     }
+
     public String getLeaderboardSortBy(int order) {
         String query = """
-        SELECT p.player_name, p.player_id, 
-               COALESCE(COUNT(gs.game_id), 0) AS total_games_played,
-               COALESCE(SUM(CASE WHEN gs.winner = p.player_id THEN 1 ELSE 0 END), 0) AS total_wins,
-               COALESCE(COUNT(gs.game_id), 0) - COALESCE(SUM(CASE WHEN gs.winner = p.player_id THEN 1 ELSE 0 END), 0) AS total_losses, 
-               COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN 1 ELSE 0 END), 0) AS total_moves,
-               COALESCE(AVG(CASE WHEN gs.player_id = p.player_id THEN t.turns_id END), 0) AS avg_moves,
-               COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN t.duration ELSE 0 END), 0) AS total_duration,
-               COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN 1 ELSE 0 END), 0) AS total_turns
-        FROM players p
-        LEFT JOIN game_sessions gs ON p.player_id = gs.player_id
-        LEFT JOIN turns t ON gs.game_id = t.game_id
-        GROUP BY p.player_name, p.player_id
+                SELECT p.player_name,p.player_id,
+       COALESCE(COUNT(DISTINCT gs.game_id), 0) AS total_games_played,
+       COALESCE(SUM(CASE WHEN gs.winner = p.player_id THEN 1 ELSE 0 END), 0) AS total_wins,
+       COALESCE(SUM(CASE WHEN gs.winner != p.player_id AND gs.winner IS NOT NULL THEN 1 ELSE 0 END), 0) AS total_losses,
+       COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN 1 ELSE 0 END), 0) AS total_moves,
+       COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN t.turns_id END), 0) AS total_turns,
+       COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN t.duration ELSE 0 END), 0) AS total_duration,
+       COALESCE(AVG(CASE WHEN gs.player_id = p.player_id THEN t.turns_id END), 0) AS avg_moves
+FROM players p
+LEFT JOIN game_sessions gs ON p.player_id = gs.player_id
+LEFT JOIN turns t ON gs.game_id = t.game_id
+GROUP BY p.player_name, p.player_id
     """;
         query += "ORDER BY " + order + " DESC";
 
@@ -87,8 +86,8 @@ public class Leaderboard {
             int place = 1;
             while (result.next()) {
                 int totalGamesPlayed = result.getInt(3);
-                int totalWins = result.getInt(4);
-                int totalLosses = result.getInt(5);  // Get total losses
+                 int totalLosses = result.getInt(5);
+                 int totalWins = totalGamesPlayed- totalLosses;
                 int totalMoves = result.getInt(6);
                 double avgMoves = result.getDouble(7);
                 long totalDuration = result.getLong(8);
@@ -98,7 +97,7 @@ public class Leaderboard {
                 double avgTurnDuration = totalTurns > 0 ? (double) totalDuration / totalTurns : 0;
 
                 // Ensure avgMoves is calculated properly, i.e., if totalGamesPlayed is zero, set avgMoves to zero
-                avgMoves = totalGamesPlayed > 0 ? avgMoves : 0;
+                avgMoves = totalGamesPlayed > 0 ? (double) totalMoves / totalGamesPlayed : 0;
 
                 double winPercentage = totalGamesPlayed > 0 ? (double) totalWins / totalGamesPlayed * 100 : 0;
 

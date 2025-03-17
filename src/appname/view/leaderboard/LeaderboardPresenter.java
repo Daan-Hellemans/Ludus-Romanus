@@ -1,10 +1,13 @@
 package appname.view.leaderboard;
 
 import appname.model.DataBase;
+import appname.model.EndScreenDataBase;
 import appname.model.Leaderboard;
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
+import appname.view.popup.TextPopUpPresenter;
+import appname.view.popup.TextPopUpView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -100,6 +103,7 @@ public class LeaderboardPresenter {
         DataBase.getConnection();
 
         Leaderboard leaderboard = new Leaderboard();
+        EndScreenDataBase end = new EndScreenDataBase();
         view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(8));
 
 
