@@ -64,7 +64,7 @@ public class LoginPresenter {
     }
     private void switchToBoard(){
         LudusRomanusBoardView viewBoard = new LudusRomanusBoardView();
-        viewBoard.setStyle("-fx-background-image: url('/board.jpg');" +
+        viewBoard.setStyle("-fx-background-image: url('/board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");

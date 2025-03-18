@@ -1,5 +1,6 @@
 package appname.view.board;
 
+import javafx.geometry.Insets;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
@@ -49,7 +50,7 @@ public class LudusRomanusBoardView extends GridPane {
 
 
     private void layoutNodes() {
-
+        setAlignment(Pos.CENTER);
     }
 
     public static StackPane[][] getGrid() {
