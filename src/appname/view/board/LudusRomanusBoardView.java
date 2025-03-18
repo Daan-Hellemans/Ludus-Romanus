@@ -1,21 +1,24 @@
 package appname.view.board;
 
-import javafx.geometry.Insets;
+import appname.model.Model;
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresenter;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
-import javafx.geometry.Pos;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
-public class LudusRomanusBoardView extends GridPane {
+public class LudusRomanusBoardView extends VBox {
 
     private static final int SIZE = 8;
     private static final int TILE_SIZE = 50;
     private static final StackPane[][] grid = new StackPane[SIZE][SIZE];
-
+    private Button dummyButton;
 
     public LudusRomanusBoardView() {
         initialiseNodes();
@@ -25,6 +28,16 @@ public class LudusRomanusBoardView extends GridPane {
     private void initialiseNodes() {
         Image image = new Image(getClass().getResource("/tile.jpg").toExternalForm());
 
+        // Create the button
+        Button dummyButton = new Button("Main Menu");
+        dummyButton.setPrefSize(80, 20);
+        dummyButton.setOnAction(event -> {
+            // Button does nothing when clicked
+        });
+
+
+        GridPane gridPane = new GridPane();
+        gridPane.setAlignment(Pos.CENTER);
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 StackPane square = new StackPane();
@@ -41,16 +54,32 @@ public class LudusRomanusBoardView extends GridPane {
 
                 square.getChildren().addAll(imageView, background);
                 grid[row][col] = square;
-                add(square, col, row);
+                gridPane.add(square, col, row);
             }
         }
-        setGridLinesVisible(true);
+
+        gridPane.setGridLinesVisible(true);
+
+        // Create a Region to control the space between the GridPane and the button
+        Region spacer = new Region();
+        spacer.setPrefWidth(150); // Adjust this value to control the space between the grid and the button
+
+
+        HBox hbox = new HBox(10);
+        hbox.setAlignment(Pos.CENTER);
+        hbox.getChildren().addAll(gridPane, spacer, dummyButton);
+
+
+        this.getChildren().add(hbox);
+        this.setAlignment(Pos.CENTER);
     }
 
-
-
     private void layoutNodes() {
-        setAlignment(Pos.CENTER);
+
+    }
+
+    Button getButton(){
+        return dummyButton;
     }
 
     public static StackPane[][] getGrid() {
@@ -62,5 +91,3 @@ public class LudusRomanusBoardView extends GridPane {
     }
 
 }
-
-

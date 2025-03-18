@@ -20,7 +20,8 @@ public class Rules {
         int endX = end.getPosX();
         int endY = end.getPosY();
 
-        StackPane[][] grid = LudusRomanusBoardView.getGrid();
+        StackPane[][] grid;
+        grid = LudusRomanusBoardView.getGrid();
 
         if (startX != endX && startY != endY) {
             return false;
