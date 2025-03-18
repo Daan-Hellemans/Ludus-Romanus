@@ -28,7 +28,9 @@ public class Main extends Application {
         Scene scene = new Scene(view);
 
         primaryStage.setScene(scene);
-        primaryStage.setFullScreen(true);
+        primaryStage.setFullScreen(false);
+        primaryStage.setWidth(1280);
+        primaryStage.setHeight(800);
         primaryStage.setTitle("LUDUS ROMANUS");
         primaryStage.show();
 

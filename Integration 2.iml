@@ -10,5 +10,6 @@
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="javafx" level="application" />
     <orderEntry type="library" name="postgresql-42.5.0" level="project" />
+    <orderEntry type="library" name="javaxf" level="application" />
   </component>
 </module>

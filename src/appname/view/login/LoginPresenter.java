@@ -55,7 +55,9 @@ public class LoginPresenter {
         Scene scene = new Scene(view);
 
         stage.setScene(scene);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
 
@@ -70,7 +72,9 @@ public class LoginPresenter {
         new BoardPresenter(model, viewBoard);
         Scene scene = new Scene(viewBoard);
         stage.setScene(scene);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
 

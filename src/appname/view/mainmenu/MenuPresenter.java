@@ -2,7 +2,6 @@ package appname.view.mainmenu;
 import appname.model.LoginModel;
 import appname.model.Model;
 import appname.view.endScreen.EndPresenter;
-import appname.view.endScreen.LudusRomanusEndScreenView;
 import appname.view.leaderboard.LeaderboardPresenter;
 import appname.view.leaderboard.LudusRomanusLeaderboardView;
 import appname.view.rules.LudusRomanusRulesView;
@@ -56,7 +55,9 @@ public class MenuPresenter {
         Scene scene1 = new Scene(login);
 
         stage.setScene(scene1);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS LOGIN");
         stage.show();
     }
@@ -70,7 +71,9 @@ public class MenuPresenter {
         new RulesPresenter(model3, rules,stage);
         Scene scene3 = new Scene(rules);
         stage.setScene(scene3);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS RULES");
         stage.show();
 
@@ -86,7 +89,9 @@ public class MenuPresenter {
         new LeaderboardPresenter(model3,stage,leaderboard);
         Scene scene3 = new Scene(leaderboard);
         stage.setScene(scene3);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS LEADERBOARD");
         stage.show();
 
@@ -94,7 +99,7 @@ public class MenuPresenter {
 
     }
     private void switchToEndScreenScene() {
-        appname.view.endScreen.LudusRomanusEndScreenView endScreen = new LudusRomanusEndScreenView();
+        appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView();
         endScreen.setStyle("-fx-background-image: url('/Image.jpg');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
@@ -103,7 +108,9 @@ public class MenuPresenter {
         new EndPresenter(model3,stage,endScreen);
         Scene scene3 = new Scene(endScreen);
         stage.setScene(scene3);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS END SCREEN");
         stage.show();
 
