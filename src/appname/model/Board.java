@@ -11,6 +11,4 @@ public class Board {
     public void initBoard() {
 
     }
-
-
 }

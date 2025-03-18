@@ -2,6 +2,8 @@ package appname.view.login;
 
 import appname.model.LoginModel;
 import appname.model.Model;
+import appname.view.board.BoardPresenter;
+import appname.view.board.LudusRomanusBoardView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
@@ -31,6 +33,8 @@ public class LoginPresenter {
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
                 "Welcome, " + finalName + "!", ButtonType.OK);
         successAlert.showAndWait();
+        switchToBoard();
+
 
         // TODO: Navigate to the game screen after successful login
     }
@@ -53,6 +57,21 @@ public class LoginPresenter {
         stage.setScene(scene);
         stage.setFullScreen(true);
         stage.setTitle("LUDUS ROMANUS");
+        stage.show();
+
+    }
+    private void switchToBoard(){
+        LudusRomanusBoardView viewBoard = new LudusRomanusBoardView();
+        viewBoard.setStyle("-fx-background-image: url('/board.jpg');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+        Model model = new Model();
+        new BoardPresenter(model, viewBoard);
+        Scene scene = new Scene(viewBoard);
+        stage.setScene(scene);
+        stage.setFullScreen(true);
+        stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
 
     }
