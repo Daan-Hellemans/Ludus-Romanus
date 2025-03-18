@@ -31,11 +31,12 @@ public class LudusRomanusLoginView extends BorderPane {
     private void initialiseNodes() {
         label = new Label("Enter Name or Select from List:");
         nameField = new TextField();
+        nameField.setMaxWidth(250);
         nameField.setPromptText("Type your name...");
 
         playersDropdown = new ComboBox<>();
         ObservableList<String> playersList = FXCollections.observableArrayList(
-                "Deniss", "Shaheer", "Alexandra", "Daan"
+                "Alexandra", "Daan", "Deniss", "Shaheer"
         );
         playersDropdown.setItems(playersList);
         playersDropdown.getSelectionModel().select(null); // No default selection

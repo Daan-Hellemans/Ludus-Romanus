@@ -82,7 +82,6 @@ public class BoardPresenter {
                                 selectedY = -1;
                             }
                         } else {
-                            System.out.println("Invalid move! Try again.");
                         }
                     } else {
                         // Select piece and update position
