@@ -18,22 +18,11 @@ public class MenuPresenter {
     private final LudusRomanusLoginView loginView;
     private final Stage stage;
 
-    public MenuPresenter(
-            Model model, LudusRomanusMainMenuView view, Stage stage) {
+    public MenuPresenter(Model model, LudusRomanusMainMenuView view, Stage stage) {
         this.model = model;
         this.view = view;
         this.loginView = null;
         this.stage = stage;
-        addEventHandlers();
-        updateView();
-    }
-    public MenuPresenter(
-            Model model, LudusRomanusLoginView loginView, Stage stage
-    ){
-        this.model = model;
-        this.stage = stage;
-        this.view = null;
-        this.loginView = loginView;
         addEventHandlers();
         updateView();
     }
