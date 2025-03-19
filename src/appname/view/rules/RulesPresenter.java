@@ -43,7 +43,9 @@ public class RulesPresenter {
         Scene scene = new Scene(view);
 
         stage.setScene(scene);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
     }

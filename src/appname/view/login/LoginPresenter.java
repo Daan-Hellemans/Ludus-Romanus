@@ -2,6 +2,8 @@ package appname.view.login;
 
 import appname.model.LoginModel;
 import appname.model.Model;
+import appname.view.board.BoardPresenter;
+import appname.view.board.LudusRomanusBoardView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
@@ -26,11 +28,12 @@ public class LoginPresenter {
     }
 
     public void addEventHandlers(String finalName) {
-        System.out.println("Logging in as " + finalName);
 
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
                 "Welcome, " + finalName + "!", ButtonType.OK);
         successAlert.showAndWait();
+        switchToBoard();
+
 
         // TODO: Navigate to the game screen after successful login
     }
@@ -51,8 +54,29 @@ public class LoginPresenter {
         Scene scene = new Scene(view);
 
         stage.setScene(scene);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
+        stage.show();
+        scene.getStylesheets().add("Style.css");
+
+
+    }
+    private void switchToBoard(){
+        LudusRomanusBoardView viewBoard = new LudusRomanusBoardView();
+        viewBoard.setStyle("-fx-background-image: url('/board.JPEG');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+        Model model = new Model();
+        new BoardPresenter(model, viewBoard,stage);
+        Scene scene = new Scene(viewBoard);
+        stage.setScene(scene);
+        stage.setFullScreen(false);
+        stage.setWidth(1080);
+        stage.setHeight(800);
+        stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
 
     }

@@ -37,7 +37,7 @@ public class LudusRomanusLeaderboardView extends BorderPane {
         leaderboardTextArea.setStyle("-fx-background-color: rgba(255,255,255,0); " +
                 "-fx-control-inner-background: #fff5de; " +
                 "-fx-border-color: rgba(255,255,255,0); " +
-                "-fx-text-fill: #ed21cd;"+
+                "-fx-text-fill: #000000;"+
                 "-fx-font-weight: bold;"+
                 "-fx-font-style: italic;"+
                 "-fx-font-size: 20px;"+

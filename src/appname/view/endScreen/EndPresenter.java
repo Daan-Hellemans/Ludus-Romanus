@@ -1,12 +1,8 @@
 package appname.view.endScreen;
 
 import appname.model.EndScreenDataBase;
-import appname.model.LineChart;
 import appname.model.Model;
-import appname.view.leaderboard.LeaderboardPresenter;
-import appname.view.leaderboard.LudusRomanusLeaderboardView;
 import appname.view.linechart.LineChartPresenter;
-import appname.view.linechart.LudusRomanusLineChartView;
 import appname.view.linechart.LudusRomanusLineChartView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -15,8 +11,8 @@ public class EndPresenter {
     private final Model model;
     private final Stage stage;
     private EndScreenDataBase endScreenDataBase;
-    private LudusRomanusEndScreenView view;
-    public EndPresenter(Model model, Stage stage, LudusRomanusEndScreenView view) {
+    private appname.view.endScreen.LudusRomanusEndScreenView view;
+    public EndPresenter(Model model, Stage stage, appname.view.endScreen.LudusRomanusEndScreenView view) {
         this.model = model;
         this.stage = stage;
         this.view = view;
