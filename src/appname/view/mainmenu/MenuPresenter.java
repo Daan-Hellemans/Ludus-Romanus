@@ -53,6 +53,8 @@ public class MenuPresenter {
         new LoginPresenter(model1, login,stage);
 
         Scene scene1 = new Scene(login);
+        scene1.getStylesheets().add("Style.css");
+
 
         stage.setScene(scene1);
         stage.setFullScreen(false);
@@ -70,12 +72,15 @@ public class MenuPresenter {
         Model model3 = new Model();
         new RulesPresenter(model3, rules,stage);
         Scene scene3 = new Scene(rules);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(false);
         stage.setWidth(1280);
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS RULES");
         stage.show();
+
 
 
     }
@@ -88,12 +93,15 @@ public class MenuPresenter {
         Model model3 = new Model();
         new LeaderboardPresenter(model3,stage,leaderboard);
         Scene scene3 = new Scene(leaderboard);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(false);
         stage.setWidth(1280);
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS LEADERBOARD");
         stage.show();
+
 
 
 
@@ -107,6 +115,8 @@ public class MenuPresenter {
         Model model3 = new Model();
         new EndPresenter(model3,stage,endScreen);
         Scene scene3 = new Scene(endScreen);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(false);
         stage.setWidth(1280);

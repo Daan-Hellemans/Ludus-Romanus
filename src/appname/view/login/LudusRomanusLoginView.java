@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class LudusRomanusLoginView extends BorderPane {
@@ -29,12 +30,20 @@ public class LudusRomanusLoginView extends BorderPane {
     }
 
     private void initialiseNodes() {
+        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
         label = new Label("Enter Name or Select from List:");
+        label.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
         nameField = new TextField();
         nameField.setMaxWidth(250);
         nameField.setPromptText("Type your name...");
+        nameField.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
 
         playersDropdown = new ComboBox<>();
+        playersDropdown.setPromptText("select player");
+        playersDropdown.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
         ObservableList<String> playersList = FXCollections.observableArrayList(
                 "Alexandra", "Daan", "Deniss", "Shaheer"
         );
@@ -42,7 +51,11 @@ public class LudusRomanusLoginView extends BorderPane {
         playersDropdown.getSelectionModel().select(null); // No default selection
 
         loginButton = new Button("Login");
+        loginButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
         backButton = new Button("Main Menu");
+        backButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
     }
 
     private void layoutNodes() {
