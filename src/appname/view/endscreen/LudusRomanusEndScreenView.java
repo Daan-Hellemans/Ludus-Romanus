@@ -6,6 +6,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.text.Font;
 
 public class LudusRomanusEndScreenView extends BorderPane {
     private TextArea endScreenText;
@@ -16,20 +17,19 @@ public class LudusRomanusEndScreenView extends BorderPane {
         layoutNodes();
     }
     private void initialiseNodes() {
+        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
+
         DataBase.getConnection();
         EndScreenDataBase end = new EndScreenDataBase();
         next = new Button("Next");
+        next.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
         endScreenText = new TextArea(end.endScreen(1));
+        endScreenText.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
         endScreenText.setEditable(false);
         endScreenText.setWrapText(true);
-        endScreenText.setStyle("-fx-background-color: rgba(255,255,255,0); " +
-                "-fx-control-inner-background: #fff5de; " +
-                "-fx-border-color: rgba(255,255,255,0); " +
-                "-fx-text-fill: #ed21cd;"+
-                "-fx-font-weight: bold;"+
-                "-fx-font-style: italic;"+
-                "-fx-font-size: 20px;"+
-                "-fx-padding: 100px;");
+
 
     }
     private void layoutNodes() {
