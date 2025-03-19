@@ -26,6 +26,8 @@ public class Main extends Application {
         new MenuPresenter(model, view, primaryStage);
 
         Scene scene = new Scene(view);
+        scene.getStylesheets().add("Style.css");
+
 
         primaryStage.setScene(scene);
         primaryStage.setFullScreen(false);
