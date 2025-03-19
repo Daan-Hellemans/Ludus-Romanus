@@ -38,6 +38,8 @@ public class EndPresenter {
         Model model3 = new Model();
         new LineChartPresenter(linechart,model3,stage);
         Scene scene3 = new Scene(linechart);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(true);
         stage.setTitle("LUDUS ROMANUS CHART");

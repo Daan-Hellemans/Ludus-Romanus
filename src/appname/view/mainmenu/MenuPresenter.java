@@ -72,6 +72,8 @@ public class MenuPresenter {
         Model model3 = new Model();
         new RulesPresenter(model3, rules,stage);
         Scene scene3 = new Scene(rules);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(false);
         stage.setWidth(1280);
@@ -90,6 +92,8 @@ public class MenuPresenter {
         Model model3 = new Model();
         new LeaderboardPresenter(model3,stage,leaderboard);
         Scene scene3 = new Scene(leaderboard);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(false);
         stage.setWidth(1280);
@@ -109,6 +113,8 @@ public class MenuPresenter {
         Model model3 = new Model();
         new EndPresenter(model3,stage,endScreen);
         Scene scene3 = new Scene(endScreen);
+        scene3.getStylesheets().add("Style.css");
+
         stage.setScene(scene3);
         stage.setFullScreen(false);
         stage.setWidth(1280);
