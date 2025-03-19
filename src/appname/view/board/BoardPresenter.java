@@ -128,6 +128,7 @@ public class BoardPresenter {
         new MenuPresenter(model, view, stage);
 
         Scene scene = new Scene(view);
+        scene.getStylesheets().add("Style.css");
 
         stage.setScene(scene);
         stage.setFullScreen(false);

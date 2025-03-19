@@ -18,6 +18,7 @@ public class TextPopUpView extends Stage {
         textArea = new TextArea();
         closeButton = new Button("Close");
 
+
         VBox layout = new VBox(10, textArea, closeButton);
         Scene scene = new Scene(layout, 300, 200);
 

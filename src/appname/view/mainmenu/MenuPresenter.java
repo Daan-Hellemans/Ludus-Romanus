@@ -53,6 +53,8 @@ public class MenuPresenter {
         new LoginPresenter(model1, login,stage);
 
         Scene scene1 = new Scene(login);
+        scene1.getStylesheets().add("Style.css");
+
 
         stage.setScene(scene1);
         stage.setFullScreen(false);

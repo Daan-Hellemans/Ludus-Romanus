@@ -72,6 +72,8 @@ public class LoginPresenter {
         Model model = new Model();
         new BoardPresenter(model, viewBoard,stage);
         Scene scene = new Scene(viewBoard);
+        scene.getStylesheets().add("Style.css");
+
         stage.setScene(scene);
         stage.setFullScreen(false);
         stage.setWidth(1080);

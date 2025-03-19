@@ -22,6 +22,7 @@ public class LudusRomanusLeaderboardView extends BorderPane {
     }
 
     private void initialiseNodes() {
+
         menuButton = new Button("MAIN MENU");
         rank = new MenuItem("Rank");
         playerName = new MenuItem("Player Name");

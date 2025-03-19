@@ -11,6 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class LudusRomanusBoardView extends VBox {
@@ -26,10 +27,13 @@ public class LudusRomanusBoardView extends VBox {
     }
 
     private void initialiseNodes() {
+        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
+
         Image image = new Image(getClass().getResource("/tile.jpg").toExternalForm());
 
         dummyButton = new Button("Main Menu");
-        dummyButton.setPrefSize(80, 20);
+        dummyButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
 
 
         GridPane gridPane = new GridPane();
