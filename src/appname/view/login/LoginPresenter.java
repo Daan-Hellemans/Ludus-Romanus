@@ -28,7 +28,6 @@ public class LoginPresenter {
     }
 
     public void addEventHandlers(String finalName) {
-        System.out.println("Logging in as " + finalName);
 
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
                 "Welcome, " + finalName + "!", ButtonType.OK);
@@ -69,11 +68,11 @@ public class LoginPresenter {
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
         Model model = new Model();
-        new BoardPresenter(model, viewBoard);
+        new BoardPresenter(model, viewBoard,stage);
         Scene scene = new Scene(viewBoard);
         stage.setScene(scene);
         stage.setFullScreen(false);
-        stage.setWidth(1280);
+        stage.setWidth(1080);
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();

@@ -39,3 +39,17 @@ INSERT INTO turns(
          (3,3);
 
 SELECT * FROM players;
+
+/*
+ More test data for moves
+ */
+ INSERT INTO turns(
+                   game_id, duration
+ ) VALUES(1,4),
+         (1,12),
+         (1,23),
+         (1,1),
+         (1,12),
+         (1,8),
+         (1,5),
+         (1,10);

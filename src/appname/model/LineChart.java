@@ -39,6 +39,33 @@ public class LineChart {
 
         return durationsArray;
     }
+    public Double[] getValues() {
+        String query = """
+        SELECT duration
+        FROM turns
+    """;
+
+        ArrayList<Double> durationsList = new ArrayList<>();
+
+        try (PreparedStatement stm = db.connection.prepareStatement(query)) {
+            ResultSet result = stm.executeQuery();
+
+            while (result.next()) {
+                durationsList.add(result.getDouble("duration"));
+            }
+
+            result.close();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error fetching duration values from turns table!", e);
+        }
+
+        Double[] durationsArray = new Double[durationsList.size()];
+        for (int i = 0; i < durationsList.size(); i++) {
+            durationsArray[i] = durationsList.get(i);
+        }
+
+        return durationsArray;
+    }
 
 
 }

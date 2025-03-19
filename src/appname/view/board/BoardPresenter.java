@@ -1,28 +1,35 @@
 package appname.view.board;
 
 import appname.model.*;
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
 public class BoardPresenter {
     private final Model model;
     private final LudusRomanusBoardView boardView;
+    private final Stage stage;
     private int blocks = 0;
     private StackPane selectedSquare = null;
     private Rectangle selectedTile = null;
     private int selectedX = -1;
     private int selectedY = -1;
 
-    public BoardPresenter(Model model, LudusRomanusBoardView boardView) {
+    public BoardPresenter(Model model, LudusRomanusBoardView boardView, Stage stage) {
         this.model = model;
         this.boardView = boardView;
+        this.stage = stage;
         addEventHandlers();
         updateView();
     }
 
     private void addEventHandlers() {
+
         StackPane[][] grid = LudusRomanusBoardView.getGrid();
         AI ai = new AI(Difficulty.HARD, boardView);
 
@@ -100,10 +107,35 @@ public class BoardPresenter {
 
             }
         }
+        boardView.getButton().setOnAction(event -> {
+            switchToMainMenu();
+
+        });
     }
 
     private void updateView() {
         /* fills view*/
+    }
+    private void switchToMainMenu() {
+        LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
+
+        view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+
+        Model model = new Model();
+        new MenuPresenter(model, view, stage);
+
+        Scene scene = new Scene(view);
+
+        stage.setScene(scene);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
+        stage.setTitle("LUDUS ROMANUS");
+        stage.show();
+
     }
 }
 
