@@ -36,3 +36,5 @@ public class TextPopUpView extends Stage {
         return textArea.getText();
     }
 }
+
+

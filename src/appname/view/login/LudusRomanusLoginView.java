@@ -111,3 +111,5 @@ public class LudusRomanusLoginView extends BorderPane {
         return backButton;
     }
 }
+
+

@@ -5,7 +5,7 @@ package appname.model;
 import javax.swing.text.Position;
 import java.time.Duration;
 
-public class Game extends Rules {
+public class    Game extends Rules {
     private Rules rules;
 
 
