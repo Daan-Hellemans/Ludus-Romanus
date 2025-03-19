@@ -1,5 +1,6 @@
 package appname.view.board;
 
+import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
@@ -14,6 +15,7 @@ public class LudusRomanusBoardView extends GridPane {
     private static final int SIZE = 8;
     private static final int TILE_SIZE = 50;
     private static final StackPane[][] grid = new StackPane[SIZE][SIZE];
+    private static int[][] intGrid = new int[SIZE][SIZE];
 
 
     public LudusRomanusBoardView() {
@@ -41,6 +43,7 @@ public class LudusRomanusBoardView extends GridPane {
                 square.getChildren().addAll(imageView, background);
                 grid[row][col] = square;
                 add(square, col, row);
+                intGrid[row][col] = 0;
             }
         }
         setGridLinesVisible(true);
@@ -52,6 +55,21 @@ public class LudusRomanusBoardView extends GridPane {
 
     }
 
+    public void updateTile(int x, int y, String color) {
+        StackPane tile = grid[y][x];
+
+        for (Node node : tile.getChildren()) {
+            if (node instanceof Rectangle) {
+                if (color.equals("gold")) {
+                    ((Rectangle) node).setFill(Color.GOLD);
+                } else if (color.equals("darkred")) {
+                    ((Rectangle) node).setFill(Color.DARKRED);
+                }
+            }
+        }
+    }
+
+
     public static StackPane[][] getGrid() {
         return grid;
     }
@@ -60,6 +78,17 @@ public class LudusRomanusBoardView extends GridPane {
         return SIZE;
     }
 
+    public static int[][] getIntGrid() {
+        return intGrid;
+    }
+
+    public StackPane getTile(int row, int col) {
+        if (row >= 0 && row < SIZE && col >= 0 && col < SIZE) {
+            return grid[row][col];
+        } else {
+            throw new IllegalArgumentException("Row and column must be within the bounds of the board.");
+        }
+    }
 }
 
 
