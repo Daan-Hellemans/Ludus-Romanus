@@ -86,7 +86,7 @@ public class LudusRomanusBoardView extends GridPane {
         if (row >= 0 && row < SIZE && col >= 0 && col < SIZE) {
             return grid[row][col];
         } else {
-            throw new IllegalArgumentException("Row and column must be within the bounds of the board.");
+            throw new IllegalArgumentException("Row and column must be within board.");
         }
     }
 }

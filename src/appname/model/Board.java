@@ -3,7 +3,7 @@ package appname.model;
 public class Board {
     private final int rows;
     private final int cols;
-    private int[][] board;
+    private static int[][] board;
 
     public Board(int rows, int cols) {
         this.rows = rows;
@@ -11,12 +11,12 @@ public class Board {
         board = new int[rows][cols];  // 0 = empty, 1 = player, 2 = AI
     }
 
-    public int[][] getBoard() {
+    public static int[][] getBoard() {
         return board;
     }
 
     public void placePiece(int x, int y, int player) {
-        if (board[y][x] == 0) {  // Ensure tile is empty
+        if (board[y][x] == 0) {  // Make sure tile is empty
             board[y][x] = player;
         }
     }

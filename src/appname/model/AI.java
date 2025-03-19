@@ -5,7 +5,7 @@ import java.util.Random;
 public class AI extends Player {
     private boolean aiTurn;
     private final Board board;
-    private final Game game;
+    private Game game;
 
     public AI(Board board, Game game) {
         super("Bot");
@@ -15,6 +15,13 @@ public class AI extends Player {
 
     // AI places a piece randomly during the placement phase
     public void aiPlacePiece() {
+
+            if (this.game == null) {
+                System.out.println("Error: game is null in AI class!");
+                return;
+            }
+
+
         Random random = new Random();
         int rows = board.getRows();
         int cols = board.getCols();
@@ -69,6 +76,10 @@ public class AI extends Player {
 
     public void setAiTurn(boolean aiTurn) {
         this.aiTurn = aiTurn;
+    }
+
+    public void setGame(Game game) {
+        this.game = game;
     }
 }
 

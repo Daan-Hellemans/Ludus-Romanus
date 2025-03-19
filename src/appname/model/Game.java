@@ -1,15 +1,13 @@
 package appname.model;
 
 public class Game implements Rules {
-    private Rules rules;
     private Board board;
     private boolean placementPhase = true;  // Tracks if we're in placement phase
-    private int playerPiecesPlaced = 0;  // Player's placed pieces
-    private int aiPiecesPlaced = 0;  // AI's placed pieces
+    private int playerPiecesPlaced = 0;  // Pieces placed by player
+    private int aiPiecesPlaced = 0;  // Pieces placed by AI
     private AI ai;
 
-    public Game(Rules rules, Board board, AI ai) {
-        this.rules = rules;
+    public Game(Board board, AI ai) {
         this.board = board;
         this.ai = ai;
     }
@@ -43,7 +41,7 @@ public class Game implements Rules {
 
     @Override
     public boolean checkGameState() {
-        // Example: check if all pieces have been placed and the game can start
+
         return playerPiecesPlaced == 5 && aiPiecesPlaced == 5;
     }
 

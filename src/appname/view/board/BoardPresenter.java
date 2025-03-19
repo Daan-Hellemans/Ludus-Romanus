@@ -1,22 +1,26 @@
 package appname.view.board;
 
 import appname.model.*;
+import javafx.stage.Stage;
 
 public class BoardPresenter {
     private final Board board;
     private final Game game;
     private final AI ai;
     private final LudusRomanusBoardView boardView;
-    private Pos selectedPiece = null;  // Track the selected piece for movement
+    private final Stage stage;
+    private Pos selectedPiece = null;  // track selected piece for movement
 
-    public BoardPresenter(Board board, Game game, AI ai, LudusRomanusBoardView boardView) {
+    public BoardPresenter(Board board, Game game, AI ai, LudusRomanusBoardView boardView, Stage stage) {
         this.board = board;
         this.game = game;
         this.ai = ai;
         this.boardView = boardView;
+        this.stage = stage;
         addEventHandlers();
         updateView();
     }
+
 
     private void addEventHandlers() {
         int size = boardView.getSize();
@@ -54,7 +58,7 @@ public class BoardPresenter {
             // During game phase, handle piece selection and movement
             if (selectedPiece == null) {
                 // Select a piece
-                if (board.getBoard()[row][col] == 1) {  // If it's the player's piece
+                if (board.getBoard()[row][col] == 1) {  // If it's the players piece
                     selectedPiece = new Pos(col, row);
                     boardView.updateTile(col, row, "yellow");  // Highlight the selected piece
                 }
