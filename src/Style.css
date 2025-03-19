@@ -9,5 +9,5 @@
 
 .button:hover {
     -fx-background-color: rgba(255, 255, 255, 0);
-    -fx-text-fill: #575757;
+    -fx-text-fill: rgb(80, 80, 80);
 }
