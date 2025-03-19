@@ -28,12 +28,8 @@ public class LudusRomanusBoardView extends VBox {
     private void initialiseNodes() {
         Image image = new Image(getClass().getResource("/tile.jpg").toExternalForm());
 
-        // Create the button
-        Button dummyButton = new Button("Main Menu");
+        dummyButton = new Button("Main Menu");
         dummyButton.setPrefSize(80, 20);
-        dummyButton.setOnAction(event -> {
-            // Button does nothing when clicked
-        });
 
 
         GridPane gridPane = new GridPane();
@@ -60,11 +56,8 @@ public class LudusRomanusBoardView extends VBox {
 
         gridPane.setGridLinesVisible(true);
 
-        // Create a Region to control the space between the GridPane and the button
         Region spacer = new Region();
-        spacer.setPrefWidth(150); // Adjust this value to control the space between the grid and the button
-
-
+        spacer.setPrefWidth(150);
         HBox hbox = new HBox(10);
         hbox.setAlignment(Pos.CENTER);
         hbox.getChildren().addAll(gridPane, spacer, dummyButton);
@@ -75,6 +68,7 @@ public class LudusRomanusBoardView extends VBox {
     }
 
     private void layoutNodes() {
+
 
     }
 
