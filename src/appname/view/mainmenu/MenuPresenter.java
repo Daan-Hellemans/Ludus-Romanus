@@ -82,6 +82,7 @@ public class MenuPresenter {
         stage.show();
 
 
+
     }
     private void switchToLeaderBoardScene() {
         LudusRomanusLeaderboardView leaderboard = new LudusRomanusLeaderboardView();
