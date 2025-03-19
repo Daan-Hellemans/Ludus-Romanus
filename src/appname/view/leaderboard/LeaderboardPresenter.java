@@ -48,7 +48,7 @@ public class LeaderboardPresenter {
                 filterMoveCount();
             });
             view.getAverageTurnDuration().setOnAction(event -> {
-               filterTurnDuration();
+                filterTurnDuration();
             });
             view.getButton().setOnAction(event -> {
                 switchToMainMenu();
@@ -153,5 +153,3 @@ public class LeaderboardPresenter {
 
 
 }
-
-

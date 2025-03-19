@@ -87,7 +87,7 @@ public class MenuPresenter {
     private void switchToLeaderBoardScene() {
         LudusRomanusLeaderboardView leaderboard = new LudusRomanusLeaderboardView();
         leaderboard.setStyle("-fx-background-image: url('/Image.jpg');" +
-        "-fx-background-size: 100% 100%;" +
+                "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
         Model model3 = new Model();
@@ -126,6 +126,3 @@ public class MenuPresenter {
 
     }
 }
-
-
-

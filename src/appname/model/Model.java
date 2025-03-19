@@ -1,14 +1,15 @@
 package appname.model;
 
-import javafx.css.Rule;
-
 public class Model {
 
-
+    // private attributes
 
     public Model() {
-
+        // Constructor
     }
 
+    // methods with business logic
+
+    // necessary getters and setters
 
 }

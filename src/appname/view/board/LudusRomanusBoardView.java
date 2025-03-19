@@ -1,22 +1,25 @@
 package appname.view.board;
 
-import javafx.scene.Node;
+import appname.model.Model;
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresenter;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
-import javafx.geometry.Pos;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
-public class LudusRomanusBoardView extends GridPane {
+public class LudusRomanusBoardView extends VBox {
 
     private static final int SIZE = 8;
     private static final int TILE_SIZE = 50;
     private static final StackPane[][] grid = new StackPane[SIZE][SIZE];
-    private static int[][] intGrid = new int[SIZE][SIZE];
-
+    private Button dummyButton;
 
     public LudusRomanusBoardView() {
         initialiseNodes();
@@ -24,8 +27,17 @@ public class LudusRomanusBoardView extends GridPane {
     }
 
     private void initialiseNodes() {
+        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
+
         Image image = new Image(getClass().getResource("/tile.jpg").toExternalForm());
 
+        dummyButton = new Button("Main Menu");
+        dummyButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
+
+
+        GridPane gridPane = new GridPane();
+        gridPane.setAlignment(Pos.CENTER);
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 StackPane square = new StackPane();
@@ -42,33 +54,31 @@ public class LudusRomanusBoardView extends GridPane {
 
                 square.getChildren().addAll(imageView, background);
                 grid[row][col] = square;
-                add(square, col, row);
-                intGrid[row][col] = 0;
+                gridPane.add(square, col, row);
             }
         }
-        setGridLinesVisible(true);
+
+        gridPane.setGridLinesVisible(true);
+
+        Region spacer = new Region();
+        spacer.setPrefWidth(150);
+        HBox hbox = new HBox(10);
+        hbox.setAlignment(Pos.CENTER);
+        hbox.getChildren().addAll(gridPane, spacer, dummyButton);
+
+
+        this.getChildren().add(hbox);
+        this.setAlignment(Pos.CENTER);
     }
-
-
 
     private void layoutNodes() {
 
+
     }
 
-    public void updateTile(int x, int y, String color) {
-        StackPane tile = grid[y][x];
-
-        for (Node node : tile.getChildren()) {
-            if (node instanceof Rectangle) {
-                if (color.equals("gold")) {
-                    ((Rectangle) node).setFill(Color.GOLD);
-                } else if (color.equals("darkred")) {
-                    ((Rectangle) node).setFill(Color.DARKRED);
-                }
-            }
-        }
+    Button getButton(){
+        return dummyButton;
     }
-
 
     public static StackPane[][] getGrid() {
         return grid;
@@ -78,17 +88,4 @@ public class LudusRomanusBoardView extends GridPane {
         return SIZE;
     }
 
-    public static int[][] getIntGrid() {
-        return intGrid;
-    }
-
-    public StackPane getTile(int row, int col) {
-        if (row >= 0 && row < SIZE && col >= 0 && col < SIZE) {
-            return grid[row][col];
-        } else {
-            throw new IllegalArgumentException("Row and column must be within board.");
-        }
-    }
 }
-
-
