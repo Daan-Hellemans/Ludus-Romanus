@@ -24,13 +24,12 @@ public class Main extends Application {
 
         Model model = new Model();
         new MenuPresenter(model, view, primaryStage);
-
         Scene scene = new Scene(view);
         scene.getStylesheets().add("Style.css");
 
 
         primaryStage.setScene(scene);
-        primaryStage.setFullScreen(false);
+        primaryStage.setFullScreen(true);
         primaryStage.setWidth(1280);
         primaryStage.setHeight(800);
         primaryStage.setTitle("LUDUS ROMANUS");
