@@ -59,6 +59,8 @@ public class LoginPresenter {
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
+        scene.getStylesheets().add("Style.css");
+
 
     }
     private void switchToBoard(){
