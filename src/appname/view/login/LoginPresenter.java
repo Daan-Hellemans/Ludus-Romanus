@@ -1,11 +1,11 @@
 package appname.view.login;
 
-import appname.model.LoginModel;
-import appname.model.Model;
+import appname.model.*;
 import appname.view.board.BoardPresenter;
 import appname.view.board.LudusRomanusBoardView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
+import javafx.css.Rule;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -63,14 +63,20 @@ public class LoginPresenter {
 
 
     }
-    private void switchToBoard(){
+    private void switchToBoard() {
         LudusRomanusBoardView viewBoard = new LudusRomanusBoardView();
         viewBoard.setStyle("-fx-background-image: url('/board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
-        Model model = new Model();
-        new BoardPresenter(model, viewBoard,stage);
+
+        Board board = new Board(8, 8);
+        AI ai = new AI(board, null);  // Create AI with a temporary null game reference
+        Game game = new Game(board, ai);  // Now create the Game with AI
+        ai.setGame(game);  // Set the correct game reference in AI
+
+
+        new BoardPresenter(board, game, ai, viewBoard, stage);
         Scene scene = new Scene(viewBoard);
         scene.getStylesheets().add("Style.css");
 
@@ -80,6 +86,6 @@ public class LoginPresenter {
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
-
     }
+
 }
