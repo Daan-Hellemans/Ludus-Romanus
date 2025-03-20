@@ -25,18 +25,16 @@ public class LudusRomanusLineChartView extends BorderPane {
     private void initialiseNodes() {
         DataBase.getConnection();
         values = chart.getLineChartValues(1);
-        Double[] array = new Double[chart.getValues().length];
+        Double[] array;
         array = chart.getValues();
         chart.findOutlierBounds(array);
 
         double lowerBound = chart.getLowOutliers();
-        System.out.println(lowerBound + " This is the lower bound");
         double upperBound = chart.getHighOutliers();
-        System.out.println(upperBound + " This is the upper bound");
 
         lineChart = new LineChart<>(new CategoryAxis(), new NumberAxis());
         XYChart.Series<String, Number> series1 = new XYChart.Series<>();
-        series1.setName("Average turn duration");
+        series1.setName("Turn duration");
 
         for (int i = 0; i < values.length; i++) {
             Double value = values[i];
