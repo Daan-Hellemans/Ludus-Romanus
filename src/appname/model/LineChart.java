@@ -4,9 +4,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class LineChart {
     DataBase db = new DataBase();
+    private Double lowOutliers;
+    private Double highOutliers;
 
 
 
@@ -66,6 +69,41 @@ public class LineChart {
 
         return durationsArray;
     }
+    public void findOutlierBounds(Double[] data) {
+        if (data == null || data.length < 2) {
+            throw new IllegalArgumentException("Array must contain at least two elements");
+        }
+
+        Arrays.sort(data);
+
+        double q1 = findMedian(data, 0, data.length / 2 - 1);
+        double q3 = findMedian(data, (data.length + 1) / 2, data.length - 1);
+
+        double iqr = q3 - q1;
+
+        double lowerBound = q1 - 1.5 * iqr;
+        double upperBound = q3 + 1.5 * iqr;
+        this.lowOutliers = lowerBound;
+        this.highOutliers = upperBound;
 
 
+    }
+
+    private double findMedian(Double[] array, int start, int end) {
+        int length = end - start + 1;
+        int middle = start + length / 2;
+        if (length % 2 == 0) {
+            return (array[middle - 1] + array[middle]) / 2.0;
+        } else {
+            return array[middle];
+        }
+    }
+
+    public Double getLowOutliers() {
+        return lowOutliers;
+    }
+
+    public Double getHighOutliers() {
+        return highOutliers;
+    }
 }
