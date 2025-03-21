@@ -1,15 +1,19 @@
 package appname.model;
 
 public class Model {
-
-    // private attributes
+    private final GameSession gameSession;
+    private final GameController gameController;
 
     public Model() {
-        // Constructor
+        this.gameSession = new GameSession(new Game(new Board()));
+        this.gameController = new GameController(gameSession);
     }
 
-    // methods with business logic
+    public GameSession getGameSession() {
+        return gameSession;
+    }
 
-    // necessary getters and setters
-
+    public GameController getGameController() {
+        return gameController;
+    }
 }

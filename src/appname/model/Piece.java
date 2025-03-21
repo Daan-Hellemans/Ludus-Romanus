@@ -3,15 +3,29 @@ package appname.model;
 public class Piece {
     private int posX;
     private int posY;
+    private int owner;
 
 
-    public Piece(int posX, int posY) {
+    public Piece(int posX, int posY, int owner) {
         this.posX = posX;
         this.posY = posY;
+        this.owner = owner;
     }
     public void update(Pos pos) {
         this.posX = pos.getPosX();
         this.posY = pos.getPosY();
 
+    }
+
+    public int getPosX() {
+        return posX;
+    }
+
+    public int getPosY() {
+        return posY;
+    }
+
+    public int getOwner() {
+        return owner;
     }
 }
