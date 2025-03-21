@@ -1,6 +1,9 @@
 package appname.view.linechart;
 
 import appname.model.Model;
+import appname.view.mainmenu.LudusRomanusMainMenuView;
+import appname.view.mainmenu.MenuPresenter;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class LineChartPresenter {
@@ -16,10 +19,35 @@ public class LineChartPresenter {
         updateView();
     }
     public void addEventHandlers(){
+        view.getButton().setOnAction(event -> switchToMainMenu());
 
 
     }
     public void updateView(){
+
+    }
+
+    private void switchToMainMenu() {
+        LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
+
+        view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+
+        Model model = new Model();
+        new MenuPresenter(model, view, stage);
+
+        Scene scene = new Scene(view);
+
+        stage.setScene(scene);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
+        stage.setTitle("LUDUS ROMANUS");
+        stage.show();
+        scene.getStylesheets().add("Style.css");
+
 
     }
 }
