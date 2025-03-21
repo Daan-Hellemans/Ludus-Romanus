@@ -11,6 +11,7 @@ public class TextPopUpView extends Stage {
     private TextArea textArea;
     private Button closeButton;
 
+
     public TextPopUpView() {
         this.initModality(Modality.APPLICATION_MODAL);
         this.setTitle("Enter Text");
