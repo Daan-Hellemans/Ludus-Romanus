@@ -28,107 +28,14 @@ public class LeaderboardPresenter {
     }
 
     private void addEventHandlers() {
-        if(view != null) {
-            view.getPlayerName().setOnAction(event -> {
-                filterName();
 
-            });
-            view.getLosses().setOnAction(event -> {
-                filterLosses();
-
-            });
-            view.getWins().setOnAction(event -> {
-                filterWins();
-
-            });
-            view.getWinRate().setOnAction(event -> {
-                filterWinRate();
-            });
-            view.getAverageMoveCount().setOnAction(event -> {
-                filterMoveCount();
-            });
-            view.getAverageTurnDuration().setOnAction(event -> {
-                filterTurnDuration();
-            });
-            view.getButton().setOnAction(event -> {
-                switchToMainMenu();
-            });
-        }
 
 
     }
     private void updateView() {
     }
 
-    private void filterName(){
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
 
-        DataBase.getConnection();
-
-        TextPopUpView view1 = new TextPopUpView();
-        new TextPopUpPresenter(view1);
-        view1.showAndWait();
-        Leaderboard leaderboard = new Leaderboard();
-        view.getLeaderboardTextArea().setText(leaderboard.filterName(view1.getText()));
-        view.getLeaderboardTextArea().setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
-
-    }
-    private void filterLosses(){
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
-
-        DataBase.getConnection();
-
-        Leaderboard leaderboard = new Leaderboard();
-        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(5));
-        view.getLeaderboardTextArea().setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
-
-    }
-    private void filterWins(){
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
-
-        DataBase.getConnection();
-
-        Leaderboard leaderboard = new Leaderboard();
-        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(4));
-        view.getLeaderboardTextArea().setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
-    }
-    private void filterWinRate(){
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
-
-        DataBase.getConnection();
-
-        Leaderboard leaderboard = new Leaderboard();
-        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(6));
-        view.getLeaderboardTextArea().setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
-
-    }
-    private void filterMoveCount(){
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
-
-        DataBase.getConnection();
-
-        Leaderboard leaderboard = new Leaderboard();
-        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(7));
-        view.getLeaderboardTextArea().setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
-
-    }
-    private void filterTurnDuration(){
-        DataBase.getConnection();
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
-
-        Leaderboard leaderboard = new Leaderboard();
-        EndScreenDataBase end = new EndScreenDataBase();
-        view.getLeaderboardTextArea().setText(leaderboard.getLeaderboardSortBy(8));
-        view.getLeaderboardTextArea().setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
-
-
-    }
     private void switchToMainMenu() {
         LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
 
@@ -150,6 +57,4 @@ public class LeaderboardPresenter {
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
     }
-
-
 }

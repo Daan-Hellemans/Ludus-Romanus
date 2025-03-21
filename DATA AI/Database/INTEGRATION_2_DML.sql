@@ -72,3 +72,7 @@ INSERT INTO turns(
          (2,9),
          (2,9),
          (2,9);
+INSERT INTO game_sessions(game_status, duration, player_id, winner) VALUES(
+                                                                           FALSE,10,4,4
+                                                                          );
+INSERT INTO turns(game_id, duration) VALUES (6,10);
