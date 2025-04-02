@@ -12,66 +12,72 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 public class LoginPresenter {
-    private LudusRomanusLoginView view;
-    private Stage stage;
+    private final LoginModel model;
+    private final LudusRomanusLoginView view;
+    private final Stage stage;
 
-    public LoginPresenter(LoginModel model1, LudusRomanusLoginView view, Stage primaryStage) {
+    public LoginPresenter(LoginModel model, LudusRomanusLoginView view, Stage stage) {
+        this.model = model;
         this.view = view;
-        this.stage = primaryStage;
-        this.view.setPresenter(this);
+        this.stage = stage;
         addEventHandlers();
         updateView();
     }
 
     private void addEventHandlers() {
-        view.getButton().setOnAction(event -> switchToMainMenu());
+        view.getLoginButton().setOnAction(e -> {
+            String input = view.getNameField().getText();
+            String dropdownSelection = view.getPlayersDropdown().getValue();
+
+            String finalName = (input != null && !input.isBlank()) ? input : dropdownSelection;
+
+            if (!model.isValidName(finalName)) {
+                view.showError("Please enter or select a valid name.");
+                return;
+            }
+
+            model.setPlayerName(finalName);
+
+            Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
+                    "Welcome, " + finalName + "!", ButtonType.OK);
+            successAlert.showAndWait();
+
+            switchToBoard();
+        });
+
+        view.getBackButton().setOnAction(e -> switchToMainMenu());
     }
-
-    public void addEventHandlers(String finalName) {
-
-        Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
-                "Welcome, " + finalName + "!", ButtonType.OK);
-        successAlert.showAndWait();
-        switchToBoard();
-
-
-        // TODO: Navigate to the game screen after successful login
-    }
-
-    private void updateView() {/* fills view*/}
 
     private void switchToMainMenu() {
-        LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
-
-        view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
+        LudusRomanusMainMenuView mainMenuView = new LudusRomanusMainMenuView();
+        mainMenuView.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        Model model = new Model();
-        new MenuPresenter(model, view, stage);
-
-        Scene scene = new Scene(view);
+        Model newModel = new Model();
+        new MenuPresenter(newModel, mainMenuView, stage);
+        Scene scene = new Scene(mainMenuView);
 
         stage.setScene(scene);
         stage.setFullScreen(false);
         stage.setWidth(1280);
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
-        stage.show();
         scene.getStylesheets().add("Style.css");
-
-
+        stage.show();
     }
-    private void switchToBoard(){
-        LudusRomanusBoardView viewBoard = new LudusRomanusBoardView();
-        viewBoard.setStyle("-fx-background-image: url('/board.JPEG');" +
+
+    private void switchToBoard() {
+        LudusRomanusBoardView boardView = new LudusRomanusBoardView();
+        boardView.setStyle("-fx-background-image: url('/board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
+
         Model model = new Model();
-        new BoardPresenter(model, viewBoard,stage);
-        Scene scene = new Scene(viewBoard);
+        new BoardPresenter(model, boardView, stage);
+        Scene scene = new Scene(boardView);
         scene.getStylesheets().add("Style.css");
 
         stage.setScene(scene);
@@ -80,6 +86,9 @@ public class LoginPresenter {
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
+    }
 
+    private void updateView() {
+        // No default UI update needed
     }
 }

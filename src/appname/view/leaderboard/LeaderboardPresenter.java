@@ -27,11 +27,13 @@ public class LeaderboardPresenter {
 
     }
 
-    private void addEventHandlers() {
-
+    public void addEventHandlers(){
+        view.getMainMenuButton().setOnAction(e -> switchToMainMenu());
 
 
     }
+
+
     private void updateView() {
     }
 

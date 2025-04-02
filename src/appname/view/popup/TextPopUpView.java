@@ -25,14 +25,14 @@ public class TextPopUpView extends Stage {
         this.setScene(scene);
     }
 
-    public TextArea getTextArea() {
+    TextArea getTextArea() {
         return textArea;
     }
 
-    public Button getCloseButton() {
+    Button getCloseButton() {
         return closeButton;
     }
-    public String getText() {
+    String getText() {
         return textArea.getText();
     }
 }

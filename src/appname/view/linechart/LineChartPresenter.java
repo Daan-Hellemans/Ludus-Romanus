@@ -18,11 +18,17 @@ public class LineChartPresenter {
         addEventHandlers();
         updateView();
     }
+
+
     public void addEventHandlers(){
-        view.getButton().setOnAction(event -> switchToMainMenu());
+        view.getMainMenuButton().setOnAction(e -> {
+            switchToMainMenu();
+        });
 
 
     }
+
+
     public void updateView(){
 
     }
