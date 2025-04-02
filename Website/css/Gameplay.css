@@ -42,3 +42,33 @@ button::after {
 button:hover::after {
     transform: scaleX(1);
 }
+
+.demo{
+    position: fixed;
+    top: 150px;
+    left: 230px;
+}
+
+.AI{
+    position: fixed;
+    top: 150px;
+    left: 950px;
+}
+
+.player{
+    position: fixed;
+    top: 430px;
+    left: 950px;
+}
+
+.top-l{
+    position: fixed;
+    top: 100px;
+    left: 1080px;
+}
+
+.bot-l{
+    position: fixed;
+    top: 540px;
+    left: 850px;
+}
