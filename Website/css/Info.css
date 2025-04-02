@@ -78,7 +78,7 @@ button:hover::after {
 }
 
 
-.key-features h2{
+.gameplay-experience h2{
     position: absolute;
     top: 300px;
     left: 120px;
@@ -102,7 +102,7 @@ button:hover::after {
     -webkit-background-clip: text;
     background-clip: text;
 }
-.key-features p{
+.gameplay-experience p{
     position: absolute;
     top: 345px;
     left: 125px;
@@ -141,6 +141,39 @@ button:hover::after {
     top: 545px;
     left: 125px;
     right: 825px;
+    color: white;
+    font-size: 15px;
+}
+
+.advanced-rules h2{
+    position: absolute;
+    top: 110px;
+    left: 800px;
+
+    color: transparent;
+    font-family: 'Times New Roman',serif;
+    letter-spacing: 5px;
+    font-size: 17pt;
+    background-image: linear-gradient(
+            to right,
+            #462523 0,
+            #cb9b51 22%,
+            #f6e27a 45%,
+            #f6f2c0 50%,
+            #f6e27a 55%,
+            #cb9b51 78%,
+            #462523 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.advanced-rules p{
+    position: absolute;
+    top: 160px;
+    left: 805px;
+    right: 300px;
     color: white;
     font-size: 15px;
 }
