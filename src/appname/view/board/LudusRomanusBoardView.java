@@ -84,7 +84,7 @@ public class LudusRomanusBoardView extends VBox {
         return grid;
     }
 
-    public int getSize() {
+    int getSize() {
         return SIZE;
     }
 

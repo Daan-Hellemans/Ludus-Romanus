@@ -38,10 +38,10 @@ public class LudusRomanusEndScreenView extends BorderPane {
         setAlignment(next, Pos.BOTTOM_CENTER);
 
     }
-    public TextArea getEndScreenText() {
+    TextArea getEndScreenText() {
         return endScreenText;
     }
-    public Button getNext() {
+    Button getNext() {
         return next;
     }
 

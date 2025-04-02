@@ -26,10 +26,10 @@ public class Move {
 
 
 
-    public int getStartX() { return startX; }
-    public int getStartY() { return startY; }
-    public int getEndX() { return endX; }
-    public int getEndY() { return endY; }
-    public int getDuration() { return duration; }
-    public Placement getPlacement() { return placement; }
+    public int getStartX() {return startX;}
+    public int getStartY() {return startY;}
+    public int getEndX() {return endX;}
+    public int getEndY() {return endY;}
+    public int getDuration() {return duration;}
+    public Placement getPlacement() {return placement;}
 }

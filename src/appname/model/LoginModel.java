@@ -1,19 +1,18 @@
 package appname.model;
 
 public class LoginModel {
-    private String username;
-    private String selectedPlayer;
+    private String playerName;
 
-    public void setCurrentUser(String username, String selectedPlayer) {
-        this.username = username;
-        this.selectedPlayer = selectedPlayer;
+    public boolean isValidName(String name) {
+        return name != null && !name.trim().isEmpty();
     }
 
-    public String getUsername() {
-        return username;
+    public void setPlayerName(String name) {
+        this.playerName = name;
     }
 
-    public String getSelectedPlayer() {
-        return selectedPlayer;
+    public String getPlayerName() {
+        return playerName;
     }
 }
+

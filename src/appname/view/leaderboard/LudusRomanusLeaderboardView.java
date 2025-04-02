@@ -4,14 +4,16 @@ import appname.model.LeaderBoardEntry;
 import appname.model.Leaderboard;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 
 public class LudusRomanusLeaderboardView extends BorderPane {
     private TableView<LeaderBoardEntry> tableView = new TableView<>();
     private ObservableList<LeaderBoardEntry> data = FXCollections.observableArrayList();
+    private Button mainMenuButton;
 
     public LudusRomanusLeaderboardView() {
         initialiseNodes();
@@ -19,10 +21,13 @@ public class LudusRomanusLeaderboardView extends BorderPane {
     }
 
     private void initialiseNodes() {
+
+        mainMenuButton = new Button("Main Menu");
+
+
         TableColumn<LeaderBoardEntry, String> rankColumn = new TableColumn<>("Rank");
         rankColumn.setCellValueFactory(cellData ->
-                new SimpleStringProperty(String.valueOf(data.indexOf(cellData.getValue()) + 1))
-        );
+                new SimpleStringProperty(String.valueOf(data.indexOf(cellData.getValue()) + 1)));
 
         TableColumn<LeaderBoardEntry, String> playerColumn = new TableColumn<>("Player Name");
         playerColumn.setCellValueFactory(cellData -> cellData.getValue().playerNameProperty());
@@ -48,11 +53,22 @@ public class LudusRomanusLeaderboardView extends BorderPane {
         TableColumn<LeaderBoardEntry, Double> avgTurnDurationColumn = new TableColumn<>("Avg Turn Duration");
         avgTurnDurationColumn.setCellValueFactory(cellData -> cellData.getValue().avgTurnDurationProperty().asObject());
 
-        tableView.getColumns().addAll(rankColumn, playerColumn, gamesColumn, winsColumn, lossesColumn,
-                winPercentageColumn, movesColumn, avgMovesColumn, avgTurnDurationColumn);
+        tableView.getColumns().addAll(
+                rankColumn, playerColumn, gamesColumn, winsColumn, lossesColumn,
+                winPercentageColumn, movesColumn, avgMovesColumn, avgTurnDurationColumn
+        );
 
         loadLeaderboardData();
         tableView.setItems(data);
+    }
+
+    private void layoutNodes() {
+        setCenter(tableView);
+
+        HBox bottom = new HBox(mainMenuButton);
+        bottom.setAlignment(Pos.CENTER);
+        bottom.setPadding(new Insets(10));
+        setBottom(bottom);
     }
 
     private void loadLeaderboardData() {
@@ -60,7 +76,8 @@ public class LudusRomanusLeaderboardView extends BorderPane {
         data.setAll(leaderboard.getLeaderBoard());
     }
 
-    private void layoutNodes() {
-        setCenter(tableView);
+
+    Button getMainMenuButton() {
+        return mainMenuButton;
     }
 }
