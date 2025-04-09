@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #f7f7f7;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.button-container {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    top: 0;
+    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    padding: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 0 0 15px 15px;
+}
+
+button {
+    border: none;
+    background-color: transparent;
+    color: white;
+    font-size: 13px;
+    font-family: 'Quicksand', sans-serif;
+    transition: color 0.3s ease;
+    padding: 10px 20px;
+    cursor: pointer;
+    position: relative;
+}
+
+button:hover {
+    color: #ffffff;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #462523, rgb(255, 255, 255));
+    bottom: -5px;
+    left: 0;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease-out;
+}
+
+button:hover::after {
+    transform: scaleX(1);
+}
+
+.section-container {
+    position: relative;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%); /* Centering the container */
+    width: 90%; /* Make sure it's not too wide */
+    max-width: 1200px; /* Max width to prevent overflow */
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.section-container blockquote {
+    text-align: left;
+    font-size: 1.2em;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: #555;
+    border-left: 3px solid #8c1e27; /* Subtle accent color */
+    padding-left: 10px;
+}
+
+h2, h3 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.4em;
+    margin-top: 40px;
+}
+
+h2 {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 2px;
+    bottom: 0;
+    left: 25%;
+}
+
+ol, ul {
+    line-height: 1.8;
+}
+
+ol li, ul li {
+    margin-bottom: 10px;
+}
+
+.note {
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 15px;
+}
+
+.gameplay-box {
+    background: #f7f7f7;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.gameplay-box h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 600;
+    position: relative;
+}
+
+.gameplay-box h2::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 2px;
+    bottom: 0;
+    left: 35%;
+}
+
+.gameplay-box p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.6;
+}
