@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300&display=swap');
 
 body{
     background-color: #1e1e1e;
@@ -53,6 +54,162 @@ button:hover::after {
     transform: scaleX(1);
 }
 
+.card-container {
+    position: absolute;
+    top: 600px;
+    right: 0px;
+    left: 0px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card1 {
+    background: white;
+    padding: 20px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 1200px;
+    height: 200px;
+    position: absolute;
+    top: 10px;
+    right: 0px;
+    border-radius: 30px 0px 0px 30px ;
+}
+
+.card1 h3{
+    position: absolute;
+    font-family: 'Rajdhani', sans-serif;
+    text-align: center;
+    top: -70px;
+    left: 20px;
+    font-size: 150px;
+}
+
+.card1 video{
+    position: absolute;
+    top: 32px;
+    right: 32px;
+}
+
+.card1 p{
+    position: absolute;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 20px;
+    text-align: right;
+    top: 25px;
+    left: 550px;
+    right: 400px;
+}
+
+.card1 img{
+    position: absolute;
+    top: 80px;
+    left: 0px;
+    width: 500px;
+}
+
+.card2 {
+    background: white;
+    padding: 20px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 1200px;
+    height: 200px;
+    position: absolute;
+    top: 410px;
+    left: 0px;
+    border-radius: 0px 30px 30px 0px ;
+}
+
+.card2 p{
+    position: absolute;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 20px;
+    text-align: left;
+    top: 15px;
+    right: 550px;
+    left: 400px;
+}
+
+.card2 video{
+    position: absolute;
+    top: 32px;
+    left: 32px;
+}
+
+.card2 img{
+    position: absolute;
+    top: 80px;
+    right: -1px;
+    width: 500px;
+}
+
+.card3 {
+    background: white;
+    padding: 20px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 1200px;
+    height: 200px;
+    position: absolute;
+    top: 810px;
+    right: 0px;
+    border-radius: 30px 0px 0px 30px ;
+}
+
+.card3 p{
+    position: absolute;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 20px;
+    text-align: right;
+    top: 15px;
+    left: 550px;
+    right: 400px;
+}
+
+.card3 video{
+    position: absolute;
+    top: 32px;
+    right: 32px;
+}
+
+.card3 img{
+    position: absolute;
+    top: 80px;
+    left: 0px;
+    width: 500px;
+}
+
+.card4 {
+    background: white;
+    padding: 20px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 1000px;
+    height: 650px;
+    position: absolute;
+    top: 1210px;
+    border-radius: 30px 30px 30px 30px ;
+}
+
+.card4 img{
+    position: absolute;
+    top: 40px;
+    left: 260px;
+    width: 500px;
+    align-content: center;
+}
+
+.card4 video{
+    position: absolute;
+    top: 160px;
+    right: 80px;
+    left: 80px;
+    width: 870px;
+}
 
 
 .footer {
@@ -60,7 +217,7 @@ button:hover::after {
     padding: 30px 40px;
     font-weight: 300;
     position: absolute;
-    top: 900px;
+    top: 2700px;
     width: 93%;
     align-content: center;
 }
