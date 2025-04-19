@@ -29,6 +29,7 @@ public class EndPresenter {
     }
     private void updateView() {/* fills view*/}
 
+
     private void switchToGraph(){
         LudusRomanusLineChartView linechart = new LudusRomanusLineChartView();
         linechart.setStyle("-fx-background-image: url('/Image.jpg');" +

@@ -11,16 +11,26 @@ public class Move {
 
 
     public Move(Placement placement, int duration) {
+        Pos start = placement.getStartPos();
+        Pos end = placement.getEndPos();
 
-        if (placement == null || placement.getStartPos() == null || placement.getEndPos() == null) {
-            throw new IllegalArgumentException("Invalid place for move");
+        if (start != null) {
+            this.startX = start.getPosX();
+            this.startY = start.getPosY();
+        } else {
+            this.startX = -1;
+            this.startY = -1;
+
         }
-        this.startX = placement.getStartPos().getPosX();
-        this.startY = placement.getStartPos().getPosY();
-        this.endX = placement.getEndPos().getPosX();
-        this.endY = placement.getEndPos().getPosY();
-        this.duration = duration;
-        this.placement = placement;
+
+        if (end != null) {
+            this.endX = end.getPosX();
+            this.endY = end.getPosY();
+        } else {
+            this.endX = -1;
+            this.endY = -1;
+
+        }
     }
 
 
