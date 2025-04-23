@@ -229,10 +229,13 @@ public class Game implements Rules {
         int endX = end.getPosX();
         int endY = end.getPosY();
 
-        // move must be horizontal or vertical
-        if (startX != endX && startY != endY){
+        // Move must be horizontal or vertical
+        if (startX != endX && startY != endY) {
             return false;
         }
+
+        Piece piece = board.getPiece(startX, startY);
+        if (piece == null) return false;
 
         int dx = Integer.compare(endX, startX);
         int dy = Integer.compare(endY, startY);
@@ -240,20 +243,22 @@ public class Game implements Rules {
         int x = startX + dx;
         int y = startY + dy;
 
+        // for normal pieces path must be clear, Dux can jump over other pieces
 
-        // MAke sure that all cells between start and end are empty (no jumping over pieces)
         while (x != endX || y != endY) {
             if (!board.isCellEmpty(x, y)) {
-                return false;
+                if (!piece.isDux()) {
+                    return false;
+                }
             }
             x += dx;
             y += dy;
         }
 
 
-        // Make sure the destination cell is empty
         return board.isCellEmpty(endX, endY);
     }
+
 
     @Override
     public boolean checkGameState() {
