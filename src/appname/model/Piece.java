@@ -4,6 +4,7 @@ public class Piece {
     private int posX;
     private int posY;
     private int owner;
+    private int testVar;
 
 
     public Piece(int posX, int posY, int owner) {
