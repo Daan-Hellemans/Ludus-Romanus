@@ -1,8 +1,7 @@
 package appname.model;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.List;
 
 public class DataBase {
     private static final String URL = "jdbc:postgresql://10.134.178.24:5432/game";
@@ -12,7 +11,6 @@ public class DataBase {
 
     public static Connection connection;
 
-    //get connection
     public static Connection getConnection() {
         if (connection == null) {
             try {
@@ -25,7 +23,6 @@ public class DataBase {
         return connection;
     }
 
-    //close connection
     public static void closeConnection() {
         if (connection != null) {
             try {
@@ -43,6 +40,40 @@ public class DataBase {
 
 
     }
+    public int saveGame(int player_id, List<Move> moves) {
+        int gameId = -1;
+        String insertGameSQL = "INSERT INTO Game_sessions (player_id, duration, game_status) VALUES (?, ?, ?) RETURNING game_id";
+        String insertTurnSQL = "INSERT INTO Turns (game_id, duration) VALUES (?, ?)";
 
+        try (Connection conn = getConnection();
+             PreparedStatement gameStmt = conn.prepareStatement(insertGameSQL);
+             PreparedStatement turnStmt = conn.prepareStatement(insertTurnSQL)) {
 
+            int totalDuration = moves.stream().mapToInt(Move::getDuration).sum();
+
+            gameStmt.setInt(1, player_id);
+            gameStmt.setInt(2, totalDuration);
+            gameStmt.setBoolean(3, false);
+
+            ResultSet rs = gameStmt.executeQuery();
+            if (rs.next()) {
+                gameId = rs.getInt(1);
+            } else {
+                throw new SQLException("Failed to retrieve game ID.");
+            }
+
+            for (Move move : moves) {
+                turnStmt.setInt(1, gameId);
+                turnStmt.setInt(2, move.getDuration());
+                turnStmt.executeUpdate();
+            }
+
+            System.out.println("Game and turns inserted successfully with Game ID: " + gameId);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return gameId;
+    }
 }
