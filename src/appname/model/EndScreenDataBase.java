@@ -21,7 +21,7 @@ public class EndScreenDataBase {
         FROM players p
         LEFT JOIN game_sessions gs ON p.player_id = gs.player_id
         LEFT JOIN turns t ON gs.game_id = t.game_id
-        LEFT JOIN players w ON gs.winner = w.player_id  -- Join to get winner's name
+        LEFT JOIN players w ON gs.winner = w.player_id
         WHERE gs.game_id = ?
         GROUP BY p.player_name, p.player_id, gs.game_id, gs.winner, w.player_name;
     """;
@@ -29,7 +29,7 @@ public class EndScreenDataBase {
             StringBuilder gameDetails = new StringBuilder();
 
             try (PreparedStatement stm = db.connection.prepareStatement(query)) {
-                stm.setInt(1, game_id);  // Set the game_id parameter for the query
+                stm.setInt(1, game_id);
                 ResultSet result = stm.executeQuery();
 
                 if (result.next()) {
@@ -39,7 +39,6 @@ public class EndScreenDataBase {
                     int totalTurns = result.getInt("total_turns");
                     double avgDurationPerMove = result.getDouble("avg_duration_per_move");
 
-                    // Format the details as a string
                     gameDetails.append(String.format("Game ID: %d\n", game_id));
                     gameDetails.append(String.format("Winner: %s\n", winnerName));
                     gameDetails.append(String.format("Total Moves: %d\n", totalMoves));

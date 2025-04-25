@@ -18,7 +18,8 @@ public class LeaderBoardEntry {
         this.totalGames = new SimpleIntegerProperty(totalGames);
         this.totalWins = new SimpleIntegerProperty(totalWins);
         this.totalLosses = new SimpleIntegerProperty(totalLosses);
-        this.winPercentage = new SimpleDoubleProperty(totalGames > 0 ? (double) totalWins / totalGames * 100 : 0);
+        this.winPercentage = new SimpleDoubleProperty(Math.round((totalGames > 0 ? (double) totalWins / totalGames * 100 : 0)*100.0)/100.0);
+
         this.totalMoves = new SimpleIntegerProperty(totalMoves);
         this.avgMoves = new SimpleDoubleProperty(avgMoves);
         this.avgTurnDuration = new SimpleDoubleProperty(avgTurnDuration);

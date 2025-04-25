@@ -35,13 +35,14 @@ public class Leaderboard {
                 int totalGamesPlayed = result.getInt(3);
                 int totalLosses = result.getInt(5);
                 int totalWins = totalGamesPlayed - totalLosses;
-
                 int totalMoves = result.getInt(6);
-                double avgMoves = totalMoves / totalGamesPlayed;
+                double avgMoves = totalGamesPlayed > 0 ? (double) totalMoves / totalGamesPlayed : 0;
                 long totalDuration = result.getLong(8);
                 int totalTurns = result.getInt(9);
-
                 double avgTurnDuration = totalTurns > 0 ? (double) totalDuration / totalTurns : 0;
+
+                avgMoves = Math.round(avgMoves * 100.0) / 100.0;
+                avgTurnDuration = Math.round(avgTurnDuration * 100.0) / 100.0;
 
                 leaderboardData.add(new LeaderBoardEntry(playerName, totalGamesPlayed, totalWins,
                         totalLosses, totalMoves, avgMoves, avgTurnDuration));

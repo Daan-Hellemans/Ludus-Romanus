@@ -6,8 +6,7 @@ import appname.model.Leaderboard;
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
-import appname.view.popup.TextPopUpPresenter;
-import appname.view.popup.TextPopUpView;
+
 import javafx.scene.Scene;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
