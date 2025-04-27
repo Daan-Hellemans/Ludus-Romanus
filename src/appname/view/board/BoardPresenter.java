@@ -10,19 +10,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
-import java.util.Random;
-
 public class BoardPresenter {
     private final Model model;
     private final LudusRomanusBoardView boardView;
     private final Stage stage;
-    private int blocks = 0;
-    private StackPane selectedSquare = null;
-    private Rectangle selectedTile = null;
     private Pos selectedPos = null;
-    private int selectedX = -1;
-    private int selectedY = -1;
-    private GameController gameController;
+    private final GameController gameController;
 
     public BoardPresenter(Model model, LudusRomanusBoardView boardView, Stage stage) {
         this.model = model;
@@ -33,39 +26,24 @@ public class BoardPresenter {
         updateViewFromModel();
     }
 
-
     private void addEventHandlers() {
-
         StackPane[][] grid = LudusRomanusBoardView.getGrid();
-        AI ai = new AI(Difficulty.HARD, boardView);
 
-        /*
-         for (StackPane[] stackPanes : grid) {
-         for (StackPane square : stackPanes) {
-         */
-
+        // Add mouse click handler for each square on the board
         for (int row = 0; row < boardView.getSize(); row++) {
             for (int col = 0; col < boardView.getSize(); col++) {
                 StackPane square = grid[row][col];
-                int finalCol = col;
                 int finalRow = row;
-                int finalRow1 = row;
-                int finalCol1 = col;
+                int finalCol = col;
                 square.setOnMouseClicked(e -> {
-                    GameSession gameSession = model.getGameSession();
-                    Game game = gameSession.getGame();
-
+                    Game game = gameController.getGame();
                     Board board = game.getBoard();
-
-
-                    // You put 5 pieces, AI puts a piece each time after you
+                    // If still in initial placement phase, allow player to place pieces
                     if (game.isPlacementPhase()) {
                         if (game.getCurrentPlayer() == 0) {
-                            boolean placed = game.placeInitialPiece(finalCol1, finalRow1);
-                            if (placed) {
-
+                            if (game.placeInitialPiece(finalCol, finalRow)) {
                                 updateViewFromModel();
-
+                                // If still in placement phase, let AI place a piece after player
                                 if (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
                                     triggerAiPlacement();
                                 }
@@ -73,172 +51,134 @@ public class BoardPresenter {
                         }
                         return;
                     }
-
-                    // player selects and moves pieces
-
-                    /*
-                    x and y below are made to avoid using same variables in lambda expression
-                    and fix duplicate condition underline mark
-                     */
-
-                    int x = finalCol, y = finalRow;
-
-                    if (game.isPlacementPhase()) {
-
-                        if (game.getCurrentPlayer() == 0) {
-                            if (game.placeInitialPiece(x, y)) {
-                                updateViewFromModel();
-
-                                if (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
-                                    triggerAiPlacement();
-                                }
-                            }
-                        }
-
-                        return;
-                    }
-
-
+                    // Movement phase: handle selection and movement of pieces
+                    int x = finalCol;
+                    int y = finalRow;
                     Piece piece = board.getPiece(x, y);
-
-                    // if piece not selected let player select it
                     if (selectedPos == null) {
-
-                        if (piece != null && piece.getOwner() == 0) {
-
+                        // No piece selected yet: allow selecting a Player piece (owner 0 or Dux owner 2)
+                        if (piece != null && (piece.getOwner() == 0 || piece.getOwner() == 2)) {
                             selectedPos = new Pos(x, y);
-                            getRectFrom(square).setFill(Color.YELLOW);
+                            // Highlight the selected piece's square
+                            Rectangle rect = getRectFrom(square);
+                            if (rect != null) {
+                                rect.setFill(Color.YELLOW);
+                            }
                         }
                     } else {
-                        // otherwise try to move selected square
+                        // A piece is already selected: attempt to move it to the clicked square
                         Pos from = selectedPos;
                         Pos to = new Pos(x, y);
                         Placement playerMove = new Placement(from, to);
                         if (game.checkValidMove(playerMove)) {
-                            game.processMove(playerMove);
+                            // Execute the move
+                            gameController.makeMove(playerMove);
                             updateViewFromModel();
                             selectedPos = null;
+                            // After the player's move, trigger the AI's move
                             triggerAiMove();
                         } else {
-                            // if move is invalid deselect the square and remove highlight
-                            getRectFrom(LudusRomanusBoardView.getGrid()[from.getPosY()][from.getPosX()]).setFill(Color.GOLD);
+                            // Invalid move: deselect the piece and remove highlight
+                            updateViewFromModel();
                             selectedPos = null;
                         }
                     }
                 });
-
-
             }
         }
-        boardView.getButton().setOnAction(event -> {
-            switchToMainMenu();
-
-        });
+        // Handle Main Menu button click
+        boardView.getButton().setOnAction(event -> switchToMainMenu());
     }
 
-    // this method is called after players move
+    // Trigger AI move after player's turn
     private void triggerAiMove() {
-        if (model.getGameController().getGame().aiMakeMove()) {
-
+        if (gameController.makeAiMove()) {
             updateViewFromModel();
         }
     }
 
-    // after you placed a piece bot place one after you
+    // During initial placement phase, let AI place a piece after the player
     private void triggerAiPlacement() {
-        Game game = model.getGameController().getGame();
+        Game game = gameController.getGame();
         Board board = game.getBoard();
-        Random rand = new Random();
-
-        // try until bots move is successful
+        // Randomly place an AI piece on a valid empty spot
         while (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
-            int x = rand.nextInt(board.getSize());
-            int y = rand.nextInt(board.getSize());
+            int x = (int) (Math.random() * board.getSize());
+            int y = (int) (Math.random() * board.getSize());
             if (game.placeInitialPiece(x, y)) {
                 updateViewFromModel();
             }
-
         }
     }
 
-
-
-
-
+    // Update the board view to reflect the current model state
     private void updateViewFromModel() {
-        StackPane[][] grid = LudusRomanusBoardView.getGrid();
-        Board board = model.getGameController().getGame().getBoard();
-
-
-        for (int x = 0; x < board.getSize(); x++) {
-            for (int y = 0; y < board.getSize(); y++) {
-                Rectangle rect = getRectFrom(grid[y][x]);
-                Piece piece = board.getPiece(x, y);
-
+        Board board = gameController.getGame().getBoard();
+        for (int row = 0; row < board.getSize(); row++) {
+            for (int col = 0; col < board.getSize(); col++) {
+                StackPane square = LudusRomanusBoardView.getGrid()[row][col];
+                Piece piece = board.getPiece(col, row);
+                Rectangle rect = getRectFrom(square);
+                if (rect == null) {
+                    continue;
+                }
                 if (piece == null) {
                     rect.setFill(Color.TRANSPARENT);
-
-                } else if (piece.getOwner() == 1) {
-                    rect.setFill(Color.DARKRED);
-
                 } else {
-                    rect.setFill(Color.GOLD);
+                    if (piece.isDux()) {
+                        // Distinguish Dux pieces with special colors
+                        if (piece.getOwner() == 2) {
+                            rect.setFill(Color.GOLDENROD);
+                        } else if (piece.getOwner() == 3) {
+                            rect.setFill(Color.ALICEBLUE);
+                        } else {
+                            rect.setFill(Color.GRAY);
+                        }
+                    } else {
+                        // Regular pieces: gold for player, dark red for AI
+                        if (piece.getOwner() == 0) {
+                            rect.setFill(Color.GOLD);
+                        } else if (piece.getOwner() == 1) {
+                            rect.setFill(Color.DARKRED);
+                        } else {
+                            rect.setFill(Color.TRANSPARENT);
+                        }
+                    }
                 }
             }
         }
     }
 
-
-
-
-    private void updateView() {
-        /*
-         fills view
-         */
-    }
-
-    // extract rectangle from stackpane
+    // Helper to get the Rectangle representing the piece on a given square (StackPane)
     private Rectangle getRectFrom(StackPane square) {
         for (Node node : square.getChildren()) {
-            if (node instanceof Rectangle rect) return rect;
+            if (node instanceof Rectangle) {
+                Rectangle rect = (Rectangle) node;
+                rect.setWidth(50);
+                rect.setHeight(50);
+                rect.setOpacity(1.0);
+                return rect;
+            }
         }
         return null;
     }
 
-    private void clearSelection() {
-        selectedTile = null;
-        selectedSquare = null;
-        selectedX = -1;
-        selectedY = -1;
-    }
-
-    private boolean isAiPiece(Piece piece) {
-        return piece.getOwner() == 1;
-    }
-
-
     private void switchToMainMenu() {
-        LudusRomanusMainMenuView view = new LudusRomanusMainMenuView();
-
-        view.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
+        LudusRomanusMainMenuView mainMenuView = new LudusRomanusMainMenuView();
+        // Set background style for main menu
+        mainMenuView.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
-
-        Model model = new Model();
-        new MenuPresenter(model, view, stage);
-
-        Scene scene = new Scene(view);
+        Model newModel = new Model();
+        new MenuPresenter(newModel, mainMenuView, stage);
+        Scene scene = new Scene(mainMenuView);
         scene.getStylesheets().add("Style.css");
-
         stage.setScene(scene);
         stage.setFullScreen(false);
         stage.setWidth(1280);
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
-
     }
 }
-
-

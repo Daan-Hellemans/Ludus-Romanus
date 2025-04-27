@@ -34,8 +34,6 @@ public class LudusRomanusBoardView extends VBox {
         dummyButton = new Button("Main Menu");
         dummyButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
-
-
         GridPane gridPane = new GridPane();
         gridPane.setAlignment(Pos.CENTER);
         for (int row = 0; row < SIZE; row++) {
@@ -66,17 +64,15 @@ public class LudusRomanusBoardView extends VBox {
         hbox.setAlignment(Pos.CENTER);
         hbox.getChildren().addAll(gridPane, spacer, dummyButton);
 
-
         this.getChildren().add(hbox);
         this.setAlignment(Pos.CENTER);
     }
 
     private void layoutNodes() {
-
-
+        // Additional layout adjustments (if any) can be done here
     }
 
-    Button getButton(){
+    Button getButton() {
         return dummyButton;
     }
 
@@ -84,8 +80,7 @@ public class LudusRomanusBoardView extends VBox {
         return grid;
     }
 
-    int getSize() {
+    public int getSize() {
         return SIZE;
     }
-
 }
