@@ -8,6 +8,8 @@ import java.io.File;
 public class Board {
     private final int SIZE = 8;
     private Piece[][] board;
+    private boolean isAnyPieceSurrounded = false;
+    private boolean isDuxSurrounded = false;
 
     public Board() {
         board = new Piece[SIZE][SIZE];
@@ -126,37 +128,96 @@ public class Board {
     public void removePiece(int x, int y) {
         board[x][y] = null;
     }
+    public boolean isAnyPieceSurrounded(Piece[][] board) {
+        // Check horizontally and vertically
+        int[] dx = {-1, 1, 0, 0};
+        int[] dy = {0, 0, -1, 1};
 
-    public void determineGoodMove(Move move) {
+        // Check the whole board for every piece
+        for (int x = 0; x < board.length; x++) {
+            for (int y = 0; y < board[0].length; y++) {
+                Piece currentPiece = board[x][y];
 
+                // skip cells if they are empty
+                if (currentPiece == null) {
+                    continue;
+                }
+
+                // while on a piece check if its surrounded
+                boolean isSurrounded = true;  // piece is "surrounded" unless proven otherwise
+
+                for (int dir = 0; dir < 4; dir++) {
+                    int newX = x + dx[dir];
+                    int newY = y + dy[dir];
+
+                    // make sure all coordinates are within the boundaries of the board
+                    if (newX >= 0 && newX < board.length && newY >= 0 && newY < board[0].length) {
+                        Piece neighbor = board[newX][newY];
+
+                        if (neighbor == null || currentPiece.isFriendly(neighbor)) {
+                            // If there's an empty space or a friendly piece, it's not surrounded
+                            isSurrounded = false;
+                            break;
+                        }
+                    }
+                }
+
+                // if the current piece is surrounded, return true immediately
+                if (isSurrounded) {
+                    return true;
+                }
+            }
+        }
+
+        // if no piece is surrounded, only then return false
+        return false;
     }
+    public boolean isDuxSurrounded(Piece[][] board) {
+        // Iterate over all pieces and check if any Dux is surrounded/Captured
+        for (int x = 0; x < board.length; x++) {
+            for (int y = 0; y < board[0].length; y++) {
+                Piece currentPiece = board[x][y];
+
+                if (currentPiece != null && currentPiece.isDux()) {
+                    if (isAnyPieceSurrounded(board)) {
+                        return true; // Dux is surrounded, which means game over
+                    }
+                }
+            }
+        }
+        return false; // No Dux is surrounded
+    }
+    public boolean areAllPawnsDead(Piece[][] board, int owner) {
+        // Check all positions to see if the owner has any pawns left
+        for (int x = 0; x < board.length; x++) {
+            for (int y = 0; y < board[0].length; y++) {
+                Piece currentPiece = board[x][y];
+                if (currentPiece != null && currentPiece.getOwner() == owner && !currentPiece.isDux()) {
+                    return false;
+                    // If there's still a pawn left, return false
+                }
+            }
+        }
+        return true;
+    }
+
     public void determineRandomMove(Move move) {
 
     }
     public boolean endWinningPositionAIPossible() {
         return false;
     }
-    public void determineBlockEndMove(Move move) {
 
-    }
-    public void determineWinningPosition(Move move) {
-
-    }
     public boolean endWinningPositionPlayerPossible() {
         return false;
 
     }
-    public void determineBlockWinningPositionMove(Move move) {
 
-    }
     public boolean endMoveAIPossible() {
         return false;
     }
     public boolean endMovePlayerPossible() {
         return false;
-    }
-    public void determineEndMove(Move move) {
-
     }
     public boolean otherFactPossible(){
         return false;

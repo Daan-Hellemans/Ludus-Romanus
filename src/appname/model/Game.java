@@ -12,7 +12,7 @@ public class Game implements Rules {
     private int[] placedCount = new int[]{0, 0};
     private boolean placementPhase = true;
     private Pos lastMovedTo = null;
-    boolean duxDead = false;
+
 
     public Game(Board board) {
         this.board = board;
@@ -282,18 +282,9 @@ public class Game implements Rules {
         // after a successful move perform any captures
         checkAndCapturePieces();
 
-        // set up for ai's turn next
+        // set up for AI's turn next
         currentPlayerIndex = 1;
     }
-
-    @Override
-    public boolean endGame() {
-       return false;
-    }
-    public void setDuxDead (){
-        return;
-    }
-
 
     public boolean movePiece(Pos from, Pos to) {
         if (placementPhase) return false;
@@ -316,4 +307,12 @@ public class Game implements Rules {
     public Board getBoard() {
         return board;
     }
+
+    @Override
+    public boolean endGame() {
+    return false;
+    }
+
+
+
 }
