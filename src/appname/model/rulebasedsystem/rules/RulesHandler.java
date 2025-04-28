@@ -10,6 +10,20 @@ import java.util.List;
 
 public class RulesHandler {
     List<Rule> rules;
+
+    /**
+     * Order of the rules:
+     * 1. if the AI can end the game
+     *    -> the AI makes this move
+     * 2. if the player can end the game in their next move
+     *    -> the AI blocks that move if it can
+     * 3. if the AI can capture a piece
+     *    -> the AI makes this move to capture the piece
+     * 4. if the player can capture a piece in their next move
+     *     -> the AI makes a move to block this capture if it can
+     * 5. if the AI can make a move to end up next to an opposing piece
+     *    -> the AI makes this move
+     */
     public RulesHandler() {
         rules = new ArrayList<Rule>();
     }
