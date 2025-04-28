@@ -1,15 +1,10 @@
 package appname.view.leaderboard;
 
-import appname.model.DataBase;
-import appname.model.EndScreenDataBase;
-import appname.model.Leaderboard;
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
-import appname.view.popup.TextPopUpPresenter;
-import appname.view.popup.TextPopUpView;
+
 import javafx.scene.Scene;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class LeaderboardPresenter {
@@ -29,7 +24,6 @@ public class LeaderboardPresenter {
 
     public void addEventHandlers(){
         view.getMainMenuButton().setOnAction(e -> switchToMainMenu());
-
 
     }
 

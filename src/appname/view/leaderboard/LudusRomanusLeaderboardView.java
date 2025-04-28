@@ -9,6 +9,7 @@ import javafx.scene.layout.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.text.Font;
 
 public class LudusRomanusLeaderboardView extends BorderPane {
     private TableView<LeaderBoardEntry> tableView = new TableView<>();
@@ -21,8 +22,10 @@ public class LudusRomanusLeaderboardView extends BorderPane {
     }
 
     private void initialiseNodes() {
+        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
 
         mainMenuButton = new Button("Main Menu");
+        mainMenuButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
 
         TableColumn<LeaderBoardEntry, String> rankColumn = new TableColumn<>("Rank");
@@ -60,12 +63,14 @@ public class LudusRomanusLeaderboardView extends BorderPane {
 
         loadLeaderboardData();
         tableView.setItems(data);
+        tableView.setStyle("-fx-font-family: '" + customFont.getName() + "';");
     }
 
     private void layoutNodes() {
         setCenter(tableView);
-
+        tableView.getStylesheets().add("Style.css");
         HBox bottom = new HBox(mainMenuButton);
+        mainMenuButton.getStylesheets().add("Style.css");
         bottom.setAlignment(Pos.CENTER);
         bottom.setPadding(new Insets(10));
         setBottom(bottom);
