@@ -209,18 +209,21 @@ public class Game implements Rules {
         int x1 = x + dx1, y1 = y + dy1;
         int x2 = x + dx2, y2 = y + dy2;
 
-        boolean out1 = !board.isInBounds(x1, y1);
+        // if either side is out of bounds return false
+        if (!board.isInBounds(x1, y1) || !board.isInBounds(x2, y2)) {
+            return false;
+        }
 
-        boolean out2 = !board.isInBounds(x2, y2);
+        Piece side1 = board.getPiece(x1, y1);
+        Piece side2 = board.getPiece(x2, y2);
 
-        Piece side1 = out1 ? null : board.getPiece(x1, y1);
-        Piece side2 = out2 ? null : board.getPiece(x2, y2);
-
-        boolean side1Friendly = out1 || isFriendlyTo(capturerIndex, side1);
-        boolean side2Friendly = out2 || isFriendlyTo(capturerIndex, side2);
+        // both sides must be friendly pieces (not empty or enemy)
+        boolean side1Friendly = isFriendlyTo(capturerIndex, side1);
+        boolean side2Friendly = isFriendlyTo(capturerIndex, side2);
 
         return side1Friendly && side2Friendly;
     }
+
 
     @Override
     public boolean checkValidMove(Placement placement) {
