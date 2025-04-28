@@ -42,7 +42,6 @@ public class Board {
     }
 
     public void initializeDefaultPieces() {
-        // clear the board
         for (int x = 0; x < SIZE; x++) {
             for (int y = 0; y < SIZE; y++) {
                 board[x][y] = null;
