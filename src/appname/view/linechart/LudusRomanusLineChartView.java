@@ -62,9 +62,9 @@ public class LudusRomanusLineChartView extends BorderPane {
             dataPoint.nodeProperty().addListener((observable, oldValue, newValue) -> {
                 if (newValue != null) {
                     if (value < lowerBound || value > upperBound) {
-                        newValue.setStyle("-fx-background-color: green; -fx-background-radius: 5px; -fx-padding: 5px;");
+                        newValue.setStyle("-fx-background-color: rgba(166,166,166,0.79); -fx-background-radius: 5px; -fx-padding: 5px;");
                     } else {
-                        newValue.setStyle("-fx-background-color: red; -fx-background-radius: 5px; -fx-padding: 5px;");
+                        newValue.setStyle("-fx-background-color: #8c1e27; -fx-background-radius: 5px; -fx-padding: 5px;");
                     }
                 }
             });

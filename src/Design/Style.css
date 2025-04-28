@@ -50,3 +50,97 @@
     -fx-font-weight: bold;
     -fx-alignment: CENTER;
 }
+
+.text-area {
+    -fx-background-color: rgb(255, 255, 255);
+    -fx-font-size: 26px;
+    -fx-font-family: "Frostbite Boss Fight", sans-serif;
+    -fx-wrap-text: true;
+    -fx-focus-color: white;
+    -fx-pref-width: 355px;
+    -fx-pref-height: 401px;
+    -fx-max-width: 395px;
+    -fx-max-height: 351px;
+    -fx-border-color: white;
+    -fx-alignment: center;
+    -fx-focus-color: white;
+    -fx-faint-focus-color: white;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+}
+
+.text-area .scroll-bar {
+    -fx-background-color: white;
+}
+
+.text-area .scroll-bar .thumb {
+    -fx-background-color: white;
+}
+
+
+
+.chart {
+    -fx-background-color: transparent;
+    -fx-padding: 20px;
+    -fx-pref-width: 600px;
+    -fx-pref-height: 800px;
+    -fx-max-width: 600px;
+    -fx-max-height: 650px;
+}
+
+.chart-plot-background {
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-background-radius: 10px;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+}
+
+.chart-title {
+    -fx-text-fill: #333333;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Frostbite Boss Fight", sans-serif;
+}
+
+.axis {
+    -fx-tick-label-fill: black;
+    -fx-font-size: 16px;
+    -fx-font-family: "Frostbite Boss Fight", sans-serif;
+}
+
+.axis-label {
+    -fx-text-fill: #333333;
+    -fx-font-size: 18px;
+    -fx-font-family: "Frostbite Boss Fight", sans-serif;
+}
+
+.chart-legend {
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-padding: 10px;
+}
+
+.chart-legend-item {
+    -fx-font-size: 16px;
+    -fx-text-fill: black;
+}
+
+.default-color0.chart-series-line {
+    -fx-stroke: #8c1e27;
+    -fx-stroke-width: 3px;
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.5), 5, 0.0, 0, 1);
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #8c1e27, white;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+}
+
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: rgba(0, 0, 0, 0.1);
+}

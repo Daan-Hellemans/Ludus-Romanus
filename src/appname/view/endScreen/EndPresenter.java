@@ -33,7 +33,7 @@ public class EndPresenter {
 
     private void switchToGraph(){
         LudusRomanusLineChartView linechart = new LudusRomanusLineChartView();
-        linechart.setStyle("-fx-background-image: url('/Image.jpg');" +
+        linechart.setStyle("-fx-background-image: url('board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
@@ -43,7 +43,9 @@ public class EndPresenter {
         scene3.getStylesheets().add("Design/Style.css");
 
         stage.setScene(scene3);
-        stage.setFullScreen(true);
+        stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS CHART");
         stage.show();
     }

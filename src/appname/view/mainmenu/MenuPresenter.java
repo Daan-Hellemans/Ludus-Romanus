@@ -110,7 +110,7 @@ public class MenuPresenter {
     }
     private void switchToEndScreenScene() {
         appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView();
-        endScreen.setStyle("-fx-background-image: url('/Image.jpg');" +
+        endScreen.setStyle("-fx-background-image: url('/Board1.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
