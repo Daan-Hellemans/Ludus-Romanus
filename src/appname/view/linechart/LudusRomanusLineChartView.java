@@ -9,6 +9,7 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 
 public class LudusRomanusLineChartView extends BorderPane {
     private LineChart<String, Number> lineChart;
@@ -32,6 +33,8 @@ public class LudusRomanusLineChartView extends BorderPane {
     }
 
     private void initialiseNodes() {
+        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
+
         DataBase.getConnection();
         values = chart.getLineChartValues(1);
         Double[] array;
@@ -39,6 +42,8 @@ public class LudusRomanusLineChartView extends BorderPane {
         chart.findOutlierBounds(array);
 
         mainMenuButton = new Button("Main Menu");
+        mainMenuButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+
 
 
         double lowerBound = chart.getLowOutliers();
