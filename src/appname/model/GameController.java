@@ -7,10 +7,10 @@ public class GameController {
         this.gameSession = gameSession;
     }
 
-    public void makeMove(Placement placement) {
+    public void makeMove(Placement placement, int duration) {
         gameSession.getGame().processMove(placement);
 
-        gameSession.saveMove(placement, 1);
+        gameSession.saveMove(placement, duration);
     }
 
     public Game getGame() {

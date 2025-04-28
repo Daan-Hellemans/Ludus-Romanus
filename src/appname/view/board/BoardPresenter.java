@@ -16,6 +16,8 @@ public class BoardPresenter {
     private final Stage stage;
     private Pos selectedPos = null;
     private final GameController gameController;
+    private long moveStartTime = 0;
+    private long moveEndTime = 0;
 
     public BoardPresenter(Model model, LudusRomanusBoardView boardView, Stage stage) {
         this.model = model;
@@ -60,6 +62,8 @@ public class BoardPresenter {
                         if (piece != null && (piece.getOwner() == 0 || piece.getOwner() == 2)) {
                             selectedPos = new Pos(x, y);
                             // Highlight the selected piece's square
+                            moveStartTime = System.currentTimeMillis();
+
                             Rectangle rect = getRectFrom(square);
                             if (rect != null) {
                                 rect.setFill(Color.YELLOW);
@@ -72,7 +76,9 @@ public class BoardPresenter {
                         Placement playerMove = new Placement(from, to);
                         if (game.checkValidMove(playerMove)) {
                             // Execute the move
-                            gameController.makeMove(playerMove);
+                            moveEndTime = System.currentTimeMillis();
+                            long moveDuration = moveEndTime - moveStartTime;
+                            gameController.makeMove(playerMove, (int) moveDuration);
                             updateViewFromModel();
                             selectedPos = null;
                             // After the player's move, trigger the AI's move

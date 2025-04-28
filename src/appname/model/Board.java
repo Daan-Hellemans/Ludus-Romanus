@@ -142,7 +142,8 @@ public class Board {
     public void determineWinningPosition(Move move) {
 
     }
-    public void endWinningPositionPlayerPossible() {
+    public boolean endWinningPositionPlayerPossible() {
+        return false;
 
     }
     public void determineBlockWinningPositionMove(Move move) {

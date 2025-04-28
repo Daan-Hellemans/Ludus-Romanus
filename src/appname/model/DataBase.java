@@ -76,4 +76,7 @@ public class DataBase {
 
         return gameId;
     }
+    public void savePlayer(String player_name) {
+
+    }
 }

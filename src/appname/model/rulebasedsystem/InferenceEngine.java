@@ -1,6 +1,8 @@
 package appname.model.rulebasedsystem;
 
 import appname.model.Board;
+import appname.model.Move;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 import appname.model.rulebasedsystem.rules.Rule;
 import appname.model.rulebasedsystem.rules.RulesHandler;
@@ -12,11 +14,55 @@ public class InferenceEngine {
     private FactsHandler currentFacts;
     private RulesHandler currentRules;
 
-    public void applyRules(Board board){
+    public void applyRules(Board board, Move move) {
+        if(currentFacts.factsObserved()){
+            ruleFired = true;
+            int i;
+            do {
+                currentFacts.setFactsEvolved(true);
+                i = 0;
+                while(i<currentRules.numberOfRules() && !ruleFired && !currentFacts.factsChanged()){
+                    if(currentRules.checkConditionRule(i,currentFacts)){
+                        ruleFired = currentRules.fireActionRule(i,currentFacts,board,move);
+                    }
+                    i++;
 
-    }
+                }
+            }
+            while(i<currentRules.numberOfRules() && !ruleFired);
+                if(!ruleFired){
+                    System.out.println("No rules were fired!!");
+                    board.determineRandomMove(move);
+
+                }
+
+            }
+        else{
+            board.determineRandomMove(move);
+        }
+
+        }
+
     public void determineFacts(Board board){
+        currentFacts.resetFacts();
+        currentFacts.setFactsEvolved(false);
 
+        if(board.endMoveAIPossible()){
+            currentFacts.addFact(FactValues.ENDMOVEAI);
+
+        }
+        if(board.endMovePlayerPossible()){
+            currentFacts.addFact(FactValues.ENDMOVEPLAYER);
+        }
+        if(board.otherFactPossible()){
+            currentFacts.addFact(FactValues.OTHERFACT);
+        }
+        if(board.endWinningPositionAIPossible()){
+            currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
+        }
+        if(board.endWinningPositionPlayerPossible()){
+            currentFacts.addFact(FactValues.WINNINGPOSITIONPLAYER);
+        }
     }
 
 }

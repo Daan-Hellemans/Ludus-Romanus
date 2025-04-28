@@ -1,5 +1,6 @@
 package appname.model;
 
+
 public class GameSession {
     private final Game game;
 
