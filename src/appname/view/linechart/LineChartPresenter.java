@@ -52,7 +52,7 @@ public class LineChartPresenter {
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
-        scene.getStylesheets().add("Style.css");
+        scene.getStylesheets().add("Design/Style.css");
 
 
     }

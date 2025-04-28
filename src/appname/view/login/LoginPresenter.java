@@ -64,7 +64,7 @@ public class LoginPresenter {
         stage.setWidth(1280);
         stage.setHeight(800);
         stage.setTitle("LUDUS ROMANUS");
-        scene.getStylesheets().add("Style.css");
+        scene.getStylesheets().add("Design/Style.css");
         stage.show();
     }
 
@@ -78,7 +78,7 @@ public class LoginPresenter {
         Model model = new Model();
         new BoardPresenter(model, boardView, stage);
         Scene scene = new Scene(boardView);
-        scene.getStylesheets().add("Style.css");
+        scene.getStylesheets().add("Design/Style.css");
 
         stage.setScene(scene);
         stage.setFullScreen(false);
