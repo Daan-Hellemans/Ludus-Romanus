@@ -1,0 +1,52 @@
+.button {
+    border: none;
+    -fx-background-color: rgba(255, 255, 255, 0);
+    -fx-font-size: 25;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+
+}
+
+.button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0);
+    -fx-text-fill: rgb(80, 80, 80);
+}
+
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-border-color: rgba(0, 0, 0, 0.5);
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+}
+
+.table-row-cell {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-border-color: transparent;
+    -fx-font-size: 30px;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: rgb(0, 0, 0);
+}
+
+.column-header-background {
+    -fx-background-color: rgba(206, 130, 0, 0);
+    -fx-font-size: 16px;
+    -fx-padding: 15px;
+}
+
+.table-column {
+    -fx-alignment: CENTER;
+    -fx-padding: 0px;
+    -fx-text-align: center;
+
+}
+
+.table-cell {
+    -fx-text-fill: #ffffff;
+    -fx-padding: 40px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}

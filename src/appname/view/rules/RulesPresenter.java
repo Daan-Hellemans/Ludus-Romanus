@@ -41,7 +41,7 @@ public class RulesPresenter {
         new MenuPresenter(model, view, stage);
 
         Scene scene = new Scene(view);
-        scene.getStylesheets().add("Style.css");
+        scene.getStylesheets().add("Design/Style.css");
 
         stage.setScene(scene);
         stage.setFullScreen(false);
