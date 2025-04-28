@@ -12,7 +12,6 @@ import javafx.scene.text.Font;
 public class LudusRomanusLoginView extends BorderPane {
     TextField nameField;
     Label label;
-    ComboBox<String> playersDropdown;
     Button loginButton, backButton;
 
     public LudusRomanusLoginView() {
@@ -30,14 +29,10 @@ public class LudusRomanusLoginView extends BorderPane {
         nameField.setPromptText("Type your name...");
         nameField.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
-        playersDropdown = new ComboBox<>();
-        playersDropdown.setPromptText("select player");
-        playersDropdown.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
         ObservableList<String> playersList = FXCollections.observableArrayList(
                 "Alexandra", "Daan", "Deniss", "Shaheer"
         );
-        playersDropdown.setItems(playersList);
 
         loginButton = new Button("Login");
         loginButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
@@ -47,7 +42,7 @@ public class LudusRomanusLoginView extends BorderPane {
     }
 
     private void layoutNodes() {
-        VBox formLayout = new VBox(10, label, nameField, playersDropdown, loginButton, backButton);
+        VBox formLayout = new VBox(10, label, nameField, loginButton, backButton);
         formLayout.setAlignment(Pos.CENTER);
         formLayout.setPadding(new Insets(20));
         setCenter(formLayout);
@@ -55,7 +50,6 @@ public class LudusRomanusLoginView extends BorderPane {
 
     // Package-private getters for Presenter access
     TextField getNameField() { return nameField; }
-    ComboBox<String> getPlayersDropdown() { return playersDropdown; }
     Button getLoginButton() { return loginButton; }
     Button getBackButton() { return backButton; }
 

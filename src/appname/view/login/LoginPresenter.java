@@ -1,5 +1,6 @@
 package appname.view.login;
 
+import appname.model.DataBase;
 import appname.model.LoginModel;
 import appname.model.Model;
 import appname.view.board.BoardPresenter;
@@ -27,9 +28,8 @@ public class LoginPresenter {
     private void addEventHandlers() {
         view.getLoginButton().setOnAction(e -> {
             String input = view.getNameField().getText();
-            String dropdownSelection = view.getPlayersDropdown().getValue();
 
-            String finalName = (input != null && !input.isBlank()) ? input : dropdownSelection;
+            String finalName = (input != null && !input.isBlank()) ? input : null;
 
             if (!model.isValidName(finalName)) {
                 view.showError("Please enter or select a valid name.");
@@ -41,6 +41,8 @@ public class LoginPresenter {
             Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
                     "Welcome, " + finalName + "!", ButtonType.OK);
             successAlert.showAndWait();
+            DataBase dataBase = new DataBase();
+            dataBase.savePlayer(finalName);
 
             switchToBoard();
         });

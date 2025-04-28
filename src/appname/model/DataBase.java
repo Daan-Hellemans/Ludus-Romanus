@@ -35,11 +35,11 @@ public class DataBase {
         }
     }
 
-    public void endScreen(int game_id){
-
+    public void endScreen(int game_id) {
 
 
     }
+
     public int saveGame(int player_id, List<Move> moves) {
         int gameId = -1;
         String insertGameSQL = "INSERT INTO Game_sessions (player_id, duration, game_status) VALUES (?, ?, ?) RETURNING game_id";
@@ -68,7 +68,6 @@ public class DataBase {
                 turnStmt.executeUpdate();
             }
 
-            System.out.println("Game and turns inserted successfully with Game ID: " + gameId);
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -76,7 +75,26 @@ public class DataBase {
 
         return gameId;
     }
-    public void savePlayer(String player_name) {
 
+    public void savePlayer(String player_name) {
+        String checkPlayerSQL = "SELECT player_id FROM Players WHERE player_name = ?";
+        String insertPlayerSQL = "INSERT INTO Players (player_name) VALUES (?)";
+
+        try (Connection conn = getConnection();
+             PreparedStatement checkStmt = conn.prepareStatement(checkPlayerSQL);
+             PreparedStatement insertStmt = conn.prepareStatement(insertPlayerSQL)) {
+
+            checkStmt.setString(1, player_name);
+            ResultSet rs = checkStmt.executeQuery();
+
+            if (rs.next()) {
+            } else {
+                insertStmt.setString(1, player_name);
+                insertStmt.executeUpdate();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }
