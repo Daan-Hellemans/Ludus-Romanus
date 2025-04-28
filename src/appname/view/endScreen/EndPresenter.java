@@ -12,6 +12,7 @@ public class EndPresenter {
     private final Stage stage;
     private EndScreenDataBase endScreenDataBase;
     private appname.view.endScreen.LudusRomanusEndScreenView view;
+
     public EndPresenter(Model model, Stage stage, appname.view.endScreen.LudusRomanusEndScreenView view) {
         this.model = model;
         this.stage = stage;

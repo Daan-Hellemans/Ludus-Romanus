@@ -48,24 +48,24 @@ public class Board {
             }
         }
 
-        // ai 16 regular pieces (owner 1) in the top 2 rows (rows 0 and 1)
-        for (int y = 0; y <= 1; y++) {
+        // ai 8 regular pieces (owner 1) in the top row (row 0)
+        for (int y = 0; y < 1; y++) {
             for (int x = 0; x < SIZE; x++) {
                 board[x][y] = new Piece(x, y, 1);
             }
         }
 
-        // Players 16 regular pieces
-        for (int y = SIZE - 2; y < SIZE; y++) {
+        // Players 8 regular pieces
+        for (int y = SIZE - 1; y < SIZE; y++) {
             for (int x = 0; x < SIZE; x++) {
                 board[x][y] = new Piece(x, y, 0);
             }
         }
 
         // AI Dux
-        board[3][2] = new Piece(3, 2, 3);
+        board[4][1] = new Piece(3, 1, 3);
         // Players Dux
-        board[3][5] = new Piece(3, 5, 2);
+        board[3][6] = new Piece(3, 6, 2);
 
 
         exportBoardToCSV("resources/output/board.csv");
@@ -125,5 +125,39 @@ public class Board {
 
     public void removePiece(int x, int y) {
         board[x][y] = null;
+    }
+
+    public void determineGoodMove(Move move) {
+
+    }
+    public void determineRandomMove(Move move) {
+
+    }
+    public boolean endWinningPositionAIPossible() {
+        return false;
+    }
+    public void determineBlockEndMove(Move move) {
+
+    }
+    public void determineWinningPosition(Move move) {
+
+    }
+    public void endWinningPositionPlayerPossible() {
+
+    }
+    public void determineBlockWinningPositionMove(Move move) {
+
+    }
+    public boolean endMoveAIPossible() {
+        return false;
+    }
+    public boolean endMovePlayerPossible() {
+        return false;
+    }
+    public void determineEndMove(Move move) {
+
+    }
+    public boolean otherFactPossible(){
+        return false;
     }
 }

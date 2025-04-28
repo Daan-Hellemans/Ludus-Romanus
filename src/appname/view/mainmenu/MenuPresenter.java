@@ -30,6 +30,8 @@ public class MenuPresenter {
         if (view != null) {
             view.getPlayButton().setOnAction(event -> switchToGameScene());
 
+            view.getContinueButton().setOnAction(event -> switchToContinueScene());
+
             view.getRulesButton().setOnAction(event -> switchToRulesScene());
 
             view.getLeaderboardButton().setOnAction(event -> switchToLeaderBoardScene());
@@ -124,5 +126,7 @@ public class MenuPresenter {
         stage.setTitle("LUDUS ROMANUS END SCREEN");
         stage.show();
 
+    }
+    private void switchToContinueScene(){
     }
 }
