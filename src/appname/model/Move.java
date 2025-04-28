@@ -42,4 +42,5 @@ public class Move {
     public int getEndY() {return endY;}
     public int getDuration() {return duration;}
     public Placement getPlacement() {return placement;}
+
 }

@@ -12,6 +12,7 @@ public class Game implements Rules {
     private int[] placedCount = new int[]{0, 0};
     private boolean placementPhase = true;
     private Pos lastMovedTo = null;
+    boolean duxDead = false;
 
     public Game(Board board) {
         this.board = board;
@@ -113,7 +114,8 @@ public class Game implements Rules {
     }
 
     private boolean isAiPiece(Piece piece) {
-        // AI pieces include owner 1 (AI man) and 3 (AI Dux)
+        // AI pieces include owner 1 (AI pawn) and 3 (AI Dux)
+        // Player pieces include 2 (AI pawn) and 4 (AI Dux)
         return piece.getOwner() == 1 || piece.getOwner() == 3;
     }
 
@@ -280,6 +282,15 @@ public class Game implements Rules {
         // set up for ai's turn next
         currentPlayerIndex = 1;
     }
+
+    @Override
+    public boolean endGame() {
+       return false;
+    }
+    public void setDuxDead (){
+        return;
+    }
+
 
     public boolean movePiece(Pos from, Pos to) {
         if (placementPhase) return false;
