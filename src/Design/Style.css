@@ -144,3 +144,18 @@
 .chart-vertical-grid-lines, .chart-horizontal-grid-lines {
     -fx-stroke: rgba(0, 0, 0, 0.1);
 }
+
+.rules-text-area {
+    -fx-pref-width: 600px;
+    -fx-pref-height: 400px;
+    -fx-max-width: 600px;
+    -fx-max-height: 400px;
+    -fx-background-color: white;
+    -fx-font-size: 16px;
+    -fx-font-family: "Frostbite Boss Fight", sans-serif;
+    -fx-text-fill: black;
+    -fx-padding: 20px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-color: black;
+}
