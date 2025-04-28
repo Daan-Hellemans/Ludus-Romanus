@@ -126,4 +126,38 @@ public class Board {
     public void removePiece(int x, int y) {
         board[x][y] = null;
     }
+
+    public void determineGoodMove(Move move) {
+
+    }
+    public void determineRandomMove(Move move) {
+
+    }
+    public boolean endWinningPositionAIPossible() {
+        return false;
+    }
+    public void determineBlockEndMove(Move move) {
+
+    }
+    public void determineWinningPosition(Move move) {
+
+    }
+    public void endWinningPositionPlayerPossible() {
+
+    }
+    public void determineBlockWinningPositionMove(Move move) {
+
+    }
+    public boolean endMoveAIPossible() {
+        return false;
+    }
+    public boolean endMovePlayerPossible() {
+        return false;
+    }
+    public void determineEndMove(Move move) {
+
+    }
+    public boolean otherFactPossible(){
+        return false;
+    }
 }
