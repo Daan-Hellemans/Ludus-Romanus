@@ -26,8 +26,14 @@ public class RulesHandler {
      * 6. if the AI can't make a move to end up next to an opposing piece
      *    -> the AI makes random move
      */
+
     public RulesHandler() {
-        rules = new ArrayList<Rule>();
+        rules.add(1,new RuleEndMovePlayer());
+        rules.add(1,new RuleCapturePieceAI());
+        rules.add(1,new RuleEndMoveAI());
+        rules.add(1,new RuleCapturePiecePlayer());
+        rules.add(1,new RuleStartCapturePieceAI());
+        rules.add(1,new RuleRandomMove());
     }
     public boolean checkConditionRule(int value, FactsHandler facts) {
         return true;

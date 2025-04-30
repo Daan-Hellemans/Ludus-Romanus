@@ -1,6 +1,5 @@
 package appname.model;
 
-import javax.swing.text.Position;
 
 public class Placement {
     private Piece piece;
@@ -8,7 +7,6 @@ public class Placement {
     private Pos endPos;
 
     public Placement(Pos startPos, Pos endPos) {
-        // this.piece = piece;
         this.startPos = startPos;
         this.endPos = endPos;
     }
