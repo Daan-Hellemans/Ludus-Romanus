@@ -347,8 +347,4 @@ public class Game implements Rules {
     public String getWinner() {
         return winner;
     }
-
-
-
-
 }
