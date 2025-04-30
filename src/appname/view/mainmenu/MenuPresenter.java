@@ -11,6 +11,8 @@ import appname.view.login.LudusRomanusLoginView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class MenuPresenter {
     private final Model model;
     private final LudusRomanusMainMenuView view;
@@ -34,9 +36,21 @@ public class MenuPresenter {
 
             view.getRulesButton().setOnAction(event -> switchToRulesScene());
 
-            view.getLeaderboardButton().setOnAction(event -> switchToLeaderBoardScene());
+            view.getLeaderboardButton().setOnAction(event -> {
+                try {
+                    switchToLeaderBoardScene();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            });
 
-            view.getEndScreenButton().setOnAction(event -> switchToEndScreenScene());
+            view.getEndScreenButton().setOnAction(event -> {
+                try {
+                    switchToEndScreenScene();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            });
         }
     }
     private void updateView() {
@@ -86,7 +100,7 @@ public class MenuPresenter {
 
 
     }
-    private void switchToLeaderBoardScene() {
+    private void switchToLeaderBoardScene() throws SQLException {
         LudusRomanusLeaderboardView leaderboard = new LudusRomanusLeaderboardView();
         leaderboard.setStyle("-fx-background-image: url('/Image.jpg');" +
                 "-fx-background-size: 100% 100%;" +
@@ -108,7 +122,7 @@ public class MenuPresenter {
 
 
     }
-    private void switchToEndScreenScene() {
+    private void switchToEndScreenScene() throws SQLException {
         appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView();
         endScreen.setStyle("-fx-background-image: url('/Board1.png');" +
                 "-fx-background-size: 100% 100%;" +

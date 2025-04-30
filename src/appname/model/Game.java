@@ -14,6 +14,9 @@ public class Game implements Rules {
     private int[] placedCount = new int[]{0, 0};
     private boolean placementPhase = true;
     private Pos lastMovedTo = null;
+    private int movesWithoutCapture = 0;
+    private boolean gameOver;
+    private String winner;
 
 
     public Game(Board board) {
@@ -107,6 +110,9 @@ public class Game implements Rules {
                         // perform captures resulting from this move, if there is any
                         checkAndCapturePieces();
 
+                        System.out.printf("%d\n", movesWithoutCapture);
+                        System.out.printf("Your pieces: %d\n", countPiecesForOwner(1));
+
 
                         // switch back to Player for next turn
                         currentPlayerIndex = 0;
@@ -115,9 +121,13 @@ public class Game implements Rules {
                 }
             }
         }
+
+
         // if no move was made restore original player index
         currentPlayerIndex = originalPlayerIndex;
         return false;
+
+
     }
 
     private boolean isAiPiece(Piece piece) {
@@ -147,18 +157,17 @@ public class Game implements Rules {
     }
 
     private void checkAndCapturePieces() {
+        boolean captureOccurred = false;
+
         for (int x = 0; x < board.getSize(); x++) {
             for (int y = 0; y < board.getSize(); y++) {
                 Piece target = board.getPiece(x, y);
                 if (target == null) continue;
-                int owner = target.getOwner();
 
-                // only consider opponent pieces for capture
+                int owner = target.getOwner();
                 if (!isOpponent(owner)) continue;
 
-
                 if (target.isDux()) {
-                    // A Dux is captured only if surrounded on all four sides by opponent pieces or board edges
                     boolean up = !board.isInBounds(x, y - 1) || isFriendlyTo(currentPlayerIndex, board.getPiece(x, y - 1));
                     boolean down = !board.isInBounds(x, y + 1) || isFriendlyTo(currentPlayerIndex, board.getPiece(x, y + 1));
                     boolean left = !board.isInBounds(x - 1, y) || isFriendlyTo(currentPlayerIndex, board.getPiece(x - 1, y));
@@ -166,27 +175,57 @@ public class Game implements Rules {
 
                     if (up && down && left && right) {
                         board.removePiece(x, y);
-                        // END GAME
+                        captureOccurred = true;
+
+                        winner = (currentPlayerIndex == 0) ? "You" : "AI";
+                        gameOver = true;
+                        return;
                     }
                     continue;
                 }
 
+                boolean horizontalCapture = isCaptureLine(x, y, -1, 0, 1, 0, currentPlayerIndex)
+                        && captureCausedByMove(x, y, -1, 0, 1, 0);
+                boolean verticalCapture = isCaptureLine(x, y, 0, -1, 0, 1, currentPlayerIndex)
+                        && captureCausedByMove(x, y, 0, -1, 0, 1);
 
-                // check horizontal and vertical lines for capture
-                boolean horizontalCapture = isCaptureLine(x, y, -1, 0, 1, 0, currentPlayerIndex);
-                boolean verticalCapture = isCaptureLine(x, y, 0, -1, 0, 1, currentPlayerIndex);
-
-                if (horizontalCapture && captureCausedByMove(x, y, -1, 0, 1, 0)) {
+                if (horizontalCapture || verticalCapture) {
                     board.removePiece(x, y);
-                    continue;
-                }
-                if (verticalCapture && captureCausedByMove(x, y, 0, -1, 0, 1)) {
-                    board.removePiece(x, y);
+                    captureOccurred = true;
                 }
             }
+        }
 
+        // ✅ After scanning the whole board, update movesWithoutCapture ONCE
+        if (captureOccurred) {
+            movesWithoutCapture = 0;
+        } else {
+            movesWithoutCapture++;
+        }
+
+        // ===== Game-over checks =====
+        int playerCount = countPiecesForOwner(0) + countPiecesForOwner(2);
+        int aiCount = countPiecesForOwner(1) + countPiecesForOwner(3);
+
+        if (playerCount == 0) {
+            winner = "AI";
+            gameOver = true;
+        } else if (aiCount == 0) {
+            winner = "You";
+            gameOver = true;
+        } else if (movesWithoutCapture >= 30) {
+            if (playerCount > aiCount) {
+                winner = "You";
+            } else if (aiCount > playerCount) {
+                winner = "AI";
+            } else {
+                winner = "Draw";
+            }
+            gameOver = true;
         }
     }
+
+
 
     // checks if a pieceOwner is an opponent of the current player
     private boolean isOpponent(int pieceOwner) {
@@ -264,6 +303,21 @@ public class Game implements Rules {
         return board.isCellEmpty(endX, endY);
     }
 
+    public int countPiecesForOwner(int owner) {
+
+        int count = 0;
+        for (int x = 0; x < board.getSize(); x++) {
+            for (int y = 0; y < board.getSize(); y++) {
+                Piece piece = board.getBoard()[x][y];
+                if (piece != null && piece.getOwner() == owner) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+
 
     @Override
     public boolean checkGameState() {
@@ -274,7 +328,7 @@ public class Game implements Rules {
     @Override
     public void processMove(Placement place) {
         currentPlayerIndex = 0;
-        // Make attempt to make a move, if fails do nothing
+        // make attempt to make a move, if fails do nothing
         if (!movePiece(place.getStartPos(), place.getEndPos())) {
             return;
         }
@@ -306,6 +360,14 @@ public class Game implements Rules {
 
     public Board getBoard() {
         return board;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public String getWinner() {
+        return winner;
     }
 
     @Override

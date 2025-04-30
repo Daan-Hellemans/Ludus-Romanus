@@ -7,37 +7,23 @@ public class DataBase {
     private static final String URL = "jdbc:postgresql://10.134.178.24:5432/game";
     private static final String USER = "game";
     private static final String PASSWORD = "7sur7";
-
-
     public static Connection connection;
 
-    public static Connection getConnection() {
-        if (connection == null) {
-            try {
-                connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-
-        return connection;
+    // Always returns a new connection
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
-    public static void closeConnection() {
-        if (connection != null) {
+    // Not really needed anymore, but kept if you want to explicitly close elsewhere
+    public static void closeConnection(Connection conn) {
+        if (conn != null) {
             try {
-                connection.close();
+                conn.close();
                 System.out.println("Database connection closed.");
-                connection = null;
             } catch (SQLException e) {
                 throw new RuntimeException("Failed to close the database connection!", e);
             }
         }
-    }
-
-    public void endScreen(int game_id) {
-
-
     }
 
     public int saveGame(int player_id, List<Move> moves) {
@@ -68,7 +54,6 @@ public class DataBase {
                 turnStmt.executeUpdate();
             }
 
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -87,8 +72,7 @@ public class DataBase {
             checkStmt.setString(1, player_name);
             ResultSet rs = checkStmt.executeQuery();
 
-            if (rs.next()) {
-            } else {
+            if (!rs.next()) {
                 insertStmt.setString(1, player_name);
                 insertStmt.executeUpdate();
             }

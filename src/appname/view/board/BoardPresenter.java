@@ -1,6 +1,8 @@
 package appname.view.board;
 
 import appname.model.*;
+import appname.view.endScreen.EndPresenter;
+import appname.view.endScreen.LudusRomanusEndScreenView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Node;
@@ -10,6 +12,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class BoardPresenter {
     private final Model model;
     private final LudusRomanusBoardView boardView;
@@ -18,6 +22,7 @@ public class BoardPresenter {
     private final GameController gameController;
     private long moveStartTime = 0;
     private long moveEndTime = 0;
+    private EndPresenter endPresenter;
 
     public BoardPresenter(Model model, LudusRomanusBoardView boardView, Stage stage) {
         this.model = model;
@@ -81,8 +86,26 @@ public class BoardPresenter {
                             gameController.makeMove(playerMove, (int) moveDuration);
                             updateViewFromModel();
                             selectedPos = null;
+
                             // After the player's move, trigger the AI's move
-                            triggerAiMove();
+                            try {
+                                triggerAiMove();
+                            } catch (SQLException ex) {
+                                throw new RuntimeException(ex);
+                            }
+
+                            // check if game is still going
+                            if (game.isGameOver()) {
+                                System.out.println("###   GAME OVER!!!   ###\n");
+                                System.out.printf("Winner: %s", game.getWinner());
+                                try {
+                                    showEndScreen();
+                                } catch (SQLException ex) {
+                                    throw new RuntimeException(ex);
+                                }
+                            }
+
+
                         } else {
                             // Invalid move: deselect the piece and remove highlight
                             updateViewFromModel();
@@ -97,11 +120,16 @@ public class BoardPresenter {
     }
 
     // Trigger AI move after player's turn
-    private void triggerAiMove() {
-        if (gameController.makeAiMove()) {
+    private void triggerAiMove() throws SQLException {
+        if (model.getGameController().getGame().aiMakeMove()) {
             updateViewFromModel();
+
+            if (model.getGameController().getGame().isGameOver()) {
+                showEndScreen();
+            }
         }
     }
+
 
     // During initial placement phase, let AI place a piece after the player
     private void triggerAiPlacement() {
@@ -187,4 +215,16 @@ public class BoardPresenter {
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
     }
+
+
+
+    private void showEndScreen() throws SQLException {
+        LudusRomanusEndScreenView endView = new LudusRomanusEndScreenView();
+        new EndPresenter(model, stage, endView);
+        Scene endScene = new Scene(endView);
+        stage.setScene(endScene);
+        stage.setTitle("Game Over");
+        stage.setFullScreen(false);
+    }
+
 }
