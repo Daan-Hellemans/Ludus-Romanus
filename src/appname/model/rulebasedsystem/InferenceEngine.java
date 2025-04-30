@@ -54,14 +54,17 @@ public class InferenceEngine {
         if(board.endMovePlayerPossible()){
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
         }
-        if(board.otherFactPossible()){
-            currentFacts.addFact(FactValues.RANOMMOVE);
-        }
-        if(board.endWinningPositionAIPossible()){
+        if(board.capturePieceAIPossible()){
             currentFacts.addFact(FactValues.CAPTUREPIECEAI);
         }
-        if(board.endWinningPositionPlayerPossible()){
+        if(board.capturePiecePlayerPossible()){
             currentFacts.addFact(FactValues.CAPTUREPIECEPLAYER);
+        }
+        if(board.startCaptureAIPossible()){
+            currentFacts.addFact(FactValues.STARTCAPTUREPIECEAI);
+        }
+        if(board.noSignificantMoveAIPossible()){
+            currentFacts.addFact(FactValues.RANDOMMOVE);
         }
 
     }

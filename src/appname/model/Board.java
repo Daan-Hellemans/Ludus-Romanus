@@ -204,22 +204,189 @@ public class Board {
     public void determineRandomMove(Move move) {
 
     }
-    public boolean endWinningPositionAIPossible() {
+    public boolean capturePieceAIPossible() {
+        int[] dx = {-1, 1, 0, 0};
+        int[] dy = {0, 0, -1, 1};
+
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 0; y < SIZE; y++) {
+                Piece playerPiece = board[x][y];
+
+                if (playerPiece != null && playerPiece.getOwner() == 0 && !playerPiece.isDux()) {
+                    for (int dir = 0; dir < 4; dir++) {
+                        int adjX = x + dx[dir];
+                        int adjY = y + dy[dir];
+                        int oppX = x - dx[dir];
+                        int oppY = y - dy[dir];
+
+                        if (isInBounds(adjX, adjY)) {
+                            Piece adjacent = board[adjX][adjY];
+                            if (adjacent != null && adjacent.getOwner() == 1) {
+
+                                if (isInBounds(oppX, oppY) && board[oppX][oppY] == null) {
+                                    int stepX = (oppX < adjX) ? -1 : (oppX > adjX) ? 1 : 0;
+                                    int stepY = (oppY < adjY) ? -1 : (oppY > adjY) ? 1 : 0;
+
+                                    int currentX = oppX;
+                                    int currentY = oppY;
+
+                                    while (isInBounds(currentX, currentY)) {
+                                        if (board[currentX][currentY] != null) {
+                                            break;
+                                        }
+
+                                        for (int i = 0; i < SIZE; i++) {
+                                            for (int j = 0; j < SIZE; j++) {
+                                                Piece potentialMover = board[i][j];
+                                                if (potentialMover != null && potentialMover.getOwner() == 1) {
+                                                    if (isPathClear(i, j, currentX, currentY)) {
+                                                        return true;
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        currentX += stepX;
+                                        currentY += stepY;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         return false;
     }
+    private boolean isPathClear(int fromX, int fromY, int toX, int toY) {
+        if (fromX != toX && fromY != toY) return false;
 
-    public boolean endWinningPositionPlayerPossible() {
+        int dx = Integer.compare(toX, fromX);
+        int dy = Integer.compare(toY, fromY);
+
+        int currentX = fromX + dx;
+        int currentY = fromY + dy;
+
+        while (currentX != toX || currentY != toY) {
+            if (board[currentX][currentY] != null) {
+                return false;
+            }
+            currentX += dx;
+            currentY += dy;
+        }
+
+        return board[toX][toY] == null;
+    }
+    public boolean capturePiecePlayerPossible() {
+        int[] directionX = {-1, 1, 0, 0};
+        int[] directionY = {0, 0, -1, 1};
+
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 0; y < SIZE; y++) {
+                Piece aiPiece = board[x][y];
+
+                if (aiPiece != null && aiPiece.getOwner() == 1 && !aiPiece.isDux()) {
+                    for (int direction = 0; direction < 4; direction++) {
+                        int adjecentX = x + directionX[direction];
+                        int adjecentY = y + directionY[direction];
+                        int oppositeX = x - directionX[direction];
+                        int oppositeY = y - directionY[direction];
+
+                        if (isInBounds(adjecentX, adjecentY)) {
+                            Piece adjacent = board[adjecentX][adjecentY];
+                            if (adjacent != null && adjacent.getOwner() == 0) {
+
+                                if (isInBounds(oppositeX, oppositeY) && board[oppositeX][oppositeY] == null) {
+
+                                    for (int i = 0; i < SIZE; i++) {
+                                        for (int j = 0; j < SIZE; j++) {
+                                            Piece potentialMover = board[i][j];
+                                            if (potentialMover != null && potentialMover.getOwner() == 0) {
+                                                if (isPathClear(i, j, oppositeX, oppositeY)) {
+                                                    return true;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         return false;
-
     }
 
     public boolean endMoveAIPossible() {
-        return false;
+        int remainingAIPieces = 0;
+
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 0; y < SIZE; y++) {
+                Piece p = board[x][y];
+                if (p != null && p.getOwner() == 1 && !p.isDux()) {
+                    remainingAIPieces++;
+                }
+            }
+        }
+
+        return remainingAIPieces == 1 && capturePiecePlayerPossible();
     }
     public boolean endMovePlayerPossible() {
+        int remainingPlayerPieces = 0;
+
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 0; y < SIZE; y++) {
+                Piece p = board[x][y];
+                if (p != null && p.getOwner() == 0 && !p.isDux()) {
+                    remainingPlayerPieces++;
+                }
+            }
+        }
+
+        return remainingPlayerPieces == 1 && capturePieceAIPossible();
+    }
+
+    public boolean startCaptureAIPossible() {
+        int[] dx = {-1, 1, 0, 0};
+        int[] dy = {0, 0, -1, 1};
+
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 0; y < SIZE; y++) {
+                Piece playerPiece = board[x][y];
+
+                if (playerPiece != null && playerPiece.getOwner() == 0) {
+                    for (int dir = 0; dir < 4; dir++) {
+                        int adjX = x + dx[dir];
+                        int adjY = y + dy[dir];
+
+                        if (isInBounds(adjX, adjY) && board[adjX][adjY] == null) {
+                            for (int i = 0; i < SIZE; i++) {
+                                for (int j = 0; j < SIZE; j++) {
+                                    Piece aiPiece = board[i][j];
+                                    if (aiPiece != null && aiPiece.getOwner() == 1) {
+                                        if (isPathClear(i, j, adjX, adjY)) {
+                                            return true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         return false;
     }
-    public boolean otherFactPossible(){
-        return false;
+    public boolean noSignificantMoveAIPossible() {
+        if(!endMoveAIPossible() && !endMovePlayerPossible() && !capturePieceAIPossible() && !capturePiecePlayerPossible() && !startCaptureAIPossible()){
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 }
