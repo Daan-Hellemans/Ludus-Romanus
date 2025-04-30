@@ -1,5 +1,7 @@
 package appname.model;
 
+import appname.model.rulebasedsystem.InferenceEngine;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -47,6 +49,11 @@ public class Game implements Rules {
         // temporarily set current player to AI for calculating AI move
         int originalPlayerIndex = currentPlayerIndex;
         currentPlayerIndex = 1;
+
+        InferenceEngine engine = new InferenceEngine();
+        engine.determineFacts(board);
+
+
         List<Piece> aiPieces = new ArrayList<>();
         // collect all AI controlled pieces
         for (int x = 0; x < board.getSize(); x++) {
@@ -233,8 +240,6 @@ public class Game implements Rules {
         int startY = start.getPosY();
         int endX = end.getPosX();
         int endY = end.getPosY();
-
-        // Move must be horizontal or vertical
         if (startX != endX && startY != endY) {
             return false;
         }
@@ -248,18 +253,13 @@ public class Game implements Rules {
         int x = startX + dx;
         int y = startY + dy;
 
-        // for normal pieces path must be clear, Dux can jump over other pieces
-
         while (x != endX || y != endY) {
             if (!board.isCellEmpty(x, y)) {
-                if (!piece.isDux()) {
-                    return false;
-                }
+                return false;
             }
             x += dx;
             y += dy;
         }
-
 
         return board.isCellEmpty(endX, endY);
     }

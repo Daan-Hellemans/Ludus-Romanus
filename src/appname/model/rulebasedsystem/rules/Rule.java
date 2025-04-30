@@ -12,7 +12,7 @@ public abstract class Rule {
         return true;
 
     }
-    public boolean actionRule(FactsHandler factsHandler, Board board, Move move) {
+    public boolean actionRule(FactsHandler factsHandler, Board board) {
         return true;
     }
 

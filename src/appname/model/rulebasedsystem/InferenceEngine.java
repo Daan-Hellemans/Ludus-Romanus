@@ -14,16 +14,16 @@ public class InferenceEngine {
     private FactsHandler currentFacts;
     private RulesHandler currentRules;
 
-    public void applyRules(Board board, Move move) {
+    public void applyRules(Board board) {
         if(currentFacts.factsObserved()){
-            ruleFired = true;
+            ruleFired = false;
             int i;
             do {
                 currentFacts.setFactsEvolved(true);
                 i = 0;
                 while(i<currentRules.numberOfRules() && !ruleFired && !currentFacts.factsChanged()){
                     if(currentRules.checkConditionRule(i,currentFacts)){
-                        ruleFired = currentRules.fireActionRule(i,currentFacts,board,move);
+                        ruleFired = currentRules.fireActionRule(i,currentFacts,board);
                     }
                     i++;
 
@@ -32,13 +32,14 @@ public class InferenceEngine {
             while(i<currentRules.numberOfRules() && !ruleFired);
                 if(!ruleFired){
                     System.out.println("No rules were fired!!");
-                    board.determineRandomMove(move);
+                    currentRules.fireActionRule(5,currentFacts,board);
 
                 }
 
             }
         else{
-            board.determineRandomMove(move);
+            currentRules.fireActionRule(5,currentFacts,board);
+
         }
 
         }

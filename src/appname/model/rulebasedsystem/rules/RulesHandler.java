@@ -28,12 +28,12 @@ public class RulesHandler {
      */
 
     public RulesHandler() {
-        rules.add(1,new RuleEndMovePlayer());
+        rules.add(0,new RuleEndMovePlayer());
         rules.add(1,new RuleCapturePieceAI());
-        rules.add(1,new RuleEndMoveAI());
-        rules.add(1,new RuleCapturePiecePlayer());
-        rules.add(1,new RuleStartCapturePieceAI());
-        rules.add(1,new RuleRandomMove());
+        rules.add(2,new RuleEndMoveAI());
+        rules.add(3,new RuleCapturePiecePlayer());
+        rules.add(4,new RuleStartCapturePieceAI());
+        rules.add(5,new RuleRandomMove());
     }
     public boolean checkConditionRule(int value, FactsHandler facts) {
         return true;
@@ -41,7 +41,7 @@ public class RulesHandler {
     public int numberOfRules() {
         return rules.size();
     }
-    public boolean fireActionRule(int value, FactsHandler facts, Board board, Move move) {
+    public boolean fireActionRule(int value, FactsHandler facts, Board board) {
         return true;
     }
 

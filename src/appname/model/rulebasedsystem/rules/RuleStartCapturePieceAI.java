@@ -13,7 +13,7 @@ public class RuleStartCapturePieceAI extends Rule{
 
     }
     @Override
-    public boolean actionRule(FactsHandler factsHandler, Board board, Move move) {
+    public boolean actionRule(FactsHandler factsHandler, Board board) {
         return true;
     }
 }

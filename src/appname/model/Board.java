@@ -201,7 +201,8 @@ public class Board {
         return true;
     }
 
-    public void determineRandomMove(Move move) {
+    public void determineRandomMove() {
+
 
     }
     public boolean capturePieceAIPossible() {

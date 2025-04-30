@@ -1,9 +1,11 @@
 package appname.model.rulebasedsystem.facts;
 
+import appname.model.rulebasedsystem.InferenceEngine;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class FactsHandler {
+public class    FactsHandler {
     private List<FactValues> facts;
     private boolean factsEvolved;
     public FactsHandler() {
