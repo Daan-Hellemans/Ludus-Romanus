@@ -162,9 +162,9 @@ public class BoardPresenter {
                     if (piece.isDux()) {
                         // Distinguish Dux pieces with special colors
                         if (piece.getOwner() == 2) {
-                            rect.setFill(Color.GOLDENROD);
+                            rect.setFill(Color.LIMEGREEN);
                         } else if (piece.getOwner() == 3) {
-                            rect.setFill(Color.ALICEBLUE);
+                            rect.setFill(Color.PURPLE);
                         } else {
                             rect.setFill(Color.GRAY);
                         }

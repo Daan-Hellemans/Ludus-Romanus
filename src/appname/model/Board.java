@@ -66,7 +66,7 @@ public class Board {
         }
 
         // AI Dux
-        board[4][1] = new Piece(3, 1, 3);
+        board[4][1] = new Piece(4, 1, 3);
         // Players Dux
         board[3][6] = new Piece(3, 6, 2);
 
