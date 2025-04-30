@@ -23,6 +23,8 @@ public class RulesHandler {
      *     -> the AI makes a move to block this capture if it can
      * 5. if the AI can make a move to end up next to an opposing piece
      *    -> the AI makes this move
+     * 6. if the AI can't make a move to end up next to an opposing piece
+     *    -> the AI makes random move
      */
     public RulesHandler() {
         rules = new ArrayList<Rule>();
@@ -31,7 +33,7 @@ public class RulesHandler {
         return true;
     }
     public int numberOfRules() {
-        return 0;
+        return rules.size();
     }
     public boolean fireActionRule(int value, FactsHandler facts, Board board, Move move) {
         return true;

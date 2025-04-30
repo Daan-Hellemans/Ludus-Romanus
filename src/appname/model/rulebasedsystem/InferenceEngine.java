@@ -55,14 +55,15 @@ public class InferenceEngine {
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
         }
         if(board.otherFactPossible()){
-            currentFacts.addFact(FactValues.OTHERFACT);
+            currentFacts.addFact(FactValues.RANOMMOVE);
         }
         if(board.endWinningPositionAIPossible()){
-            currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
+            currentFacts.addFact(FactValues.CAPTUREPIECEAI);
         }
         if(board.endWinningPositionPlayerPossible()){
-            currentFacts.addFact(FactValues.WINNINGPOSITIONPLAYER);
+            currentFacts.addFact(FactValues.CAPTUREPIECEPLAYER);
         }
+
     }
 
 }
