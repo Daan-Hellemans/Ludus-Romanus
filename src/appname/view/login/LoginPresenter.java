@@ -91,6 +91,5 @@ public class LoginPresenter {
     }
 
     private void updateView() {
-        // No default UI update needed
     }
 }

@@ -19,12 +19,7 @@ public class Piece {
     }
 
 
-    /*
-    0 - you +1
-    1 - ai +1
-    2 - your Dux
-    3 - AI's Dux
-     */
+
     public boolean isDux() {
         return owner == 2 || owner == 3;
     }

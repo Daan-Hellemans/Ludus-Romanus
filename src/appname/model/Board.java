@@ -48,23 +48,19 @@ public class Board {
             }
         }
 
-        // ai 8 regular pieces (owner 1) in the top row (row 0)
         for (int y = 0; y < 1; y++) {
             for (int x = 0; x < SIZE; x++) {
                 board[x][y] = new Piece(x, y, 1);
             }
         }
 
-        // Players 8 regular pieces
         for (int y = SIZE - 1; y < SIZE; y++) {
             for (int x = 0; x < SIZE; x++) {
                 board[x][y] = new Piece(x, y, 0);
             }
         }
 
-        // AI Dux
         board[4][1] = new Piece(3, 1, 3);
-        // Players Dux
         board[3][6] = new Piece(3, 6, 2);
 
 
@@ -90,7 +86,7 @@ public class Board {
             File file = new File(filePath);
             File parentDir = file.getParentFile();
             if (parentDir != null && !parentDir.exists()) {
-                parentDir.mkdirs(); // create directories if they don't exist
+                parentDir.mkdirs();
             }
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {

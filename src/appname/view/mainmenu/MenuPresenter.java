@@ -40,7 +40,6 @@ public class MenuPresenter {
         }
     }
     private void updateView() {
-        // Fill the view with necessary data
     }
 
     private void switchToGameScene() {
