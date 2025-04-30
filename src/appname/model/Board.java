@@ -334,7 +334,7 @@ public class Board {
             }
         }
 
-        return remainingPlayerPieces == 1 && capturePiecePlayerPossible();
+        return remainingPlayerPieces == 1 && capturePieceAIPossible();
     }
     public boolean endMovePlayerPossible() {
         int remainingAIPieces = 0;
@@ -342,12 +342,16 @@ public class Board {
         for (int x = 0; x < SIZE; x++) {
             for (int y = 0; y < SIZE; y++) {
                 Piece p = board[x][y];
+
                 if (p != null && p.getOwner() == 1 && !p.isDux()) {
                     remainingAIPieces++;
                 }
             }
+
         }
-        if(capturePieceAIPossible() && remainingAIPieces == 1) {
+        System.out.println(remainingAIPieces);
+
+        if(capturePiecePlayerPossible() && remainingAIPieces == 1) {
             return true;
         }
         return false;
