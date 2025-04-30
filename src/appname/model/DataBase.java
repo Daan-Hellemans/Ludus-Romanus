@@ -9,12 +9,10 @@ public class DataBase {
     private static final String PASSWORD = "7sur7";
     public static Connection connection;
 
-    // Always returns a new connection
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
-    // Not really needed anymore, but kept if you want to explicitly close elsewhere
     public static void closeConnection(Connection conn) {
         if (conn != null) {
             try {
