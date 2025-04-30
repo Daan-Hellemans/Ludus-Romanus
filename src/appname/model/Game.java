@@ -317,6 +317,15 @@ public class Game implements Rules {
     return false;
     }
 
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public String getWinner() {
+        return winner;
+    }
+
+
 
 
 }
