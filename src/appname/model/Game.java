@@ -311,7 +311,7 @@ public class Game implements Rules {
     public Board getBoard() {
         return board;
     }
-
+// tzgwala
     @Override
     public boolean endGame() {
     return false;
