@@ -45,19 +45,7 @@ public class BoardPresenter {
                 square.setOnMouseClicked(e -> {
                     Game game = gameController.getGame();
                     Board board = game.getBoard();
-                    // If still in initial placement phase, allow player to place pieces
-                    if (game.isPlacementPhase()) {
-                        if (game.getCurrentPlayer() == 0) {
-                            if (game.placeInitialPiece(finalCol, finalRow)) {
-                                updateViewFromModel();
-                                // If still in placement phase, let AI place a piece after player
-                                if (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
-                                    triggerAiPlacement();
-                                }
-                            }
-                        }
-                        return;
-                    }
+
                     // Movement phase: handle selection and movement of pieces
                     int x = finalCol;
                     int y = finalRow;
@@ -131,19 +119,6 @@ public class BoardPresenter {
     }
 
 
-    // During initial placement phase, let AI place a piece after the player
-    private void triggerAiPlacement() {
-        Game game = gameController.getGame();
-        Board board = game.getBoard();
-        // Randomly place an AI piece on a valid empty spot
-        while (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
-            int x = (int) (Math.random() * board.getSize());
-            int y = (int) (Math.random() * board.getSize());
-            if (game.placeInitialPiece(x, y)) {
-                updateViewFromModel();
-            }
-        }
-    }
 
     // Update the board view to reflect the current model state
     private void updateViewFromModel() {
