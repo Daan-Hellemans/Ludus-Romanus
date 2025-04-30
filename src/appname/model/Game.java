@@ -291,6 +291,13 @@ public class Game implements Rules {
         currentPlayerIndex = 1;
     }
 
+    /**
+     * <h3>Moves a piece from one position to another on the board.</h3>
+     * <h4>Updates the last moved-to position if the move is successful.</h4>
+     * @param from Starting position
+     * @param to Destination position
+     * @return true if the move was successful, false otherwise
+     */
     public boolean movePiece(Pos from, Pos to) {
         boolean moved = board.movePiece(from, to);
 
@@ -300,24 +307,43 @@ public class Game implements Rules {
         return moved;
     }
 
-
+    /**
+     * <h3>Returns the current player index.</h3>
+     * @return the index (0 or 1) of the current player
+     */
     public int getCurrentPlayer() {
         return currentPlayerIndex;
     }
 
+    /**
+     * <h3>Returns the current board state.</h3>
+     * @return the current board state
+     */
     public Board getBoard() {
         return board;
     }
 
+    /**
+     * Ends the game.
+     * @return false (no effect currently)
+     */
     @Override
     public boolean endGame() {
     return false;
     }
 
+    /**
+     * <h3>Checks if the game is over.</h3>
+     * @return true if the game is over
+     */
     public boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * <h3>Returns the winner's name or index.</h3>
+     * @return the winner's name or ID
+     */
     public String getWinner() {
         return winner;
     }
