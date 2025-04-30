@@ -65,24 +65,17 @@ public class LudusRomanusLeaderboardView extends BorderPane {
         loadLeaderboardData();
         tableView.setItems(data);
 
-        // Remove any fixed prefWidth or prefHeight here for resizing
-        // tableView.setPrefWidth(100);  // Remove this line
-        // tableView.setPrefHeight(100); // Remove this line
-
         tableView.setStyle("-fx-font-family: '" + customFont.getName() + "';");
     }
 
     private void layoutNodes() {
-        // Allow the TableView to resize with the window
         setCenter(tableView);
 
-        // HBox for the Main Menu button at the bottom
         HBox bottom = new HBox(mainMenuButton);
         bottom.setAlignment(Pos.CENTER);
         bottom.setPadding(new Insets(10));
         setBottom(bottom);
 
-        // Allow TableView to dynamically resize with the window (horizontal and vertical)
         HBox.setHgrow(tableView, Priority.ALWAYS);  // TableView will grow horizontally
         VBox.setVgrow(tableView, Priority.ALWAYS);  // TableView will grow vertically
     }

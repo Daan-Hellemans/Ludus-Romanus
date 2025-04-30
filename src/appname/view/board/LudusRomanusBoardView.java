@@ -69,7 +69,6 @@ public class LudusRomanusBoardView extends VBox {
     }
 
     private void layoutNodes() {
-        // Additional layout adjustments (if any) can be done here
     }
 
     Button getButton() {

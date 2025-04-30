@@ -48,7 +48,6 @@ public class LudusRomanusLoginView extends BorderPane {
         setCenter(formLayout);
     }
 
-    // Package-private getters for Presenter access
     TextField getNameField() { return nameField; }
     Button getLoginButton() { return loginButton; }
     Button getBackButton() { return backButton; }

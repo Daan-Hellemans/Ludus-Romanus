@@ -34,7 +34,7 @@ public class EndPresenter {
         });
 
     }
-    private void updateView() {/* fills view*/}
+    private void updateView() {}
 
 
     private void switchToGraph() throws SQLException {
