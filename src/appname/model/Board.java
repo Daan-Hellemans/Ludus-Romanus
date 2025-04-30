@@ -1,5 +1,7 @@
 package appname.model;
 
+import appname.model.rulebasedsystem.InferenceEngine;
+
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -10,6 +12,7 @@ public class Board {
     private Piece[][] board;
     private boolean isAnyPieceSurrounded = false;
     private boolean isDuxSurrounded = false;
+    private InferenceEngine inferenceEngine;
 
     public Board() {
         board = new Piece[SIZE][SIZE];
@@ -38,8 +41,6 @@ public class Board {
         piece.update(to);
 
         exportBoardToCSV("resources/output/board.csv");
-
-
         return true;
     }
 
@@ -322,20 +323,6 @@ public class Board {
     }
 
     public boolean endMoveAIPossible() {
-        int remainingAIPieces = 0;
-
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
-                Piece p = board[x][y];
-                if (p != null && p.getOwner() == 1 && !p.isDux()) {
-                    remainingAIPieces++;
-                }
-            }
-        }
-
-        return remainingAIPieces == 1 && capturePiecePlayerPossible();
-    }
-    public boolean endMovePlayerPossible() {
         int remainingPlayerPieces = 0;
 
         for (int x = 0; x < SIZE; x++) {
@@ -347,7 +334,24 @@ public class Board {
             }
         }
 
-        return remainingPlayerPieces == 1 && capturePieceAIPossible();
+        return remainingPlayerPieces == 1 && capturePiecePlayerPossible();
+    }
+    public boolean endMovePlayerPossible() {
+        int remainingAIPieces = 0;
+
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 0; y < SIZE; y++) {
+                Piece p = board[x][y];
+                if (p != null && p.getOwner() == 1 && !p.isDux()) {
+                    remainingAIPieces++;
+                }
+            }
+        }
+        if(capturePieceAIPossible() && remainingAIPieces == 1) {
+            return true;
+        }
+        return false;
+
     }
 
     public boolean startCaptureAIPossible() {
