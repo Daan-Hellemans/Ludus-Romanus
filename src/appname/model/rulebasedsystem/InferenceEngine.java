@@ -1,17 +1,14 @@
 package appname.model.rulebasedsystem;
 
 import appname.model.Board;
-import appname.model.Move;
+import appname.model.Piece;
 import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
-import appname.model.rulebasedsystem.rules.Rule;
 import appname.model.rulebasedsystem.rules.RulesHandler;
-
-import java.util.List;
 
 public class InferenceEngine {
     private boolean ruleFired;
-    private FactsHandler currentFacts;
+    private FactsHandler currentFacts = new FactsHandler();
     private RulesHandler currentRules;
 
     public void applyRules(Board board) {
@@ -50,22 +47,28 @@ public class InferenceEngine {
 
         if(board.endMoveAIPossible()){
             currentFacts.addFact(FactValues.ENDMOVEAI);
+            System.out.println("END MOVE AI");
 
         }
         if(board.endMovePlayerPossible()){
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
+            System.out.println("END MOVE PLAYER");
         }
         if(board.capturePieceAIPossible()){
             currentFacts.addFact(FactValues.CAPTUREPIECEAI);
+            System.out.println("CAPTUREPIECEAI");
         }
         if(board.capturePiecePlayerPossible()){
             currentFacts.addFact(FactValues.CAPTUREPIECEPLAYER);
+            System.out.println("CAPTUREPIECEPLAYER");
         }
         if(board.startCaptureAIPossible()){
             currentFacts.addFact(FactValues.STARTCAPTUREPIECEAI);
+            System.out.println("STARTCAPTUREPIECEAI");
         }
         if(board.noSignificantMoveAIPossible()){
             currentFacts.addFact(FactValues.RANDOMMOVE);
+            System.out.println("RANDOMMOVE");
         }
 
     }

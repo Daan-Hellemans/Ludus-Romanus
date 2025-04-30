@@ -7,7 +7,6 @@ import appname.model.rulebasedsystem.facts.FactsHandler;
 
 public abstract class Rule {
 
-
     public boolean conditionRule(FactsHandler factsHandler) {
         return true;
 
