@@ -7,6 +7,8 @@ import appname.view.linechart.LudusRomanusLineChartView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class EndPresenter {
     private final Model model;
     private final Stage stage;
@@ -23,7 +25,11 @@ public class EndPresenter {
     }
     private void addEventHandlers() {
         view.getNext().setOnAction(event -> {
-            switchToGraph();
+            try {
+                switchToGraph();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
 
         });
 
@@ -31,7 +37,7 @@ public class EndPresenter {
     private void updateView() {}
 
 
-    private void switchToGraph(){
+    private void switchToGraph() throws SQLException {
         LudusRomanusLineChartView linechart = new LudusRomanusLineChartView();
         linechart.setStyle("-fx-background-image: url('board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +

@@ -1,6 +1,8 @@
 package appname.view.board;
 
 import appname.model.*;
+import appname.view.endScreen.EndPresenter;
+import appname.view.endScreen.LudusRomanusEndScreenView;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Node;
@@ -10,6 +12,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class BoardPresenter {
     private final Model model;
     private final LudusRomanusBoardView boardView;
@@ -18,6 +22,7 @@ public class BoardPresenter {
     private final GameController gameController;
     private long moveStartTime = 0;
     private long moveEndTime = 0;
+    private EndPresenter endPresenter;
 
     public BoardPresenter(Model model, LudusRomanusBoardView boardView, Stage stage) {
         this.model = model;
@@ -31,6 +36,7 @@ public class BoardPresenter {
     private void addEventHandlers() {
         StackPane[][] grid = LudusRomanusBoardView.getGrid();
 
+        // Add mouse click handler for each square on the board
         for (int row = 0; row < boardView.getSize(); row++) {
             for (int col = 0; col < boardView.getSize(); col++) {
                 StackPane square = grid[row][col];
@@ -39,10 +45,12 @@ public class BoardPresenter {
                 square.setOnMouseClicked(e -> {
                     Game game = gameController.getGame();
                     Board board = game.getBoard();
+                    // If still in initial placement phase, allow player to place pieces
                     if (game.isPlacementPhase()) {
                         if (game.getCurrentPlayer() == 0) {
                             if (game.placeInitialPiece(finalCol, finalRow)) {
                                 updateViewFromModel();
+                                // If still in placement phase, let AI place a piece after player
                                 if (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
                                     triggerAiPlacement();
                                 }
@@ -50,12 +58,15 @@ public class BoardPresenter {
                         }
                         return;
                     }
+                    // Movement phase: handle selection and movement of pieces
                     int x = finalCol;
                     int y = finalRow;
                     Piece piece = board.getPiece(x, y);
                     if (selectedPos == null) {
+                        // No piece selected yet: allow selecting a Player piece (owner 0 or Dux owner 2)
                         if (piece != null && (piece.getOwner() == 0 || piece.getOwner() == 2)) {
                             selectedPos = new Pos(x, y);
+                            // Highlight the selected piece's square
                             moveStartTime = System.currentTimeMillis();
 
                             Rectangle rect = getRectFrom(square);
@@ -64,17 +75,39 @@ public class BoardPresenter {
                             }
                         }
                     } else {
+                        // A piece is already selected: attempt to move it to the clicked square
                         Pos from = selectedPos;
                         Pos to = new Pos(x, y);
                         Placement playerMove = new Placement(from, to);
                         if (game.checkValidMove(playerMove)) {
+                            // Execute the move
                             moveEndTime = System.currentTimeMillis();
                             long moveDuration = moveEndTime - moveStartTime;
                             gameController.makeMove(playerMove, (int) moveDuration);
                             updateViewFromModel();
                             selectedPos = null;
-                            triggerAiMove();
+
+                            // After the player's move, trigger the AI's move
+                            try {
+                                triggerAiMove();
+                            } catch (SQLException ex) {
+                                throw new RuntimeException(ex);
+                            }
+
+                            // check if game is still going
+                            if (game.isGameOver()) {
+                                System.out.println("###   GAME OVER!!!   ###\n");
+                                System.out.printf("Winner: %s", game.getWinner());
+                                try {
+                                    showEndScreen();
+                                } catch (SQLException ex) {
+                                    throw new RuntimeException(ex);
+                                }
+                            }
+
+
                         } else {
+                            // Invalid move: deselect the piece and remove highlight
                             updateViewFromModel();
                             selectedPos = null;
                         }
@@ -82,18 +115,27 @@ public class BoardPresenter {
                 });
             }
         }
+        // Handle Main Menu button click
         boardView.getButton().setOnAction(event -> switchToMainMenu());
     }
 
-    private void triggerAiMove() {
-        if (gameController.makeAiMove()) {
+    // Trigger AI move after player's turn
+    private void triggerAiMove() throws SQLException {
+        if (model.getGameController().getGame().aiMakeMove()) {
             updateViewFromModel();
+
+            if (model.getGameController().getGame().isGameOver()) {
+                showEndScreen();
+            }
         }
     }
 
+
+    // During initial placement phase, let AI place a piece after the player
     private void triggerAiPlacement() {
         Game game = gameController.getGame();
         Board board = game.getBoard();
+        // Randomly place an AI piece on a valid empty spot
         while (game.isPlacementPhase() && game.getCurrentPlayer() == 1) {
             int x = (int) (Math.random() * board.getSize());
             int y = (int) (Math.random() * board.getSize());
@@ -103,6 +145,7 @@ public class BoardPresenter {
         }
     }
 
+    // Update the board view to reflect the current model state
     private void updateViewFromModel() {
         Board board = gameController.getGame().getBoard();
         for (int row = 0; row < board.getSize(); row++) {
@@ -117,6 +160,7 @@ public class BoardPresenter {
                     rect.setFill(Color.TRANSPARENT);
                 } else {
                     if (piece.isDux()) {
+                        // Distinguish Dux pieces with special colors
                         if (piece.getOwner() == 2) {
                             rect.setFill(Color.GOLDENROD);
                         } else if (piece.getOwner() == 3) {
@@ -125,6 +169,7 @@ public class BoardPresenter {
                             rect.setFill(Color.GRAY);
                         }
                     } else {
+                        // Regular pieces: gold for player, dark red for AI
                         if (piece.getOwner() == 0) {
                             rect.setFill(Color.GOLD);
                         } else if (piece.getOwner() == 1) {
@@ -138,6 +183,7 @@ public class BoardPresenter {
         }
     }
 
+    // Helper to get the Rectangle representing the piece on a given square (StackPane)
     private Rectangle getRectFrom(StackPane square) {
         for (Node node : square.getChildren()) {
             if (node instanceof Rectangle) {
@@ -153,6 +199,7 @@ public class BoardPresenter {
 
     private void switchToMainMenu() {
         LudusRomanusMainMenuView mainMenuView = new LudusRomanusMainMenuView();
+        // Set background style for main menu
         mainMenuView.setStyle("-fx-background-image: url('/ludusromanusBG.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
@@ -168,4 +215,16 @@ public class BoardPresenter {
         stage.setTitle("LUDUS ROMANUS");
         stage.show();
     }
+
+
+
+    private void showEndScreen() throws SQLException {
+        LudusRomanusEndScreenView endView = new LudusRomanusEndScreenView();
+        new EndPresenter(model, stage, endView);
+        Scene endScene = new Scene(endView);
+        stage.setScene(endScene);
+        stage.setTitle("Game Over");
+        stage.setFullScreen(false);
+    }
+
 }

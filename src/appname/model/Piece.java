@@ -4,7 +4,7 @@ public class Piece {
     private int posX;
     private int posY;
     private int owner;
-    private int testVar;
+    private boolean isFriendly = false;
 
 
     public Piece(int posX, int posY, int owner) {
@@ -35,5 +35,18 @@ public class Piece {
 
     public int getOwner() {
         return owner;
+    }
+
+    public boolean isFriendly(Piece other) {
+        if (other == null) return false;
+        // Both are players normal piece or players Dux
+        if ((this.owner == 0 || this.owner == 2) && (other.owner == 0 || other.owner == 2)) {
+            return true;
+        }
+        // Both are AI's normal piece or AI's Dux
+        if ((this.owner == 1 || this.owner == 3) && (other.owner == 1 || other.owner == 3)) {
+            return true;
+        }
+        return false; // Else they are not friendly
     }
 }

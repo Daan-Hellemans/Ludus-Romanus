@@ -23,17 +23,25 @@ public class RulesHandler {
      *     -> the AI makes a move to block this capture if it can
      * 5. if the AI can make a move to end up next to an opposing piece
      *    -> the AI makes this move
+     * 6. if the AI can't make a move to end up next to an opposing piece
+     *    -> the AI makes random move
      */
+
     public RulesHandler() {
-        rules = new ArrayList<Rule>();
+        rules.add(0,new RuleEndMovePlayer());
+        rules.add(1,new RuleCapturePieceAI());
+        rules.add(2,new RuleEndMoveAI());
+        rules.add(3,new RuleCapturePiecePlayer());
+        rules.add(4,new RuleStartCapturePieceAI());
+        rules.add(5,new RuleRandomMove());
     }
     public boolean checkConditionRule(int value, FactsHandler facts) {
         return true;
     }
     public int numberOfRules() {
-        return 0;
+        return rules.size();
     }
-    public boolean fireActionRule(int value, FactsHandler facts, Board board, Move move) {
+    public boolean fireActionRule(int value, FactsHandler facts, Board board) {
         return true;
     }
 
