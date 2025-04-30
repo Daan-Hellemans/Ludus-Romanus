@@ -27,7 +27,7 @@ public class GameController {
 
     /**
      * <h3>Returns the current game instance.</h3>
-     * @return the current Game object
+     * @return The current Game object.
      */
     public Game getGame() {
         return gameSession.getGame();
