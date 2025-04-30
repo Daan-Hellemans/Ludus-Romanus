@@ -324,7 +324,7 @@ public class Game implements Rules {
     }
 
     /**
-     * Ends the game.
+     * <h3>Ends the game.</h3>
      * @return false (no effect currently)
      */
     @Override
