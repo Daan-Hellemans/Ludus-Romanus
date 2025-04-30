@@ -174,7 +174,7 @@ public class Board {
         return false;
     }
     public boolean isDuxSurrounded(Piece[][] board) {
-        // Iterate over all pieces and check if any Dux is surrounded/Captured
+        // Iterates over all pieces and check if any Dux is surrounded/Captured
         for (int x = 0; x < board.length; x++) {
             for (int y = 0; y < board[0].length; y++) {
                 Piece currentPiece = board[x][y];
