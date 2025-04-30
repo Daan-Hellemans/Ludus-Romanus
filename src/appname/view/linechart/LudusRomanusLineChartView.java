@@ -11,6 +11,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
+import java.sql.SQLException;
+
 public class LudusRomanusLineChartView extends BorderPane {
     private LineChart<String, Number> lineChart;
     private static final Double[] x  = {1.0};
@@ -18,7 +20,7 @@ public class LudusRomanusLineChartView extends BorderPane {
     private Double[] values;
     private Button mainMenuButton;
 
-    public LudusRomanusLineChartView() {
+    public LudusRomanusLineChartView() throws SQLException {
         initialiseNodes();
         layoutNodes();
     }
@@ -32,7 +34,7 @@ public class LudusRomanusLineChartView extends BorderPane {
 
     }
 
-    private void initialiseNodes() {
+    private void initialiseNodes() throws SQLException {
         Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
 
         DataBase.getConnection();

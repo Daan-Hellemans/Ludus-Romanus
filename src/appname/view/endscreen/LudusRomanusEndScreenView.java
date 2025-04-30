@@ -13,16 +13,18 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Font;
 
+import java.sql.SQLException;
+
 public class LudusRomanusEndScreenView extends BorderPane {
     private TextArea endScreenText;
     private Button next;
 
-    public LudusRomanusEndScreenView() {
+    public LudusRomanusEndScreenView() throws SQLException {
         initialiseNodes();
         layoutNodes();
     }
 
-    private void initialiseNodes() {
+    private void initialiseNodes() throws SQLException {
         Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
 
         DataBase.getConnection();

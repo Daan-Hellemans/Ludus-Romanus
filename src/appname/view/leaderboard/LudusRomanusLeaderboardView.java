@@ -11,17 +11,19 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.text.Font;
 
+import java.sql.SQLException;
+
 public class LudusRomanusLeaderboardView extends BorderPane {
     private TableView<LeaderBoardEntry> tableView = new TableView<>();
     private ObservableList<LeaderBoardEntry> data = FXCollections.observableArrayList();
     private Button mainMenuButton;
 
-    public LudusRomanusLeaderboardView() {
+    public LudusRomanusLeaderboardView() throws SQLException {
         initialiseNodes();
         layoutNodes();
     }
 
-    private void initialiseNodes() {
+    private void initialiseNodes() throws SQLException {
         Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
 
         mainMenuButton = new Button("Main Menu");
@@ -85,7 +87,7 @@ public class LudusRomanusLeaderboardView extends BorderPane {
         VBox.setVgrow(tableView, Priority.ALWAYS);  // TableView will grow vertically
     }
 
-    private void loadLeaderboardData() {
+    private void loadLeaderboardData() throws SQLException {
         Leaderboard leaderboard = new Leaderboard();
         data.setAll(leaderboard.getLeaderBoard());
     }

@@ -1,37 +1,39 @@
 package appname.model;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class EndScreenDataBase {
-    private DataBase db = new DataBase();
 
     public String endScreen(int game_id) {
-            String query = """
-        SELECT p.player_name, 
-               p.player_id, 
-               gs.game_id,
-               gs.winner AS winner_id, 
-               w.player_name AS winner_name,
-               COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN 1 ELSE 0 END), 0) AS total_moves,
-               COALESCE(SUM(t.duration), 0) AS total_duration,
-               COALESCE(COUNT(t.turns_id), 0) AS total_turns,
-               COALESCE(SUM(t.duration) / NULLIF(COUNT(t.turns_id), 0), 0) AS avg_duration_per_move
-        FROM players p
-        LEFT JOIN game_sessions gs ON p.player_id = gs.player_id
-        LEFT JOIN turns t ON gs.game_id = t.game_id
-        LEFT JOIN players w ON gs.winner = w.player_id
-        WHERE gs.game_id = ?
-        GROUP BY p.player_name, p.player_id, gs.game_id, gs.winner, w.player_name;
-    """;
+        String query = """
+            SELECT p.player_name, 
+                   p.player_id, 
+                   gs.game_id,
+                   gs.winner AS winner_id, 
+                   w.player_name AS winner_name,
+                   COALESCE(SUM(CASE WHEN gs.player_id = p.player_id THEN 1 ELSE 0 END), 0) AS total_moves,
+                   COALESCE(SUM(t.duration), 0) AS total_duration,
+                   COALESCE(COUNT(t.turns_id), 0) AS total_turns,
+                   COALESCE(SUM(t.duration) / NULLIF(COUNT(t.turns_id), 0), 0) AS avg_duration_per_move
+            FROM players p
+            LEFT JOIN game_sessions gs ON p.player_id = gs.player_id
+            LEFT JOIN turns t ON gs.game_id = t.game_id
+            LEFT JOIN players w ON gs.winner = w.player_id
+            WHERE gs.game_id = ?
+            GROUP BY p.player_name, p.player_id, gs.game_id, gs.winner, w.player_name;
+        """;
 
-            StringBuilder gameDetails = new StringBuilder();
+        StringBuilder gameDetails = new StringBuilder();
 
-            try (PreparedStatement stm = db.connection.prepareStatement(query)) {
-                stm.setInt(1, game_id);
-                ResultSet result = stm.executeQuery();
-
+        try (
+                Connection conn = DataBase.getConnection(); // ✅ get a fresh connection
+                PreparedStatement stm = conn.prepareStatement(query)
+        ) {
+            stm.setInt(1, game_id);
+            try (ResultSet result = stm.executeQuery()) {
                 if (result.next()) {
                     String winnerName = result.getString("winner_name");
                     int totalMoves = result.getInt("total_moves");
@@ -48,12 +50,11 @@ public class EndScreenDataBase {
                 } else {
                     gameDetails.append("No game found with the given Game ID.\n");
                 }
-
-                result.close();
-            } catch (SQLException e) {
-                throw new RuntimeException("Error fetching game details!", e);
             }
-
-            return gameDetails.toString();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error fetching game details!", e);
         }
+
+        return gameDetails.toString();
     }
+}

@@ -7,7 +7,7 @@ import java.util.List;
 public class Leaderboard {
     private DataBase db = new DataBase();
 
-    public List<LeaderBoardEntry> getLeaderBoard() {
+    public List<LeaderBoardEntry> getLeaderBoard() throws SQLException {
         DataBase.getConnection();
 
         String query = """
