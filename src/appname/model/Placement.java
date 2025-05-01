@@ -1,8 +1,9 @@
 package appname.model;
 
-
+/**
+ * <h3>Represents a move or placement in the game, tracking the start and end positions.</h3>
+ */
 public class Placement {
-    private Piece piece;
     private Pos startPos;
     private Pos endPos;
 
@@ -11,14 +12,18 @@ public class Placement {
         this.endPos = endPos;
     }
 
-    public Piece getPiece() {
-        return piece;
-    }
-
+    /**
+     * <h3>Gets the starting position.</h3>
+     * @return The start position.
+     */
     public Pos getStartPos() {
         return startPos;
     }
 
+    /**
+     * <h3>Gets the ending position.</h3>
+     * @return The end position.
+     */
     public Pos getEndPos() {
         return endPos;
     }
