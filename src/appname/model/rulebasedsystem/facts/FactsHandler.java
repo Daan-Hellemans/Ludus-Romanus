@@ -35,7 +35,9 @@ public class FactsHandler {
      * <h3>Adds a fact if it is not already present.</h3>
      * @param fact The fact to add
      */
-    public void addFact(FactValues fact){}
+    public void addFact(FactValues fact){
+        facts.add(fact);
+    }
 
     /**
      * <h3>Clears all facts.</h3>
@@ -59,4 +61,5 @@ public class FactsHandler {
     public List<FactValues> getFacts() {
         return facts;
     }
+    public boolean hasFact(FactValues fact) { return facts.contains(fact); }
 }
