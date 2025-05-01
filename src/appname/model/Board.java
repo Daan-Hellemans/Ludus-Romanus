@@ -13,6 +13,7 @@ public class Board {
     private boolean isAnyPieceSurrounded = false;
     private boolean isDuxSurrounded = false;
     private InferenceEngine inferenceEngine;
+    private int testVar;
 
     public Board() {
         board = new Piece[SIZE][SIZE];
