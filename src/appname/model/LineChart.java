@@ -1,5 +1,6 @@
 package appname.model;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -7,68 +8,58 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class LineChart {
-    DataBase db = new DataBase();
     private Double lowOutliers;
     private Double highOutliers;
-
-
 
     public Double[] getLineChartValues(int game_id) {
         String query = """
             SELECT duration
             FROM turns
             WHERE game_id = ?;
-    """;
+        """;
 
         ArrayList<Double> durationsList = new ArrayList<>();
 
-        try (PreparedStatement stm = db.connection.prepareStatement(query)) {
+        try (
+                Connection conn = DataBase.getConnection();
+                PreparedStatement stm = conn.prepareStatement(query)
+        ) {
             stm.setInt(1, game_id);
-            ResultSet result = stm.executeQuery();
-
-            while (result.next()) {
-                durationsList.add(result.getDouble("duration"));
+            try (ResultSet result = stm.executeQuery()) {
+                while (result.next()) {
+                    durationsList.add(result.getDouble("duration"));
+                }
             }
-
-            result.close();
         } catch (SQLException e) {
             throw new RuntimeException("Error fetching duration values for the game!", e);
         }
 
-        Double[] durationsArray = new Double[durationsList.size()];
-        for (int i = 0; i < durationsList.size(); i++) {
-            durationsArray[i] = durationsList.get(i);
-        }
-
-        return durationsArray;
+        return durationsList.toArray(new Double[0]);
     }
+
     public Double[] getValues() {
         String query = """
-        SELECT duration
-        FROM turns
-    """;
+            SELECT duration
+            FROM turns
+        """;
 
         ArrayList<Double> durationsList = new ArrayList<>();
 
-        try (PreparedStatement stm = db.connection.prepareStatement(query)) {
-            ResultSet result = stm.executeQuery();
-
+        try (
+                Connection conn = DataBase.getConnection();
+                PreparedStatement stm = conn.prepareStatement(query);
+                ResultSet result = stm.executeQuery()
+        ) {
             while (result.next()) {
                 durationsList.add(result.getDouble("duration"));
             }
-
-            result.close();
         } catch (SQLException e) {
             throw new RuntimeException("Error fetching duration values from turns table!", e);
         }
 
-        Double[] durationsArray = new Double[durationsList.size()];
-        for (int i = 0; i < durationsList.size(); i++) {
-            durationsArray[i] = durationsList.get(i);
-        }
-
-        return durationsArray;
+        return durationsList.toArray(new Double[0]);
     }
+
     public void findOutlierBounds(Double[] data) {
         if (data == null || data.length < 2) {
             throw new IllegalArgumentException("Array must contain at least two elements");
@@ -81,12 +72,8 @@ public class LineChart {
 
         double iqr = q3 - q1;
 
-        double lowerBound = q1 - 1.5 * iqr;
-        double upperBound = q3 + 1.5 * iqr;
-        this.lowOutliers = lowerBound;
-        this.highOutliers = upperBound;
-
-
+        this.lowOutliers = q1 - 1.5 * iqr;
+        this.highOutliers = q3 + 1.5 * iqr;
     }
 
     private double findMedian(Double[] array, int start, int end) {

@@ -84,8 +84,8 @@ public class BoardPresenter {
 
                             // check if game is still going
                             if (game.isGameOver()) {
-                                System.out.println("###   GAME OVER!!!   ###\n");
-                                System.out.printf("Winner: %s", game.getWinner());
+
+
                                 try {
                                     showEndScreen();
                                 } catch (SQLException ex) {
