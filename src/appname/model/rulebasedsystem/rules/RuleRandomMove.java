@@ -1,5 +1,4 @@
 package appname.model.rulebasedsystem.rules;
-
 import appname.model.Board;
 import appname.model.Move;
 import appname.model.Piece;
@@ -10,13 +9,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * <h3>A rule that performs a random valid move for the AI when no other strategic moves are available.</h3>
+ * <h4>This rule selects a random AI-controlled piece and attempts to move it to a random adjacent empty square. If the selected piece has no valid moves, the rule retries by picking another random piece until a valid move is made or no pieces are available.</h4>
+ */
 public class RuleRandomMove extends Rule{
 
-    @Override
-    public boolean conditionRule(FactsHandler factsHandler) {
-        return true;
-
-    }
+    /**
+     * <h3>Executes a random move for the AI by selecting a random piece and moving it to a random adjacent valid square.</h3>
+     * <h4>The method first gathers all AI-controlled pieces. It selects one at random and checks the four adjacent squares (up, down, left, right) for possible moves. If no moves are available for the chosen piece, the rule tries again recursively by selecting another piece. If no AI pieces have valid moves, the method returns false. </h4>
+     * @param factsHandler The handler for fact states
+     * @param board The current game board state
+     * @return true if a move was successfully made, false if no valid moves are available.
+     */
     @Override
     public boolean actionRule(FactsHandler factsHandler, Board board) {
         Random random = new Random();
