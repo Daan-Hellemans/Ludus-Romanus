@@ -244,6 +244,7 @@ public class Board {
                                                 if (potentialMover != null && potentialMover.getOwner() == 1) {
                                                     if (isPathClear(i, j, currentX, currentY)) {
                                                         return true;
+
                                                     }
                                                 }
                                             }
@@ -262,7 +263,7 @@ public class Board {
 
         return false;
     }
-    private boolean isPathClear(int fromX, int fromY, int toX, int toY) {
+    public boolean isPathClear(int fromX, int fromY, int toX, int toY) {
         if (fromX != toX && fromY != toY) return false;
 
         int dx = Integer.compare(toX, fromX);
@@ -399,4 +400,15 @@ public class Board {
     public Piece[][] getBoard() {
         return board;
     }
+    public Piece[][] copyBoard() {
+        Piece[][] newBoard = new Piece[8][8];
+        for (int i = 0; i < 8; i++) {
+            System.arraycopy(board[i], 0, newBoard[i], 0, 8);
+        }
+        return newBoard;
+    }
+    public void setBoard(Piece[][] newBoard) {
+        this.board = newBoard;
+    }
+
 }

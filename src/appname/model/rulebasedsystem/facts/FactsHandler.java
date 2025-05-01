@@ -5,7 +5,7 @@ import appname.model.rulebasedsystem.InferenceEngine;
 import java.util.ArrayList;
 import java.util.List;
 
-public class    FactsHandler {
+public class FactsHandler {
     private List<FactValues> facts;
     private boolean factsEvolved;
     public FactsHandler() {
@@ -16,7 +16,7 @@ public class    FactsHandler {
         return true;
     }
     public boolean factsChanged(){
-        return true;
+        return false;
     }
     public void addFact(FactValues fact){
 
@@ -32,6 +32,10 @@ public class    FactsHandler {
     }
     public void setFactsEvolved(boolean factsEvolved){
         this.factsEvolved = factsEvolved;
+    }
+
+    public List<FactValues> getFacts() {
+        return facts;
     }
 
 

@@ -34,7 +34,12 @@ public class Move {
     }
 
 
-
+    public Pos getStartPos() {
+        return new Pos(startX, startY);
+    }
+    public Pos getEndPos() {
+        return new Pos(endX, endY);
+    }
 
     public int getStartX() {return startX;}
     public int getStartY() {return startY;}

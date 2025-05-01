@@ -2,6 +2,7 @@ package appname.model;
 
 import appname.model.rulebasedsystem.InferenceEngine;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -45,90 +46,21 @@ public class Game implements Rules {
     }
 
     public boolean aiMakeMove() {
-        // do nothing if still in placement phase
-        if (placementPhase) {
-            return false;
-        }
-        // temporarily set current player to AI for calculating AI move
-        int originalPlayerIndex = currentPlayerIndex;
-        currentPlayerIndex = 1;
-
-        InferenceEngine engine = new InferenceEngine();
-        engine.determineFacts(board);
-
-
-        List<Piece> aiPieces = new ArrayList<>();
-        // collect all AI controlled pieces
-        for (int x = 0; x < board.getSize(); x++) {
-            for (int y = 0; y < board.getSize(); y++) {
-                Piece piece = board.getPiece(x, y);
-                if (piece != null && isAiPiece(piece)) {
-                    aiPieces.add(piece);
-                }
+            if (placementPhase) {
+                return false;
             }
+
+            int originalPlayerIndex = currentPlayerIndex;
+            currentPlayerIndex = 1;
+
+            InferenceEngine engine = new InferenceEngine();
+            engine.determineFacts(board);
+
+            currentPlayerIndex = 0;
+
+            return true;
         }
 
-        // We shuffle for unpredictability, otherwise it would always pick first piece from the list
-        Collections.shuffle(aiPieces);
-
-
-        // try moves for each AI piece in random order
-        for (Piece piece : aiPieces) {
-            int startX = piece.getPosX();
-            int startY = piece.getPosY();
-            int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-            Collections.shuffle(Arrays.asList(directions));
-            for (int[] dir : directions) {
-                int dx = dir[0];
-                int dy = dir[1];
-                // determine all reachable empty positions in this direction
-                int x = startX;
-                int y = startY;
-                List<Pos> reachablePositions = new ArrayList<>();
-                while (true) {
-                    x += dx;
-                    y += dy;
-                    if (!board.isInBounds(x, y)) {
-                        // out of bounds, stop exploring this direction
-                        break;
-                    }
-                    if (!board.isCellEmpty(x, y)) {
-                        // hit a piece, cannot jump over it, stop this direction
-                        break;
-                    }
-                    // this position is empty and reachable
-                    reachablePositions.add(new Pos(x, y));
-                }
-                if (!reachablePositions.isEmpty()) {
-                    // choose a random reachable position in this direction to move to
-                    Collections.shuffle(reachablePositions);
-
-                    Pos targetPos = reachablePositions.get(0);
-                    // attempt the move
-                    if (movePiece(new Pos(startX, startY), targetPos)) {
-
-                        // perform captures resulting from this move, if there is any
-                        checkAndCapturePieces();
-
-                        System.out.printf("%d\n", movesWithoutCapture);
-                        System.out.printf("Your pieces: %d\n", countPiecesForOwner(1));
-
-
-                        // switch back to Player for next turn
-                        currentPlayerIndex = 0;
-                        return true;
-                    }
-                }
-            }
-        }
-
-
-        // if no move was made restore original player index
-        currentPlayerIndex = originalPlayerIndex;
-        return false;
-
-
-    }
 
     private boolean isAiPiece(Piece piece) {
         // AI pieces include owner 1 (AI pawn) and 3 (AI Dux)
@@ -156,7 +88,7 @@ public class Game implements Rules {
 
     }
 
-    private void checkAndCapturePieces() {
+    public void checkAndCapturePieces() {
         boolean captureOccurred = false;
 
         for (int x = 0; x < board.getSize(); x++) {
