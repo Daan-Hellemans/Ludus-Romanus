@@ -23,21 +23,21 @@ public class DataBase {
             }
         }
     }
-
-    public int saveGame(int player_id, List<Move> moves) {
+    public int saveGame(int player_id, List<Integer> durations, int winner) {
         int gameId = -1;
-        String insertGameSQL = "INSERT INTO Game_sessions (player_id, duration, game_status) VALUES (?, ?, ?) RETURNING game_id";
+        String insertGameSQL = "INSERT INTO Game_sessions (player_id, duration, game_status, winner) VALUES (?, ?, ?, ?) RETURNING game_id";
         String insertTurnSQL = "INSERT INTO Turns (game_id, duration) VALUES (?, ?)";
 
         try (Connection conn = getConnection();
              PreparedStatement gameStmt = conn.prepareStatement(insertGameSQL);
              PreparedStatement turnStmt = conn.prepareStatement(insertTurnSQL)) {
 
-            int totalDuration = moves.stream().mapToInt(Move::getDuration).sum();
+            int totalDuration = durations.stream().mapToInt(Integer::intValue).sum();
 
             gameStmt.setInt(1, player_id);
             gameStmt.setInt(2, totalDuration);
             gameStmt.setBoolean(3, false);
+            gameStmt.setInt(4, winner);
 
             ResultSet rs = gameStmt.executeQuery();
             if (rs.next()) {
@@ -46,9 +46,9 @@ public class DataBase {
                 throw new SQLException("Failed to retrieve game ID.");
             }
 
-            for (Move move : moves) {
+            for (Integer duration : durations) {
                 turnStmt.setInt(1, gameId);
-                turnStmt.setInt(2, move.getDuration());
+                turnStmt.setInt(2, duration);
                 turnStmt.executeUpdate();
             }
 
@@ -78,5 +78,26 @@ public class DataBase {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+    public int getPlayerID(String player_name) {
+        String query = "SELECT player_id FROM Players WHERE player_name = ?";
+        int playerId = -1;
+
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, player_name);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                playerId = rs.getInt("player_id");
+            } else {
+                System.out.println("Player not found: " + player_name);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return playerId;
     }
 }

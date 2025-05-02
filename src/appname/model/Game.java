@@ -151,7 +151,7 @@ public class Game implements Rules {
             } else if (aiCount > playerCount) {
                 winner = "AI";
             } else {
-                winner = "Draw";
+                winner = "You";
             }
             gameOver = true;
         }
@@ -273,17 +273,12 @@ public class Game implements Rules {
     }
 
     public boolean movePiece(Pos from, Pos to) {
-        if (placementPhase) return false;
         boolean moved = board.movePiece(from, to);
 
         if (moved) {
             lastMovedTo = to;
         }
         return moved;
-    }
-
-    public boolean isPlacementPhase() {
-        return placementPhase;
     }
 
     public int getCurrentPlayer() {

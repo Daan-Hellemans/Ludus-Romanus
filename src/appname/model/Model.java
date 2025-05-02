@@ -5,7 +5,13 @@ package appname.model;
 public class Model {
     private final GameSession gameSession;
     private final GameController gameController;
+    private String playername;
 
+    public Model(String playername) {
+        this.gameSession = new GameSession(new Game(new Board()));
+        this.gameController = new GameController(gameSession);
+        this.playername = playername;
+    }
     public Model() {
         this.gameSession = new GameSession(new Game(new Board()));
         this.gameController = new GameController(gameSession);
@@ -25,5 +31,9 @@ public class Model {
      */
     public GameController getGameController() {
         return gameController;
+    }
+
+    public String getPlayername() {
+        return playername;
     }
 }

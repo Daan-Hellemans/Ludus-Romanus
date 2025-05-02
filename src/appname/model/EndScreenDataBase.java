@@ -42,10 +42,15 @@ public class EndScreenDataBase {
                     double avgDurationPerMove = result.getDouble("avg_duration_per_move");
 
                     gameDetails.append(String.format("Game ID: %d\n", game_id));
-                    gameDetails.append(String.format("Winner: %s\n", winnerName));
+                    if(winnerName == null) {
+                        gameDetails.append(String.format("Winner Name: AI\n" ));
+                    }
+                    else {
+                        gameDetails.append(String.format("Winner: %s\n", winnerName));
+
+                    }
                     gameDetails.append(String.format("Total Moves: %d\n", totalMoves));
                     gameDetails.append(String.format("Total Game Duration: %d seconds\n", totalDuration));
-                    gameDetails.append(String.format("Total Turns: %d\n", totalTurns));
                     gameDetails.append(String.format("Average Duration per Move: %.2f seconds\n", avgDurationPerMove));
                 } else {
                     gameDetails.append("No game found with the given Game ID.\n");

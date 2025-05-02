@@ -122,13 +122,13 @@ public class MenuPresenter {
 
     }
     private void switchToEndScreenScene() throws SQLException {
-        appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView();
+        appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView(1);
         endScreen.setStyle("-fx-background-image: url('/Board1.png');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
         Model model3 = new Model();
-        new EndPresenter(model3,stage,endScreen);
+        new EndPresenter(model3,stage,endScreen,1);
         Scene scene3 = new Scene(endScreen);
         scene3.getStylesheets().add("Design/Style.css");
 

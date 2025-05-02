@@ -18,8 +18,10 @@ import java.sql.SQLException;
 public class LudusRomanusEndScreenView extends BorderPane {
     private TextArea endScreenText;
     private Button next;
+    private int game_id;
 
-    public LudusRomanusEndScreenView() throws SQLException {
+    public LudusRomanusEndScreenView(int game_id) throws SQLException {
+        this.game_id = game_id;
         initialiseNodes();
         layoutNodes();
     }
@@ -32,7 +34,7 @@ public class LudusRomanusEndScreenView extends BorderPane {
         next = new Button("Next");
         next.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
-        endScreenText = new TextArea(end.endScreen(1));
+        endScreenText = new TextArea(end.endScreen(game_id));
         endScreenText.setStyle("-fx-font-family: '" + customFont.getName() + "';");
         endScreenText.getStyleClass().add("text-area");
 

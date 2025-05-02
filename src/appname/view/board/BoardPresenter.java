@@ -23,18 +23,26 @@ public class BoardPresenter {
     private long moveStartTime = 0;
     private long moveEndTime = 0;
     private EndPresenter endPresenter;
+    private DataBase dataBase;
+    private int game_id;
 
     public BoardPresenter(Model model, LudusRomanusBoardView boardView, Stage stage) {
         this.model = model;
         this.boardView = boardView;
         this.stage = stage;
         this.gameController = model.getGameController();
+        this.dataBase = new DataBase();
+
         addEventHandlers();
         updateViewFromModel();
     }
 
     private void addEventHandlers() {
+        model.getPlayername();
+        dataBase.getPlayerID(model.getPlayername());
+
         StackPane[][] grid = LudusRomanusBoardView.getGrid();
+        moveStartTime = System.currentTimeMillis();
 
         // Add mouse click handler for each square on the board
         for (int row = 0; row < boardView.getSize(); row++) {
@@ -46,6 +54,7 @@ public class BoardPresenter {
                     Game game = gameController.getGame();
                     Board board = game.getBoard();
 
+
                     // Movement phase: handle selection and movement of pieces
                     int x = finalCol;
                     int y = finalRow;
@@ -55,8 +64,6 @@ public class BoardPresenter {
                         if (piece != null && (piece.getOwner() == 0 || piece.getOwner() == 2)) {
                             selectedPos = new Pos(x, y);
                             // Highlight the selected piece's square
-                            moveStartTime = System.currentTimeMillis();
-
                             Rectangle rect = getRectFrom(square);
                             if (rect != null) {
                                 rect.setFill(Color.YELLOW);
@@ -70,8 +77,9 @@ public class BoardPresenter {
                         if (game.checkValidMove(playerMove)) {
                             // Execute the move
                             moveEndTime = System.currentTimeMillis();
-                            long moveDuration = moveEndTime - moveStartTime;
+                            long moveDuration = (moveEndTime - moveStartTime) / 1000;
                             gameController.makeMove(playerMove, (int) moveDuration);
+                            moveStartTime = System.currentTimeMillis();
                             updateViewFromModel();
                             selectedPos = null;
 
@@ -84,10 +92,15 @@ public class BoardPresenter {
 
                             // check if game is still going
                             if (game.isGameOver()) {
-
+                                if (game.getWinner().equals("You")){
+                                   game_id = dataBase.saveGame(dataBase.getPlayerID(model.getPlayername()),gameController.getMoves(), dataBase.getPlayerID(model.getPlayername()));
+                                }
+                                else{
+                                    game_id = dataBase.saveGame(dataBase.getPlayerID(model.getPlayername()),gameController.getMoves(),0 );
+                                }
 
                                 try {
-                                    showEndScreen();
+                                    switchToEndScreenScene();
                                 } catch (SQLException ex) {
                                     throw new RuntimeException(ex);
                                 }
@@ -113,7 +126,7 @@ public class BoardPresenter {
             updateViewFromModel();
 
             if (model.getGameController().getGame().isGameOver()) {
-                showEndScreen();
+                switchToEndScreenScene();
             }
         }
     }
@@ -193,13 +206,24 @@ public class BoardPresenter {
 
 
 
-    private void showEndScreen() throws SQLException {
-        LudusRomanusEndScreenView endView = new LudusRomanusEndScreenView();
-        new EndPresenter(model, stage, endView);
-        Scene endScene = new Scene(endView);
-        stage.setScene(endScene);
-        stage.setTitle("Game Over");
+    private void switchToEndScreenScene() throws SQLException {
+        appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView(game_id);
+        endScreen.setStyle("-fx-background-image: url('/Board1.png');" +
+                "-fx-background-size: 100% 100%;" +
+                "-fx-background-position: center center;" +
+                "-fx-background-repeat: no-repeat;");
+        Model model3 = new Model();
+        new EndPresenter(model3,stage,endScreen,game_id);
+        Scene scene3 = new Scene(endScreen);
+        scene3.getStylesheets().add("Design/Style.css");
+
+        stage.setScene(scene3);
         stage.setFullScreen(false);
+        stage.setWidth(1280);
+        stage.setHeight(800);
+        stage.setTitle("LUDUS ROMANUS END SCREEN");
+        stage.show();
+
     }
 
 }
