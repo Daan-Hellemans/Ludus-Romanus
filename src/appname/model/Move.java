@@ -1,5 +1,8 @@
 package appname.model;
 
+/**
+ * <h3>Represents a move made in the game, including start and end positions,the move duration, and the associated Placement object.</h3>
+ */
 public class Move {
     private int startX;
     private int startY;
@@ -7,8 +10,6 @@ public class Move {
     private int endY;
     private int duration;
     private Placement placement;
-
-
 
     public Move(Placement placement, int duration) {
         Pos start = placement.getStartPos();
@@ -33,19 +34,26 @@ public class Move {
         }
     }
 
-
+    /**
+     * <h3>Gets the starting position as a Pos object.</h3>
+     * @return The start position.
+     */
     public Pos getStartPos() {
         return new Pos(startX, startY);
     }
+
+    /**
+     * <h3>Gets the ending position as a Pos object.</h3>
+     * @return The end position.
+     */
     public Pos getEndPos() {
         return new Pos(endX, endY);
     }
 
-    public int getStartX() {return startX;}
-    public int getStartY() {return startY;}
-    public int getEndX() {return endX;}
-    public int getEndY() {return endY;}
+    /**
+     * <h3>Gets the duration of the move.</h3>
+     * @return Duration of the move.
+     */
     public int getDuration() {return duration;}
-    public Placement getPlacement() {return placement;}
 
 }

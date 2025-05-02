@@ -1,5 +1,4 @@
 package appname.model.rulebasedsystem.rules;
-
 import appname.model.*;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
@@ -7,15 +6,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * <h3>This rule governs the AI's behavior when it attempts to capture an opponent's piece. The AI checks for adjacent empty spaces to an opponent's piece and attempts to move towards them if possible. The rule ensures that the AI can only move its pieces into valid spaces where the path is clear and the destination is unoccupied.</h3>
+ * <h4>The action is executed by iterating over the board, finding the opponent's pieces, and checking for possible valid moves. If a valid move is found, a random move is selected and executed.</h4>
+ */
 public class RuleStartCapturePieceAI extends Rule {
 
-
-    @Override
-    public boolean conditionRule(FactsHandler factsHandler) {
-        return true;
-
-    }
-
+    /**
+     * <h3>Executes the rule's action to make the AI attempt to start capturing an opponent's piece. The method will iterate through the board, check if the AI can move adjacent to an opponent's piece, and make a move to that space if possible.</h3>
+     * <h4>It looks for all opponent's pieces and tries to move to an adjacent empty space. For each valid move, the AI will attempt to clear a path and execute the move. If successful, the AI will execute the move and check if any pieces are surrounded.</h4>
+     * @param factsHandler The facts handler that holds all game facts
+     * @param board The game board representing the current state of the game
+     * @return true if the AI successfully made a move to capture a piece, otherwise false.
+     */
     @Override
     public boolean actionRule(FactsHandler factsHandler, Board board) {
         int[] dx = {-1, 1, 0, 0};
