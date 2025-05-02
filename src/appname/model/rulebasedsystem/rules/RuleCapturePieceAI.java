@@ -23,11 +23,10 @@ public class RuleCapturePieceAI extends Rule {
         for (int x = 0; x < 8; x++) {
             for (int y = 0; y < 8; y++) {
                 Piece opponentPiece = board.getBoard()[x][y];
-                if (opponentPiece != null && (opponentPiece.getOwner() == 0 || opponentPiece.getOwner() == 2)) {
+                if (opponentPiece != null && opponentPiece.getOwner() == 0) {
                     for (int dir = 0; dir < 4; dir++) {
                         int adjX = x + dx[dir];
                         int adjY = y + dy[dir];
-
 
                         if (board.isInBounds(adjX, adjY)) {
                             Piece adjPiece = board.getBoard()[adjX][adjY];
@@ -40,7 +39,7 @@ public class RuleCapturePieceAI extends Rule {
                                     for (int i = 0; i < 8; i++) {
                                         for (int j = 0; j < 8; j++) {
                                             Piece aiPiece = board.getBoard()[i][j];
-                                            if (aiPiece != null && aiPiece.getOwner() == 1) {
+                                            if (aiPiece != null && (aiPiece.getOwner() == 1 || aiPiece.getOwner() == 3)) {
                                                 if (board.isPathClear(i, j, oppX, oppY)) {
                                                     int capturedX = x;
                                                     int capturedY = y;
@@ -48,7 +47,6 @@ public class RuleCapturePieceAI extends Rule {
                                                     board.movePiece(new Pos(i, j), new Pos(oppX, oppY));
                                                     board.isAnyPieceSurrounded(board.getBoard());
                                                     board.removePiece(capturedX, capturedY);
-
 
                                                     return true;
                                                 }
@@ -65,5 +63,4 @@ public class RuleCapturePieceAI extends Rule {
 
         return false;
     }
-
-}
+ }
