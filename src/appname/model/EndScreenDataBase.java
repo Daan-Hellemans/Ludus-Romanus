@@ -1,12 +1,19 @@
 package appname.model;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * <h3>Handles database queries related to the end screen summary of the game.</h3>
+ */
 public class EndScreenDataBase {
 
+    /**
+     * <h3>Retrieves detailed statistics for a completed game, including winner, total moves, total duration, and average duration per move.</h3>
+     * @param game_id The ID of the game
+     * @return A string containing game details.
+     */
     public String endScreen(int game_id) {
         String query = """
             SELECT p.player_name, 
