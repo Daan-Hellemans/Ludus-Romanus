@@ -14,11 +14,13 @@ public class EndPresenter {
     private final Stage stage;
     private EndScreenDataBase endScreenDataBase;
     private appname.view.endScreen.LudusRomanusEndScreenView view;
+    private int game_id;
 
-    public EndPresenter(Model model, Stage stage, appname.view.endScreen.LudusRomanusEndScreenView view) {
+    public EndPresenter(Model model, Stage stage, appname.view.endScreen.LudusRomanusEndScreenView view, int game_id) {
         this.model = model;
         this.stage = stage;
         this.view = view;
+        this.game_id = game_id;
 
         addEventHandlers();
         updateView();
@@ -38,13 +40,13 @@ public class EndPresenter {
 
 
     private void switchToGraph() throws SQLException {
-        LudusRomanusLineChartView linechart = new LudusRomanusLineChartView();
+        LudusRomanusLineChartView linechart = new LudusRomanusLineChartView(game_id);
         linechart.setStyle("-fx-background-image: url('board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
         Model model3 = new Model();
-        new LineChartPresenter(linechart,model3,stage);
+        new LineChartPresenter(linechart,model3,stage,game_id);
         Scene scene3 = new Scene(linechart);
         scene3.getStylesheets().add("Design/Style.css");
 

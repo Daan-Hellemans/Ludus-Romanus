@@ -19,8 +19,10 @@ public class LudusRomanusLineChartView extends BorderPane {
     private appname.model.LineChart chart = new appname.model.LineChart();
     private Double[] values;
     private Button mainMenuButton;
+    private int game_id;
 
-    public LudusRomanusLineChartView() throws SQLException {
+    public LudusRomanusLineChartView(int game_id) throws SQLException {
+        this.game_id = game_id;
         initialiseNodes();
         layoutNodes();
     }
@@ -38,7 +40,7 @@ public class LudusRomanusLineChartView extends BorderPane {
         Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
 
         DataBase.getConnection();
-        values = chart.getLineChartValues(1);
+        values = chart.getLineChartValues(game_id);
         Double[] array;
         array = chart.getValues();
         chart.findOutlierBounds(array);

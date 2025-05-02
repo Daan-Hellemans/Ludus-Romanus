@@ -44,7 +44,7 @@ public class LoginPresenter {
             DataBase dataBase = new DataBase();
             dataBase.savePlayer(finalName);
 
-            switchToBoard();
+            switchToBoard(finalName);
         });
 
         view.getBackButton().setOnAction(e -> switchToMainMenu());
@@ -70,14 +70,14 @@ public class LoginPresenter {
         stage.show();
     }
 
-    private void switchToBoard() {
+    private void switchToBoard(String playerName) {
         LudusRomanusBoardView boardView = new LudusRomanusBoardView();
         boardView.setStyle("-fx-background-image: url('/board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        Model model = new Model();
+        Model model = new Model(playerName);
         new BoardPresenter(model, boardView, stage);
         Scene scene = new Scene(boardView);
         scene.getStylesheets().add("Design/Style.css");

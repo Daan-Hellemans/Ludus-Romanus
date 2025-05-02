@@ -10,11 +10,13 @@ public class LineChartPresenter {
     private LudusRomanusLineChartView view;
     private Model model;
     private Stage stage;
+    private int game_id;
 
-    public LineChartPresenter(LudusRomanusLineChartView view, Model model, Stage stage) {
+    public LineChartPresenter(LudusRomanusLineChartView view, Model model, Stage stage,int game_id) {
         this.view = view;
         this.model = model;
         this.stage = stage;
+        this.game_id = game_id;
         addEventHandlers();
         updateView();
     }

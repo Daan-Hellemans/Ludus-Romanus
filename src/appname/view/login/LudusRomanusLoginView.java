@@ -29,11 +29,6 @@ public class LudusRomanusLoginView extends BorderPane {
         nameField.setPromptText("Type your name...");
         nameField.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
-
-        ObservableList<String> playersList = FXCollections.observableArrayList(
-                "Alexandra", "Daan", "Deniss", "Shaheer"
-        );
-
         loginButton = new Button("Login");
         loginButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 

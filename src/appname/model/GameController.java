@@ -1,5 +1,7 @@
 package appname.model;
 
+import java.util.List;
+
 /**
  * <h3>Handles user and AI interactions with the game logic.</h3>
  */
@@ -31,6 +33,10 @@ public class GameController {
      */
     public Game getGame() {
         return gameSession.getGame();
+    }
+    public List<Integer> getMoves() {
+        System.out.println(gameSession.getDurationList());
+        return gameSession.getDurationList();
     }
 
 
