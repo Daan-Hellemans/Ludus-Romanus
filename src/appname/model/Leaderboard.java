@@ -1,11 +1,18 @@
 package appname.model;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <h3>Handles retrieval of leaderboard data from the database.</h3>
+ */
 public class Leaderboard {
 
+    /**
+     * <h3>Fetches the current leaderboard statistics for all players.</h3>
+     * <h4>The leaderboard includes total games played, wins, losses, total moves, average moves per game, and average turn duration.</h4>
+     * @return A list of {@link LeaderBoardEntry} objects representing each player's stats.
+     */
     public List<LeaderBoardEntry> getLeaderBoard() {
         String query = """
             SELECT p.player_name, p.player_id,
