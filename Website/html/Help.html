@@ -10,10 +10,11 @@
 <main>
 
 <div class="image">
-  <img src="../media/background3.jpg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; z-index: -1;">
+  <img src="../media/background3.jpg" width="100%" height="100%">
 </div>
 
 <div class="button-container">
+  <link rel="stylesheet" href="../css/Buttons.css">
   <a href="Home.html">
     <button>HOME</button>
   </a>
@@ -40,7 +41,7 @@
 <div class="card-container">
 
   <div class="card1">
-    <img src="../media/icon1.png" width="100px" height="90px">
+    <img src="../media/icon1.png">
 
     <h2>General Rules</h2>
     <p>The rules of the game</p>
@@ -53,7 +54,7 @@
   </div>
 
   <div class="card2">
-    <img src="../media/icon2.png" width="100px" height="90px">
+    <img src="../media/icon2.png">
 
     <h2>Frequently Asked Questions</h2>
     <br><br><br><br><br><br>
@@ -62,12 +63,7 @@
 
     <details>
       <summary>Can the dux be captured?</summary><br>
-      <p>Yes. The dux is subject to the same capture rules as regular pieces.</p>
-    </details>
-
-    <details>
-      <summary>What makes the dux special?</summary><br>
-      <p>The dux can jump over one adjacent piece (of either color) into an empty space directly beyond, in addition to standard movement.</p>
+      <p>The dux can be trapped. Trapping a Dux between 4 friendly pieces will end the game.</p>
     </details>
 
     <details>
@@ -82,17 +78,7 @@
 
     <details>
       <summary>Are captures mandatory?</summary><br>
-      <p>No, captures are not mandatory. However, if a capture is made, the capturing player must immediately take another turn.</p>
-    </details>
-
-    <details>
-      <summary>What happens when the board gets blocked off?</summary><br>
-      <p>If no more captures are possible due to board separation, a common rule is to allow each player to remove one opponent’s piece per turn until a legal move becomes available.</p>
-    </details>
-
-    <details>
-      <summary>If a player makes a capture and their follow-up move leads to another capture, does the second move also trigger another bonus move?</summary><br>
-      <p>Yes, if a player makes a capture and their follow-up move results in another capture, the second capture will also trigger a bonus move.</p>
+      <p>No, captures are not mandatory. However, they bring you closer to victory.</p>
     </details>
 
     <details>
@@ -100,11 +86,26 @@
       <p>No, skipping is not allowed.</p>
     </details>
 
+    <details>
+      <summary>Sorry my english. The taller piece is called what? A duck? lol</summary><br>
+      <p>The "taller piece" is called a Dux.</p>
+    </details>
+
+    <details>
+      <summary>How many pieces does each player have?</summary><br>
+      <p>Each player starts with 12 “men” and 1 “dux” (leader piece), totaling 13 pieces per side.</p>
+    </details>
+
+    <details>
+      <summary>Can pieces move between two enemy pieces?</summary><br>
+      <p> Yes, a piece may move between two enemy pieces if doing so traps one of those enemies and leads to a capture.</p>
+    </details>
+
 
   </div>
 
   <div class="card3">
-    <img src="../media/icon3.png" width="100px" height="90px">
+    <img src="../media/icon3.png">
 
     <h2>Ask a question</h2>
     <p>Didn't find what you were looking for? Ask us a question insted.</p>
@@ -116,7 +117,7 @@
   </div>
 
   <div class="card4">
-    <img src="../media/icon3.png" width="100px" height="90px">
+    <img src="../media/icon3.png">
 
     <h2>We Value Your Feedback</h2>
     <p>We'd love to hear about your experience. Your feedback helps us improve and serve you better.</p>
@@ -132,6 +133,8 @@
 </main>
 
 <footer class="footer">
+  <link rel="stylesheet" href="../css/Footer.css">
+
   <div class="social-row">
     <p>Contact us on:</p>
     <div class="icons">
