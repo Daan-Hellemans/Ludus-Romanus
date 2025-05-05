@@ -37,7 +37,7 @@ public class GameSession {
      */
     public void saveMove(Placement placement, int duration) {
         durationList.add(duration);
-        Move move = new Move(placement, duration);
+            Move move = new Move(placement, duration);
     }
     public List<Integer> getDurationList() {
         return durationList;

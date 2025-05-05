@@ -275,15 +275,10 @@ public class Game implements Rules {
     @Override
     public void processMove(Placement place) {
         currentPlayerIndex = 0;
-        // make attempt to make a move, if fails do nothing
         if (!movePiece(place.getStartPos(), place.getEndPos())) {
             return;
         }
-
-        // after a successful move perform any captures
         checkAndCapturePieces();
-
-        // set up for AI's turn next
         currentPlayerIndex = 1;
     }
     /**
