@@ -27,6 +27,7 @@ public class LeaderBoardEntry {
         this.avgMoves = new SimpleDoubleProperty(avgMoves);
         this.avgTurnDuration = new SimpleDoubleProperty(avgTurnDuration);
     }
+
     /**
      * @return Player name property for binding.
      */

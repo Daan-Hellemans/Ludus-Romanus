@@ -35,7 +35,6 @@ public class GameController {
         return gameSession.getGame();
     }
     public List<Integer> getMoves() {
-        System.out.println(gameSession.getDurationList());
         return gameSession.getDurationList();
     }
 

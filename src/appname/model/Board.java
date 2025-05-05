@@ -31,21 +31,6 @@ public class Board {
         return board[x][y] == null;
     }
 
-    /**
-     * <h3>Places a piece at the specified coordinates if the cell is empty.</h3>
-     * @param piece The piece to place
-     * @param x The X-coordinate
-     * @param y The Y-coordinate
-     * @return true if the piece was placed successfully, false if the cell was not empty.
-     */
-    public boolean placePiece(Piece piece, int x, int y) {
-        if (isCellEmpty(x, y)) {
-            piece.update(new Pos(x, y));
-            board[x][y] = piece;
-            return true;
-        }
-        return false;
-    }
 
     /**
      * <h3>Moves a piece from one position to another, updating its position and exporting the board state.</h3>

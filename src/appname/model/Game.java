@@ -38,6 +38,7 @@ public class Game implements Rules {
             if (placementPhase) {
                 return false;
             }
+
             currentPlayerIndex = 1;
 
             InferenceEngine engine = new InferenceEngine();
@@ -47,6 +48,7 @@ public class Game implements Rules {
 
             return true;
         }
+
     /**
      * <h3>Determine if a capture for the target at (x,y) was caused by the most recent move.</h3>
      * @param x Target X
@@ -300,6 +302,15 @@ public class Game implements Rules {
         }
         return moved;
     }
+    /**
+     * <h3>Returns the current player index.</h3>
+     * @return the index (0 or 1) of the current player
+     */
+    public int getCurrentPlayer() {
+        return currentPlayerIndex;
+    }
+
+
     /**
      * <h3>Returns the current board state.</h3>
      * @return the current board state

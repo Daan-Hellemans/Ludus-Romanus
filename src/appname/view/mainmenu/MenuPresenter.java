@@ -32,21 +32,11 @@ public class MenuPresenter {
         if (view != null) {
             view.getPlayButton().setOnAction(event -> switchToGameScene());
 
-            view.getContinueButton().setOnAction(event -> switchToContinueScene());
-
             view.getRulesButton().setOnAction(event -> switchToRulesScene());
 
             view.getLeaderboardButton().setOnAction(event -> {
                 try {
                     switchToLeaderBoardScene();
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
-            });
-
-            view.getEndScreenButton().setOnAction(event -> {
-                try {
-                    switchToEndScreenScene();
                 } catch (SQLException e) {
                     throw new RuntimeException(e);
                 }
@@ -120,26 +110,5 @@ public class MenuPresenter {
 
 
 
-    }
-    private void switchToEndScreenScene() throws SQLException {
-        appname.view.endScreen.LudusRomanusEndScreenView endScreen = new appname.view.endScreen.LudusRomanusEndScreenView(1);
-        endScreen.setStyle("-fx-background-image: url('/Board1.png');" +
-                "-fx-background-size: 100% 100%;" +
-                "-fx-background-position: center center;" +
-                "-fx-background-repeat: no-repeat;");
-        Model model3 = new Model();
-        new EndPresenter(model3,stage,endScreen,1);
-        Scene scene3 = new Scene(endScreen);
-        scene3.getStylesheets().add("Design/Style.css");
-
-        stage.setScene(scene3);
-        stage.setFullScreen(false);
-        stage.setWidth(1280);
-        stage.setHeight(800);
-        stage.setTitle("LUDUS ROMANUS END SCREEN");
-        stage.show();
-
-    }
-    private void switchToContinueScene(){
     }
 }
