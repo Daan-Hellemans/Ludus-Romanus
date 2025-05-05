@@ -122,8 +122,6 @@ public class DataBase {
 
             if (rs.next()) {
                 playerId = rs.getInt("player_id");
-            } else {
-                System.out.println("Player not found: " + player_name);
             }
 
         } catch (SQLException e) {
