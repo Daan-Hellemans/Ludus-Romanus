@@ -32,7 +32,7 @@ public class Leaderboard {
         List<LeaderBoardEntry> leaderboardData = new ArrayList<>();
 
         try (
-                Connection conn = DataBase.getConnection(); // ✅ Consistent connection handling
+                Connection conn = DataBase.getConnection();
                 PreparedStatement stm = conn.prepareStatement(query);
                 ResultSet result = stm.executeQuery()
         ) {

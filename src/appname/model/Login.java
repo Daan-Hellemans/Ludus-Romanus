@@ -3,7 +3,7 @@ package appname.model;
 /**
  * <h3>Handles the player's login information, including validation and storage of the player's name.</h3>
  */
-public class LoginModel {
+public class Login {
     private String playerName;
 
     /**

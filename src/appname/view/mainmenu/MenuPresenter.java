@@ -1,5 +1,5 @@
 package appname.view.mainmenu;
-import appname.model.LoginModel;
+import appname.model.Login;
 import appname.model.Model;
 import appname.view.endScreen.EndPresenter;
 import appname.view.leaderboard.LeaderboardPresenter;
@@ -64,7 +64,7 @@ public class MenuPresenter {
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        LoginModel model1 = new LoginModel();
+        Login model1 = new Login();
         new LoginPresenter(model1, login,stage);
 
         Scene scene1 = new Scene(login);

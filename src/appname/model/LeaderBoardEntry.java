@@ -27,40 +27,6 @@ public class LeaderBoardEntry {
         this.avgMoves = new SimpleDoubleProperty(avgMoves);
         this.avgTurnDuration = new SimpleDoubleProperty(avgTurnDuration);
     }
-
-    /**
-     * @return The player's name.
-     */
-    public String getPlayerName() { return playerName.get(); }
-    /**
-     * @return Total games played.
-     */
-    public int getTotalGames() { return totalGames.get(); }
-    /**
-     * @return Total wins.
-     */
-    public int getTotalWins() { return totalWins.get(); }
-    /**
-     * @return Total losses.
-     */
-    public int getTotalLosses() { return totalLosses.get(); }
-    /**
-     * @return Win percentage.
-     */
-    public double getWinPercentage() { return winPercentage.get(); }
-    /**
-     * @return Total number of moves.
-     */
-    public int getTotalMoves() { return totalMoves.get(); }
-    /**
-     * @return Average moves per game.
-     */
-    public double getAvgMoves() { return avgMoves.get(); }
-    /**
-     * @return Average duration per turn.
-     */
-    public double getAvgTurnDuration() { return avgTurnDuration.get(); }
-
     /**
      * @return Player name property for binding.
      */
