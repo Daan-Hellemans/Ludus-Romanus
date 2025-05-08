@@ -3,6 +3,8 @@
 
 body {
     background-color: #1e1e1e;
+    margin: 0;
+    padding: 0;
 }
 
 .image {
@@ -16,145 +18,132 @@ body {
 
 .support-text {
     position: absolute;
-    top: 1050px;
-    left: 0px;
+    top: calc(1300 / 900 * 100vh);
+    left: 0;
     background-color: #1e1e1e;
     color: rgba(255, 255, 255, 0.95);
     width: 100%;
     font-family: 'Rajdhani', sans-serif;
     text-align: center;
-    font-size: 44px;
+    font-size: calc(44 / 1440 * 100vw);
     font-weight: 300;
 }
 
 .card-container {
     position: absolute;
-    top: 1200px;
+    top: calc(1450 / 900 * 100vh);
     left: 100px;
     right: 100px;
     display: flex;
-    gap: 30px;
+    gap: calc(30 / 1440 * 100vw);
     flex-wrap: wrap;
     justify-content: center;
-    padding: 20px;
+    padding: calc(20 / 1440 * 100vw);
+}
+
+.card1, .card2, .card3 {
+    background: white;
+    padding: calc(20 / 1440 * 100vw);
+    border-radius: 0px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: calc(250 / 1440 * 100vw);
+    height: calc(530 / 900 * 100vh);
+    position: relative;
+    margin-bottom: calc(30 / 1440 * 100vw);
 }
 
 .card1 {
-    background: white;
-    padding: 20px;
-    border-radius: 0px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    width: 250px;
-    height: 530px;
-    position: absolute;
-    left: 100px;
-}
-
-.card1 img{
-     position: absolute;
-     top: 20px;
-     left: 20px;
-     right: 20px;
-     width: 250px;
-     height: 250px;
- }
-
-.card1 p{
-    position: absolute;
-    font-family: 'Quicksand', sans-serif;
-    text-align: center;
-    top: 320px;
-    left: 20px;
-    right: 20px;
-}
-
-.card1 h3{
-    position: absolute;
-    font-family: 'Rajdhani', sans-serif;
-    text-align: center;
-    top: 280px;
-    left: 20px;
-    right: 20px;
+    left: 0;
 }
 
 .card2 {
-    background: white;
-    padding: 20px;
-    border-radius: 0px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    width: 250px;
-    height: 530px;
-    position: absolute;
-}
-.card2 img{
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 20px;
-    width: 250px;
-    height: 250px;
-}
-
-.card2 p{
-    position: absolute;
-    font-family: 'Quicksand', sans-serif;
-    text-align: center;
-    top: 320px;
-    left: 20px;
-    right: 20px;
-}
-
-.card2 h3{
-    position: absolute;
-    font-family: 'Rajdhani', sans-serif;
-    text-align: center;
-    top: 270px;
-    left: 20px;
-    right: 20px;
+    left: 0;
 }
 
 .card3 {
-    background: white;
-    padding: 20px;
-    border-radius: 0px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    width: 250px;
-    height: 530px;
-    position: absolute;
-    right: 100px;
+    right: 0;
 }
 
-.card3 img{
+.card1 img, .card2 img, .card3 img {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 20px;
-    width: 250px;
-    height: 250px;
+    top: calc(20 / 900 * 100vh);
+    left: calc(20 / 1440 * 100vw);
+    right: calc(20 / 1440 * 100vw);
+    width: calc(250 / 1440 * 100vw);
+    height: calc(250 / 900 * 100vh);
 }
 
-.card3 p{
+.card1 p, .card2 p, .card3 p {
     position: absolute;
     font-family: 'Quicksand', sans-serif;
     text-align: center;
-    top: 320px;
-    left: 20px;
-    right: 20px;
+    top: calc(320 / 900 * 100vh);
+    left: calc(20 / 1440 * 100vw);
+    right: calc(20 / 1440 * 100vw);
+    font-size: calc(14 / 1440 * 100vw);
 }
 
-.card3 h3{
+.card1 h3, .card2 h3, .card3 h3 {
     position: absolute;
     font-family: 'Rajdhani', sans-serif;
     text-align: center;
-    top: 280px;
-    left: 20px;
-    right: 20px;
+    top: calc(280 / 900 * 100vh);
+    left: calc(20 / 1440 * 100vw);
+    right: calc(20 / 1440 * 100vw);
+    font-size: calc(16 / 1440 * 100vw);
 }
 
 .footer {
     position: absolute;
-    top: 2000px;
+    top: calc(2200 / 900 * 100vh);
+}
+
+@media screen and (max-width: 768px) {
+    .card-container {
+        top: calc(1300 / 900 * 100vh);
+        left: 20px;
+        right: 20px;
+        gap: calc(15 / 1440 * 100vw);
+        padding: calc(10 / 1440 * 100vw);
+    }
+
+    .card1, .card2, .card3 {
+        width: 100%;
+        margin-bottom: calc(20 / 1440 * 100vw);
+    }
+
+    .card1 img, .card2 img, .card3 img {
+        width: 100%;
+        height: auto;
+    }
+
+    .support-text {
+        top: calc(1100 / 900 * 100vh);
+        font-size: calc(30 / 1440 * 100vw);
+    }
+
+    .footer {
+        top: calc(2500 / 900 * 100vh);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .card-container {
+        gap: calc(10 / 1440 * 100vw);
+    }
+
+    .card1, .card2, .card3 {
+        width: 100%;
+        height: auto;
+    }
+
+    .card1 img, .card2 img, .card3 img {
+        width: 100%;
+        height: auto;
+    }
+
+    .support-text {
+        font-size: calc(24 / 1440 * 100vw);
+    }
 }
