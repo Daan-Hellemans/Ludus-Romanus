@@ -28,6 +28,19 @@ body{
     padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
 }
 
+.card-container strong {
+    background: linear-gradient(90deg, #8b0000, #a52a2a, #b22222, #dc143c, #8b0000);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorWave 5s linear infinite;
+}
+
+@keyframes colorWave {
+    0% { background-position: 0% }
+    100% { background-position: 400% }
+}
+
 .card1 {
     background: white;
     padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
