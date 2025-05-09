@@ -29,7 +29,7 @@
     position: absolute;
     width: 100%;
     height: 2px;
-    background: linear-gradient(to right, #462523, rgb(255, 255, 255));
+    background: linear-gradient(to right, #5a1c1c, #8b2a2a); /* Darker Red Gradient */
     bottom: -5px;
     left: 0;
     transform: scaleX(0);
@@ -39,4 +39,17 @@
 
 .button-container button:hover::after {
     transform: scaleX(1);
+}
+
+.button-container button strong {
+    background: linear-gradient(90deg, #5a1c1c, #8b2a2a, #a52a2a, #dc143c, #5a1c1c);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorWave 5s linear infinite;
+}
+
+@keyframes colorWave {
+    0% { background-position: 0% }
+    100% { background-position: 400% }
 }
