@@ -183,11 +183,66 @@ summary::marker {
     color: #555;
 }
 
+details summary {
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    text-align: left;
+    font-size: calc(16 / 1440 * 100vw);
+}
+
+details summary::marker {
+    color: #555;
+}
+
+details[open] summary {
+    background: linear-gradient(90deg, #8b0000, #a52a2a, #b22222, #dc143c, #8b0000);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorWave 5s linear infinite;
+}
+
+@keyframes colorWave {
+    0% { background-position: 0% }
+    100% { background-position: 400% }
+}
+
+details {
+    margin-bottom: calc(24 / 1440 * 100vw);
+    padding: calc(12 / 1440 * 100vw);
+    border: 1px solid #ccc;
+    border-radius: calc(8 / 1440 * 100vw);
+    background-color: #f9f9f9;
+    font-size: calc(14 / 1440 * 100vw);
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    text-align: left;
+    font-size: calc(16 / 1440 * 100vw);
+}
+
+summary::marker {
+    color: #555;
+}
+
 details[open] {
     background-color: #eef2ff;
     color: #cccccc;
     font-family: 'Quicksand', sans-serif;
     text-align: left;
+}
+
+details[open] summary {
+    /* Gradient effect for expanded summary */
+    background: linear-gradient(90deg, #8b0000, #a52a2a, #b22222, #dc143c, #8b0000);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorWave 5s linear infinite;
 }
 
 p {
