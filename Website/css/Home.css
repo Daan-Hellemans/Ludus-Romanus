@@ -51,6 +51,40 @@ body {
     height: calc(530 / 900 * 100vh);
     position: relative;
     margin-bottom: calc(30 / 1440 * 100vw);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+            opacity 1.2s ease-out,
+            transform 1.2s ease-out,
+            box-shadow 0.3s ease,
+            transform 0.3s ease; /* added transform here for hover */
+}
+
+.card1.visible, .card2.visible, .card3.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card1:hover, .card2:hover, .card3:hover {
+    transform: translateY(-10px);
+    box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card1 {
+    transition-delay: 0s;
+}
+.card2 {
+    transition-delay: 0.3s;
+}
+.card3 {
+    transition-delay: 0.6s;
+}
+
+.card1 img, .card2 img, .card3 img,
+.card1 h3, .card2 h3, .card3 h3,
+.card1 p, .card2 p, .card3 p {
+    pointer-events: none;
 }
 
 .card1 {
