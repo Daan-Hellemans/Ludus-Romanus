@@ -52,14 +52,11 @@ public class DataBase {
         try (Connection conn = getConnection();
              PreparedStatement gameStmt = conn.prepareStatement(insertGameSQL);
              PreparedStatement turnStmt = conn.prepareStatement(insertTurnSQL)) {
-
             int totalDuration = durations.stream().mapToInt(Integer::intValue).sum();
-
             gameStmt.setInt(1, player_id);
             gameStmt.setInt(2, totalDuration);
             gameStmt.setBoolean(3, false);
             gameStmt.setInt(4, winner);
-
             ResultSet rs = gameStmt.executeQuery();
             if (rs.next()) {
                 gameId = rs.getInt(1);
@@ -91,15 +88,12 @@ public class DataBase {
         try (Connection conn = getConnection();
              PreparedStatement checkStmt = conn.prepareStatement(checkPlayerSQL);
              PreparedStatement insertStmt = conn.prepareStatement(insertPlayerSQL)) {
-
             checkStmt.setString(1, player_name);
             ResultSet rs = checkStmt.executeQuery();
-
             if (!rs.next()) {
                 insertStmt.setString(1, player_name);
                 insertStmt.executeUpdate();
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -116,16 +110,11 @@ public class DataBase {
 
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
-
             stmt.setString(1, player_name);
             ResultSet rs = stmt.executeQuery();
-
             if (rs.next()) {
                 playerId = rs.getInt("player_id");
-            } else {
-                System.out.println("Player not found: " + player_name);
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }

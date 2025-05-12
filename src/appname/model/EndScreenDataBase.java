@@ -36,7 +36,7 @@ public class EndScreenDataBase {
         StringBuilder gameDetails = new StringBuilder();
 
         try (
-                Connection conn = DataBase.getConnection(); // ✅ get a fresh connection
+                Connection conn = DataBase.getConnection();
                 PreparedStatement stm = conn.prepareStatement(query)
         ) {
             stm.setInt(1, game_id);

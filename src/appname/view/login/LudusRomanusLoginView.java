@@ -1,5 +1,4 @@
 package appname.view.login;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -9,6 +8,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
+/**
+ * <h3>Represents the login screen.</h3>
+ */
 public class LudusRomanusLoginView extends BorderPane {
     TextField nameField;
     Label label;

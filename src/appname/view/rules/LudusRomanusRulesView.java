@@ -1,11 +1,13 @@
 package appname.view.rules;
-
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Font;
 
+/**
+ * <h3>Displays the rules of the game.</h3>
+ */
 public class LudusRomanusRulesView extends BorderPane {
     private Button back;
     private TextArea rulesTextArea;

@@ -1,5 +1,4 @@
 package appname.view.leaderboard;
-
 import appname.model.LeaderBoardEntry;
 import appname.model.Leaderboard;
 import javafx.collections.FXCollections;
@@ -13,6 +12,9 @@ import javafx.scene.text.Font;
 
 import java.sql.SQLException;
 
+/**
+ * <h3>Display the game statistics for all the players. </h3>
+ */
 public class LudusRomanusLeaderboardView extends BorderPane {
     private TableView<LeaderBoardEntry> tableView = new TableView<>();
     private ObservableList<LeaderBoardEntry> data = FXCollections.observableArrayList();

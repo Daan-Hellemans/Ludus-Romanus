@@ -12,9 +12,7 @@ import java.util.List;
  */
 public class Game implements Rules {
     private final Board board;
-    private final int maxPlacementsPerPlayer = 5;
     private int currentPlayerIndex = 0;
-    private int[] placedCount = new int[]{0, 0};
     private boolean placementPhase = true;
     private Pos lastMovedTo = null;
     private int movesWithoutCapture = 0;
@@ -41,7 +39,6 @@ public class Game implements Rules {
                 return false;
             }
 
-            int originalPlayerIndex = currentPlayerIndex;
             currentPlayerIndex = 1;
 
             InferenceEngine engine = new InferenceEngine();
@@ -51,17 +48,6 @@ public class Game implements Rules {
 
             return true;
         }
-    /**
-     * <h3>Allows the AI to make a valid move, if possible.</h3>
-     * <h4>Uses rule-based logic and randoms to determine a legal move.</h4>
-     * @return true if the move was made, false if the move was not made.
-     */
-
-    private boolean isAiPiece(Piece piece) {
-        // AI pieces include owner 1 (AI pawn) and 3 (AI Dux)
-        // Player pieces include 2 (AI pawn) and 4 (AI Dux)
-        return piece.getOwner() == 1 || piece.getOwner() == 3;
-    }
 
     /**
      * <h3>Determine if a capture for the target at (x,y) was caused by the most recent move.</h3>
@@ -289,15 +275,10 @@ public class Game implements Rules {
     @Override
     public void processMove(Placement place) {
         currentPlayerIndex = 0;
-        // make attempt to make a move, if fails do nothing
         if (!movePiece(place.getStartPos(), place.getEndPos())) {
             return;
         }
-
-        // after a successful move perform any captures
         checkAndCapturePieces();
-
-        // set up for AI's turn next
         currentPlayerIndex = 1;
     }
     /**

@@ -1,11 +1,13 @@
 package appname.view.rules;
-
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * <h3>The RulesPresenter class acts as the intermediary between the LudusRomanusRulestView and the Model class.</h3>
+ */
 public class RulesPresenter {
     private final Model model;
     private final LudusRomanusRulesView rulesview;

@@ -1,5 +1,4 @@
 package appname.view.mainmenu;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -7,6 +6,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
+/**
+ * <h3>Represents the main screen, with buttons that lead to new game, rules, and leaderboard.</h3>
+ */
 public class LudusRomanusMainMenuView extends BorderPane {
     private Button button1, button2, button3, button4, button5;
 
@@ -20,21 +22,16 @@ public class LudusRomanusMainMenuView extends BorderPane {
         button1 = new Button("NEW GAME");
         button1.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
-        button2 = new Button("Continue");
-        button2.setStyle("-fx-font-family: '" + customFont.getName() + "';");
-
         button3 = new Button("Game Rules");
         button3.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
         button4 = new Button("Leaderboard");
         button4.setStyle("-fx-font-family: '" + customFont.getName() + "';");
 
-        button5 = new Button("END SCREEN TEST LOCATION");
-        button5.setStyle("-fx-font-family: '" + customFont.getName() + "';");
     }
 
     private void layoutNodes() {
-        VBox buttonBox = new VBox(10, button1, button2, button3, button4, button5);
+        VBox buttonBox = new VBox(10, button1, button3, button4);
         buttonBox.setAlignment(Pos.CENTER);
         buttonBox.setPadding(new Insets(20));
         setCenter(buttonBox);

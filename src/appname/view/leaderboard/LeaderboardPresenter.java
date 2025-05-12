@@ -1,5 +1,4 @@
 package appname.view.leaderboard;
-
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
@@ -7,6 +6,9 @@ import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * <h3>The LeaderboardPresenter class acts as the intermediary between the LudusRomanusleaderboardView and the Leaderboard class.</h3>
+ */
 public class LeaderboardPresenter {
 
     private final Model model;
