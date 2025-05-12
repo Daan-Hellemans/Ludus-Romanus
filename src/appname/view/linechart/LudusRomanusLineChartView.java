@@ -1,5 +1,4 @@
 package appname.view.linechart;
-
 import appname.model.DataBase;
 import javafx.geometry.Pos;
 import javafx.scene.chart.CategoryAxis;
@@ -13,6 +12,9 @@ import javafx.scene.text.Font;
 
 import java.sql.SQLException;
 
+/**
+ * <h3>Represents every turn's duration, shown at the end of the game. </h3>
+ */
 public class LudusRomanusLineChartView extends BorderPane {
     private LineChart<String, Number> lineChart;
     private static final Double[] x  = {1.0};

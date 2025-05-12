@@ -1,5 +1,4 @@
 package appname.view.login;
-
 import appname.model.DataBase;
 import appname.model.Login;
 import appname.model.Model;
@@ -12,6 +11,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
+/**
+ * <h3>The LoginPresenter class acts as the intermediary between the LudusRomanusLoginView and the Login class.</h3>
+ */
 public class LoginPresenter {
     private final Login model;
     private final LudusRomanusLoginView view;

@@ -1,5 +1,4 @@
 package appname.view.mainmenu;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -7,6 +6,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
+/**
+ * <h3>Represents the main screen, with buttons that lead to new game, rules, and leaderboard.</h3>
+ */
 public class LudusRomanusMainMenuView extends BorderPane {
     private Button button1, button2, button3, button4, button5;
 

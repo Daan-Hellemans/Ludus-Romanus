@@ -1,5 +1,4 @@
 package appname.view.endScreen;
-
 import appname.model.DataBase;
 import appname.model.EndScreenDataBase;
 import appname.model.Model;
@@ -15,6 +14,9 @@ import javafx.scene.text.Font;
 
 import java.sql.SQLException;
 
+/**
+ * <h3>Display the end game statistics: winner, average turn duration, total turns.</h3>
+ */
 public class LudusRomanusEndScreenView extends BorderPane {
     private TextArea endScreenText;
     private Button next;

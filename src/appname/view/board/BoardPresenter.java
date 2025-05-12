@@ -1,5 +1,4 @@
 package appname.view.board;
-
 import appname.model.*;
 import appname.view.endScreen.EndPresenter;
 import appname.view.endScreen.LudusRomanusEndScreenView;
@@ -14,6 +13,9 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 
+/**
+ * <h3>The BoardPresenter class acts as the intermediary between the LudusRomanusBoardView and the Board class.</h3>
+ */
 public class BoardPresenter {
     private final Model model;
     private final LudusRomanusBoardView boardView;

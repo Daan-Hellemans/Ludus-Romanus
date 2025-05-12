@@ -13,6 +13,9 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 
+/**
+ * <h3>The MenuPresenter class acts as the intermediary between the LudusRomanusMainMenuView and the Model class.</h3>
+ */
 public class MenuPresenter {
     private final Model model;
     private final LudusRomanusMainMenuView view;

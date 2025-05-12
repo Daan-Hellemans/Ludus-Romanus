@@ -1,5 +1,4 @@
 package appname.view.board;
-
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
@@ -14,6 +13,9 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+/**
+ * <h3>Responsible for rendering the board and its components.</h3>
+ */
 public class LudusRomanusBoardView extends VBox {
 
     private static final int SIZE = 8;

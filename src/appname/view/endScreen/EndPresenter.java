@@ -1,5 +1,4 @@
 package appname.view.endScreen;
-
 import appname.model.EndScreenDataBase;
 import appname.model.Model;
 import appname.view.linechart.LineChartPresenter;
@@ -9,6 +8,9 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 
+/**
+ * <h3>The EndPresenter class acts as the intermediary between the LudusRomanusEndScreenView and the EndScreenDataBase class.</h3>
+ */
 public class EndPresenter {
     private final Model model;
     private final Stage stage;

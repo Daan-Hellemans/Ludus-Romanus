@@ -1,11 +1,13 @@
 package appname.view.linechart;
-
 import appname.model.Model;
 import appname.view.mainmenu.LudusRomanusMainMenuView;
 import appname.view.mainmenu.MenuPresenter;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * <h3>The LineChartPresenter class acts as the intermediary between the LudusRomanusLineChartView and the LineChart class.</h3>
+ */
 public class LineChartPresenter {
     private LudusRomanusLineChartView view;
     private Model model;
