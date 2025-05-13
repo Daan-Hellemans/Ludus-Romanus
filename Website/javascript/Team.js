@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // --- Carousel logic ---
     const carousel = document.querySelector('.carousel');
     const nextBtn = document.getElementById('next');
     const prevBtn = document.getElementById('prev');
@@ -12,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
         carousel.scrollBy({left: -600, behavior: 'smooth'});
     });
 
-    // --- Dropdown & Submenu logic ---
     const dropdownToggle = document.querySelector('.dropdown-toggle');
     const dropdownMenu = document.querySelector('.dropdown-menu');
 
@@ -30,19 +28,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const submenu = trigger.nextElementSibling;
 
-            // Close all other submenus
             document.querySelectorAll('.submenu').forEach(sm => {
                 if (sm !== submenu) sm.style.display = 'none';
             });
 
-            // Toggle this one
             if (submenu) {
                 submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
             }
         });
     });
 
-    // --- Close all menus on outside click ---
     document.addEventListener('click', () => {
         dropdownMenu.classList.remove('show');
         document.querySelectorAll('.submenu').forEach(sm => {

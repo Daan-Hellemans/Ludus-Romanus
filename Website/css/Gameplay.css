@@ -13,19 +13,19 @@ body{
     top: 0;
     left: 0;
     width: 100%;
-    height: calc(450 / 900 * 100vh); /* Dynamic height based on viewport height */
+    height: calc(450 / 900 * 100vh);
 }
 
 .card-container {
     position: absolute;
-    top: calc(600 / 900 * 100vh); /* Dynamic top value */
+    top: calc(600 / 900 * 100vh);
     right: 0;
     left: 0;
     display: flex;
-    gap: calc(30 / 1440 * 100vw); /* Dynamic gap value */
+    gap: calc(30 / 1440 * 100vw);
     flex-wrap: wrap;
     justify-content: center;
-    padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
+    padding: calc(20 / 1440 * 100vw);
 }
 
 .card-container strong {
@@ -43,13 +43,13 @@ body{
 
 .card1 {
     background: white;
-    padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
+    padding: calc(20 / 1440 * 100vw);
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    width: calc(1200 / 1440 * 100vw); /* Dynamic width */
-    height: calc(200 / 900 * 100vh); /* Dynamic height */
+    width: calc(1200 / 1440 * 100vw);
+    height: calc(200 / 900 * 100vh);
     position: absolute;
-    top: calc(40 / 900 * 100vh); /* Adjusted to move it lower */
+    top: calc(40 / 900 * 100vh);
     right: 0;
     border-radius: calc(30 / 1440 * 100vw) calc(0 / 1440 * 100vw) calc(0 / 1440 * 100vw) calc(30 / 1440 * 100vw);
 }
@@ -58,9 +58,9 @@ body{
     position: absolute;
     font-family: 'Rajdhani', sans-serif;
     text-align: center;
-    top: calc(-70 / 900 * 100vh); /* Dynamic top value */
-    left: calc(20 / 1440 * 100vw); /* Dynamic left value */
-    font-size: calc(150 / 1440 * 100vw); /* Dynamic font size */
+    top: calc(-70 / 900 * 100vh);
+    left: calc(20 / 1440 * 100vw);
+    font-size: calc(150 / 1440 * 100vw);
 }
 
 .demo1 {
@@ -74,35 +74,35 @@ body{
 .demo1 img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Or "cover" or "fill" depending on your goal */
+    object-fit: contain;
 }
 
 .card1 p{
     position: absolute;
     font-family: 'Quicksand', sans-serif;
-    font-size: calc(20 / 1440 * 100vw); /* Dynamic font size */
+    font-size: calc(20 / 1440 * 100vw);
     text-align: right;
-    top: calc(25 / 900 * 100vh); /* Dynamic top value */
-    left: calc(550 / 1440 * 100vw); /* Dynamic left value */
-    right: calc(400 / 1440 * 100vw); /* Dynamic right value */
+    top: calc(25 / 900 * 100vh);
+    left: calc(550 / 1440 * 100vw);
+    right: calc(400 / 1440 * 100vw);
 }
 
 .card1 img{
     position: absolute;
-    top: calc(80 / 900 * 100vh); /* Dynamic top value */
+    top: calc(80 / 900 * 100vh);
     left: 0;
-    width: calc(500 / 1440 * 100vw); /* Dynamic width */
+    width: calc(500 / 1440 * 100vw);
 }
 
 .card2 {
     background: white;
-    padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
+    padding: calc(20 / 1440 * 100vw);
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    width: calc(1200 / 1440 * 100vw); /* Dynamic width */
-    height: calc(200 / 900 * 100vh); /* Dynamic height */
+    width: calc(1200 / 1440 * 100vw);
+    height: calc(200 / 900 * 100vh);
     position: absolute;
-    top: calc(470 / 900 * 100vh); /* Adjusted to move it lower */
+    top: calc(470 / 900 * 100vh);
     left: 0;
     border-radius: calc(0 / 1440 * 100vw) calc(30 / 1440 * 100vw) calc(30 / 1440 * 100vw) calc(0 / 1440 * 100vw);
 }
@@ -110,11 +110,11 @@ body{
 .card2 p{
     position: absolute;
     font-family: 'Quicksand', sans-serif;
-    font-size: calc(20 / 1440 * 100vw); /* Dynamic font size */
+    font-size: calc(20 / 1440 * 100vw);
     text-align: left;
-    top: calc(15 / 900 * 100vh); /* Dynamic top value */
-    right: calc(550 / 1440 * 100vw); /* Dynamic right value */
-    left: calc(400 / 1440 * 100vw); /* Dynamic left value */
+    top: calc(15 / 900 * 100vh);
+    right: calc(550 / 1440 * 100vw);
+    left: calc(400 / 1440 * 100vw);
 }
 
 .demo2 {
@@ -128,24 +128,24 @@ body{
 .demo2 img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Or "cover" or "fill" depending on your goal */
+    object-fit: contain;
 }
 .card2 img{
     position: absolute;
-    top: calc(80 / 900 * 100vh); /* Dynamic top value */
-    right: calc(-1 / 1440 * 100vw); /* Dynamic right value */
-    width: calc(500 / 1440 * 100vw); /* Dynamic width */
+    top: calc(80 / 900 * 100vh);
+    right: calc(-1 / 1440 * 100vw);
+    width: calc(500 / 1440 * 100vw);
 }
 
 .card3 {
     background: white;
-    padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
+    padding: calc(20 / 1440 * 100vw);
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    width: calc(1200 / 1440 * 100vw); /* Dynamic width */
-    height: calc(200 / 900 * 100vh); /* Dynamic height */
+    width: calc(1200 / 1440 * 100vw);
+    height: calc(200 / 900 * 100vh);
     position: absolute;
-    top: calc(860 / 900 * 100vh); /* Adjusted to move it lower */
+    top: calc(860 / 900 * 100vh);
     right: 0;
     border-radius: calc(30 / 1440 * 100vw) calc(0 / 1440 * 100vw) calc(0 / 1440 * 100vw) calc(30 / 1440 * 100vw);
 }
@@ -153,11 +153,11 @@ body{
 .card3 p{
     position: absolute;
     font-family: 'Quicksand', sans-serif;
-    font-size: calc(20 / 1440 * 100vw); /* Dynamic font size */
+    font-size: calc(20 / 1440 * 100vw);
     text-align: right;
-    top: calc(15 / 900 * 100vh); /* Dynamic top value */
-    left: calc(550 / 1440 * 100vw); /* Dynamic left value */
-    right: calc(400 / 1440 * 100vw); /* Dynamic right value */
+    top: calc(15 / 900 * 100vh);
+    left: calc(550 / 1440 * 100vw);
+    right: calc(400 / 1440 * 100vw);
 }
 
 .demo3 {
@@ -171,44 +171,44 @@ body{
 .demo3 img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Or "cover" or "fill" depending on your goal */
+    object-fit: contain;
 }
 
 .card3 img{
     position: absolute;
-    top: calc(80 / 900 * 100vh); /* Dynamic top value */
+    top: calc(80 / 900 * 100vh);
     left: 0;
-    width: calc(500 / 1440 * 100vw); /* Dynamic width */
+    width: calc(500 / 1440 * 100vw);
 }
 
 .card4 {
     background: white;
-    padding: calc(20 / 1440 * 100vw); /* Dynamic padding */
+    padding: calc(20 / 1440 * 100vw);
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    width: calc(1000 / 1440 * 100vw); /* Dynamic width */
-    height: calc(650 / 900 * 100vh); /* Dynamic height */
+    width: calc(1000 / 1440 * 100vw);
+    height: calc(650 / 900 * 100vh);
     position: absolute;
-    top: calc(1300 / 900 * 100vh); /* Adjusted to move it lower */
+    top: calc(1300 / 900 * 100vh);
     border-radius: calc(30 / 1440 * 100vw) calc(30 / 1440 * 100vw) calc(30 / 1440 * 100vw) calc(30 / 1440 * 100vw);
 }
 
 .card4 img{
     position: absolute;
-    top: calc(40 / 900 * 100vh); /* Dynamic top value */
-    left: calc(260 / 1440 * 100vw); /* Dynamic left value */
-    width: calc(500 / 1440 * 100vw); /* Dynamic width */
+    top: calc(40 / 900 * 100vh);
+    left: calc(260 / 1440 * 100vw);
+    width: calc(500 / 1440 * 100vw);
 }
 
 .card4 video{
     position: absolute;
-    top: calc(140 / 900 * 100vh); /* Dynamic top value */
-    right: calc(80 / 1440 * 100vw); /* Dynamic right value */
-    left: calc(100 / 1440 * 100vw); /* Dynamic left value */
-    width: calc(830 / 1440 * 100vw); /* Dynamic width */
+    top: calc(140 / 900 * 100vh);
+    right: calc(80 / 1440 * 100vw);
+    left: calc(100 / 1440 * 100vw);
+    width: calc(830 / 1440 * 100vw);
 }
 
 .footer {
     position: absolute;
-    top: calc(2700 / 900 * 100vh); /* Adjusted to be dynamic */
+    top: calc(2700 / 900 * 100vh);
 }
