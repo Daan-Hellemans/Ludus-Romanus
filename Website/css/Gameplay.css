@@ -63,10 +63,18 @@ body{
     font-size: calc(150 / 1440 * 100vw); /* Dynamic font size */
 }
 
-.card1 video{
+.demo1 {
     position: absolute;
-    top: calc(32 / 900 * 100vh); /* Dynamic top value */
-    right: calc(32 / 1440 * 100vw); /* Dynamic right value */
+    top: calc(-70 / 900 * 100vh);
+    right: calc(250 / 1440 * 100vw);
+    width: calc(220 / 900 * 100vh);
+    height: calc(220 / 900 * 100vh);
+}
+
+.demo1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Or "cover" or "fill" depending on your goal */
 }
 
 .card1 p{
@@ -109,12 +117,19 @@ body{
     left: calc(400 / 1440 * 100vw); /* Dynamic left value */
 }
 
-.card2 video{
+.demo2 {
     position: absolute;
-    top: calc(32 / 900 * 100vh); /* Dynamic top value */
-    left: calc(32 / 1440 * 100vw); /* Dynamic left value */
+    top: calc(-70 / 900 * 100vh);
+    right: calc(800 / 1440 * 100vw);
+    width: calc(220 / 900 * 100vh);
+    height: calc(220 / 900 * 100vh);
 }
 
+.demo2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Or "cover" or "fill" depending on your goal */
+}
 .card2 img{
     position: absolute;
     top: calc(80 / 900 * 100vh); /* Dynamic top value */
@@ -145,10 +160,18 @@ body{
     right: calc(400 / 1440 * 100vw); /* Dynamic right value */
 }
 
-.card3 video{
+.demo3 {
     position: absolute;
-    top: calc(32 / 900 * 100vh); /* Dynamic top value */
-    right: calc(32 / 1440 * 100vw); /* Dynamic right value */
+    top: calc(-70 / 900 * 100vh);
+    right: calc(250 / 1440 * 100vw);
+    width: calc(220 / 900 * 100vh);
+    height: calc(220 / 900 * 100vh);
+}
+
+.demo3 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Or "cover" or "fill" depending on your goal */
 }
 
 .card3 img{
@@ -179,10 +202,10 @@ body{
 
 .card4 video{
     position: absolute;
-    top: calc(160 / 900 * 100vh); /* Dynamic top value */
+    top: calc(140 / 900 * 100vh); /* Dynamic top value */
     right: calc(80 / 1440 * 100vw); /* Dynamic right value */
-    left: calc(80 / 1440 * 100vw); /* Dynamic left value */
-    width: calc(870 / 1440 * 100vw); /* Dynamic width */
+    left: calc(100 / 1440 * 100vw); /* Dynamic left value */
+    width: calc(830 / 1440 * 100vw); /* Dynamic width */
 }
 
 .footer {
