@@ -48,7 +48,7 @@ public class Leaderboard {
                 double avgTurnDuration = totalTurns > 0 ? (double) totalDuration / totalTurns : 0;
 
                 avgMoves = Math.round(avgMoves * 100.0) / 100.0;
-                avgTurnDuration = Math.round(avgTurnDuration * 100.0) / 100.0;
+                avgTurnDuration = Math.round(avgTurnDuration * 100.0);
 
                 leaderboardData.add(new LeaderBoardEntry(playerName, totalGamesPlayed, totalWins,
                         totalLosses, totalMoves, avgMoves, avgTurnDuration));
