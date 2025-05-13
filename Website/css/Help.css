@@ -237,7 +237,6 @@ details[open] {
 }
 
 details[open] summary {
-    /* Gradient effect for expanded summary */
     background: linear-gradient(90deg, #8b0000, #a52a2a, #b22222, #dc143c, #8b0000);
     background-size: 400%;
     -webkit-background-clip: text;

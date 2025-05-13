@@ -20,9 +20,9 @@ body {
     position: relative;
     top: 80px;
     left: 50%;
-    transform: translateX(-50%); /* Centering the container */
-    width: 90%; /* Make sure it's not too wide */
-    max-width: 1200px; /* Max width to prevent overflow */
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
     padding: 30px;
     background-color: #fff;
     border-radius: 8px;
@@ -37,7 +37,7 @@ body {
     line-height: 1.5;
     margin-bottom: 20px;
     color: #555;
-    border-left: 3px solid #8c1e27; /* Subtle accent color */
+    border-left: 3px solid #8c1e27;
     padding-left: 10px;
 }
 
