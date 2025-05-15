@@ -15,8 +15,9 @@ public class RuleStartCapturePieceAI extends Rule {
     /**
      * <h3>Executes the rule's action to make the AI attempt to start capturing an opponent's piece. The method will iterate through the board, check if the AI can move adjacent to an opponent's piece, and make a move to that space if possible.</h3>
      * <h4>It looks for all opponent's pieces and tries to move to an adjacent empty space. For each valid move, the AI will attempt to clear a path and execute the move. If successful, the AI will execute the move and check if any pieces are surrounded.</h4>
+     *
      * @param factsHandler The facts handler that holds all game facts
-     * @param board The game board representing the current state of the game
+     * @param board        The game board representing the current state of the game
      * @return true if the AI successfully made a move to capture a piece, otherwise false.
      */
     @Override
@@ -35,13 +36,36 @@ public class RuleStartCapturePieceAI extends Rule {
                         int adjY = y + dy[dir];
 
                         if (board.isInBounds(adjX, adjY) && board.getBoard()[adjX][adjY] == null) {
+
+                            boolean surrounded = false;
+
+                            if (board.isInBounds(adjX - 1, adjY) && board.isInBounds(adjX + 1, adjY)) {
+                                Piece left = board.getBoard()[adjX - 1][adjY];
+                                Piece right = board.getBoard()[adjX + 1][adjY];
+                                if (left != null && right != null && left.getOwner() == 0 && right.getOwner() == 0) {
+                                    surrounded = true;
+                                }
+                            }
+
+                            if (board.isInBounds(adjX, adjY - 1) && board.isInBounds(adjX, adjY + 1)) {
+                                Piece up = board.getBoard()[adjX][adjY - 1];
+                                Piece down = board.getBoard()[adjX][adjY + 1];
+                                if (up != null && down != null && (up.getOwner() == 0 || up.getOwner() == 2)&& (down.getOwner() == 0 || down.getOwner() == 2)) {
+                                    surrounded = true;
+                                }
+                            }
+
+                            if (surrounded) {
+                                continue;
+                            }
+
                             for (int i = 0; i < 8; i++) {
                                 for (int j = 0; j < 8; j++) {
                                     Piece aiPiece = board.getBoard()[i][j];
 
                                     if (aiPiece != null && aiPiece.getOwner() == 1) {
                                         if (board.isPathClear(i, j, adjX, adjY)) {
-                                            validMoves.add(new Move(new Placement( new Pos(i, j), new Pos(adjX, adjY)),0));
+                                            validMoves.add(new Move(new Placement(new Pos(i, j), new Pos(adjX, adjY)), 0));
                                         }
                                     }
                                 }
@@ -61,7 +85,6 @@ public class RuleStartCapturePieceAI extends Rule {
 
             board.movePiece(startPos, endPos);
             board.isAnyPieceSurrounded(board.getBoard());
-
 
             return true;
         }
