@@ -64,7 +64,7 @@ public class LudusRomanusLineChartView extends BorderPane {
                     if (value < lowerBound || value > upperBound) {
                         newValue.setStyle("-fx-bar-fill: rgba(166,166,166,0.79);");
                     } else {
-                        newValue.setStyle("-fx-bar-fill: #8c1e27;");
+                        newValue.setStyle("-fx-bar-fill: #e65f0c;");
                     }
                 }
             });
