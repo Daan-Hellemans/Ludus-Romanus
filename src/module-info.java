@@ -6,4 +6,5 @@ open module Appname {
     requires java.desktop;
     requires java.sql;
     requires javafx.swt;
+
 }
