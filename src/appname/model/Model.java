@@ -6,7 +6,7 @@ public class Model {
     private final GameSession gameSession;
     private final GameController gameController;
     private String playername;
-    private static final int boardX = 12;
+    private static final int boardX = 8;
     private static final int boardY = 8;
 
     public Model(String playername) {
