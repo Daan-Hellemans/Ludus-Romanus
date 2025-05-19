@@ -1,6 +1,7 @@
 package appname.model.rulebasedsystem.rules;
 
 import appname.model.*;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 import java.util.ArrayList;
@@ -60,5 +61,9 @@ public class RuleStartCapturePieceAI extends Rule {
         board.movePiece(chosen.getStartPos(), chosen.getEndPos());
         board.isAnyPieceSurrounded(board.getBoard());
         return true;
+    }
+    @Override
+    public boolean conditionRule(FactsHandler factsHandler) {
+        return factsHandler.getFacts().contains(FactValues.STARTCAPTUREPIECEAI);
     }
 }

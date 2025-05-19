@@ -1,6 +1,7 @@
 package appname.model.rulebasedsystem.rules;
 
 import appname.model.*;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 import java.util.Random;
@@ -73,4 +74,11 @@ public class RuleCapturePieceAI extends Rule {
         // nothing found – fallback
         return new RuleRandomMove().actionRule(factsHandler, board);
     }
+
+    @Override
+    public boolean conditionRule(FactsHandler factsHandler) {
+        return factsHandler.getFacts().contains(FactValues.CAPTUREPIECEAI);
+    }
+
+
 }

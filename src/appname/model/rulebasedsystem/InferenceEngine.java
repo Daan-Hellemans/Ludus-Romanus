@@ -12,7 +12,11 @@ import appname.model.rulebasedsystem.rules.*;
 public class InferenceEngine {
     private boolean ruleFired;
     private FactsHandler currentFacts = new FactsHandler();
-    private RulesHandler currentRules;
+    private RulesHandler currentRules = new RulesHandler();
+
+    public InferenceEngine() {
+        this.currentRules = currentRules;
+    }
 
     /**
      * <h3>Applies the rules to the board based on the current facts. This method iterates through the available rules, checking each one for conditions and firing the corresponding action if applicable. If no rule is fired, a random move is triggered.</h3>
@@ -60,42 +64,31 @@ public class InferenceEngine {
 
         if(board.endMoveAIPossible()){
             currentFacts.addFact(FactValues.ENDMOVEAI);
-            RuleEndMoveAI endMoveAI = new RuleEndMoveAI();
-            endMoveAI.actionRule(currentFacts,board);
             return;
 
         }
         if(board.endMovePlayerPossible()){
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
-
-            RuleEndMovePlayer ruleEndMovePlayer = new RuleEndMovePlayer();
-            ruleEndMovePlayer.actionRule(currentFacts,board);
             return;
 
         }
         if(board.capturePieceAIPossible()){
             currentFacts.addFact(FactValues.CAPTUREPIECEAI);
-            RuleCapturePieceAI ruleCapturePieceAI = new RuleCapturePieceAI();
-            ruleCapturePieceAI.actionRule(currentFacts,board);
             return;
 
         }
         if(board.capturePiecePlayerPossible()){
             currentFacts.addFact(FactValues.CAPTUREPIECEPLAYER);
-            RuleCapturePiecePlayer ruleCapturePiecePlayer = new RuleCapturePiecePlayer();
-            ruleCapturePiecePlayer.actionRule(currentFacts,board);
+
             return;
         }
         if(board.startCaptureAIPossible()){
             currentFacts.addFact(FactValues.STARTCAPTUREPIECEAI);
-            RuleStartCapturePieceAI ruleStartCapturePieceAI = new RuleStartCapturePieceAI();
-            ruleStartCapturePieceAI.actionRule(currentFacts,board);
+
             return;
         }
         if(board.noSignificantMoveAIPossible()){
             currentFacts.addFact(FactValues.RANDOMMOVE);
-            RuleRandomMove ruleRandomMove = new RuleRandomMove();
-            ruleRandomMove.actionRule(currentFacts,board);
             return;
         }
 

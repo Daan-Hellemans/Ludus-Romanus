@@ -1,6 +1,7 @@
 package appname.model.rulebasedsystem.rules;
 
 import appname.model.*;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 import java.util.ArrayList;
@@ -48,5 +49,9 @@ public class RuleRandomMove extends Rule {
         Move pick = all.get(new Random().nextInt(all.size()));
         board.movePiece(pick.getStartPos(), pick.getEndPos());
         return true;
+    }
+    @Override
+    public boolean conditionRule(FactsHandler factsHandler) {
+        return factsHandler.getFacts().contains(FactValues.RANDOMMOVE);
     }
 }

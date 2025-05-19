@@ -1,6 +1,7 @@
 package appname.model.rulebasedsystem.rules;
 
 import appname.model.*;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 /**
@@ -39,5 +40,9 @@ public class RuleEndMovePlayer extends Rule {
             }
         }
         return false;
+    }
+    @Override
+    public boolean conditionRule(FactsHandler factsHandler) {
+        return factsHandler.getFacts().contains(FactValues.ENDMOVEPLAYER);
     }
 }

@@ -1,6 +1,7 @@
 package appname.model.rulebasedsystem.rules;
 
 import appname.model.*;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 import java.util.ArrayList;
@@ -71,5 +72,9 @@ public class RuleCapturePiecePlayer extends Rule {
             if(player!=null&&player.getOwner()==0&&b.getPiece(bx,by)==null) return true;
         }
         return false;
+    }
+    @Override
+    public boolean conditionRule(FactsHandler factsHandler) {
+        return factsHandler.getFacts().contains(FactValues.CAPTUREPIECEPLAYER);
     }
 }
