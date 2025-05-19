@@ -39,6 +39,8 @@ public class Game implements Rules {
 
         InferenceEngine engine = new InferenceEngine();
         engine.determineFacts(board);
+        engine.applyRules(board);
+
 
         board.exportBoardToCSV("resources/output/board.csv");
 

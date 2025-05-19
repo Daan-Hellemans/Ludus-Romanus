@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RulesHandler {
-    List<Rule> rules;
+    List<Rule> rules = new ArrayList<>();
 
     /**
      * <h4>Order of the rules:</h4>
@@ -38,12 +38,12 @@ public class RulesHandler {
 
     /**
      * <h3>Check if a condition is met to trigger a specific rule.</h3>
-     * @param value The value that determines the rule condition
+     * @param index The value that determines the rule condition
      * @param facts The facts handler for the current game state
      * @return boolean indicating if the rule condition is met.
      */
-    public boolean checkConditionRule(int value, FactsHandler facts) {
-        return true;
+    public boolean checkConditionRule(int index, FactsHandler facts) {
+        return rules.get(index).conditionRule(facts);
     }
 
     /**
@@ -62,6 +62,7 @@ public class RulesHandler {
      * @return true if an action was performed, false otherwise.
      */
     public boolean fireActionRule(int value, FactsHandler facts, Board board) {
-        return true;
+        return rules.get(value).actionRule(facts, board);
     }
+
 }

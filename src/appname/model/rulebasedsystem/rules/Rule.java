@@ -40,4 +40,5 @@ public abstract class Rule {
      * @return {@code true} if the rule has executed a move
      */
     public abstract boolean actionRule(FactsHandler factsHandler, Board board);
+    public abstract boolean conditionRule(FactsHandler factsHandler);
 }

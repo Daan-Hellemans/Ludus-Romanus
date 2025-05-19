@@ -1,6 +1,7 @@
 package appname.model.rulebasedsystem.rules;
 
 import appname.model.Board;
+import appname.model.rulebasedsystem.facts.FactValues;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 /**
@@ -18,5 +19,9 @@ public class RuleEndMoveAI extends Rule {
     public boolean actionRule(FactsHandler factsHandler, Board board) {
         if (!board.endMoveAIPossible()) return false;
         return new RuleCapturePieceAI().actionRule(factsHandler, board);
+    }
+    @Override
+    public boolean conditionRule(FactsHandler factsHandler) {
+        return factsHandler.getFacts().contains(FactValues.ENDMOVEAI);
     }
 }
