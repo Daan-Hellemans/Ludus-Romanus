@@ -73,14 +73,15 @@ public class LoginPresenter {
     }
 
     private void switchToBoard(String playerName) {
-        LudusRomanusBoardView boardView = new LudusRomanusBoardView();
+        Model model = new Model(playerName);
+
+        BoardPresenter boardPresenter = new BoardPresenter(model, stage);
+        LudusRomanusBoardView boardView = boardPresenter.getBoardView();
         boardView.setStyle("-fx-background-image: url('/board.JPEG');" +
                 "-fx-background-size: 100% 100%;" +
                 "-fx-background-position: center center;" +
                 "-fx-background-repeat: no-repeat;");
 
-        Model model = new Model(playerName);
-        new BoardPresenter(model, boardView, stage);
         Scene scene = new Scene(boardView);
         scene.getStylesheets().add("Design/Style.css");
 
@@ -91,6 +92,8 @@ public class LoginPresenter {
         stage.setTitle("LUDUS ROMANUS BOARD");
         stage.show();
     }
+
+
 
     private void updateView() {
     }

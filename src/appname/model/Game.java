@@ -2,11 +2,6 @@ package appname.model;
 
 import appname.model.rulebasedsystem.InferenceEngine;
 
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 /**
  * <h3>Manages the core logic of the entire game.</h3>
  */
@@ -27,27 +22,29 @@ public class Game implements Rules {
     public Game(Board board) {
         this.board = board;
         this.placementPhase = false;
-        board.initializeDefaultPieces();
+        board.initialiseBoard();
     }
     /**
      * <h3>Allows the AI to make a valid move, if possible.</h3>
      * <h4>Uses rule-based logic and randoms to determine a legal move.</h4>
      * @return true if the move was made, false if the move was not made.
      */
+
     public boolean aiMakeMove() {
-            if (placementPhase) {
-                return false;
-            }
-
-            currentPlayerIndex = 1;
-
-            InferenceEngine engine = new InferenceEngine();
-            engine.determineFacts(board);
-
-            currentPlayerIndex = 0;
-
-            return true;
+        if (placementPhase) {
+            return false;
         }
+
+        currentPlayerIndex = 1;
+
+        InferenceEngine engine = new InferenceEngine();
+        engine.determineFacts(board);
+
+        board.exportBoardToCSV("resources/output/board.csv");
+
+        currentPlayerIndex = 0;
+        return true;
+    }
 
     /**
      * <h3>Determine if a capture for the target at (x,y) was caused by the most recent move.</h3>
@@ -77,54 +74,67 @@ public class Game implements Rules {
     /**
      * <h3>Checks and captures all enemy pieces according to the rules.</h3>
      */
-    public void checkAndCapturePieces() {
-        boolean captureOccurred = false;
 
-        for (int x = 0; x < board.getSize(); x++) {
-            for (int y = 0; y < board.getSize(); y++) {
+    public void checkAndCapturePieces() {
+        boolean capture = false;
+
+        int len = board.getBoardLength();
+        int hei = board.getBoardHeight();
+
+        for (int x = 0; x < len; x++) {                //  ← correct order
+            for (int y = 0; y < hei; y++) {
                 Piece target = board.getPiece(x, y);
                 if (target == null) continue;
 
                 int owner = target.getOwner();
                 if (!isOpponent(owner)) continue;
 
+                /* ---------- special case: Dux ---------- */
                 if (target.isDux()) {
-                    boolean up = !board.isInBounds(x, y - 1) || isFriendlyTo(currentPlayerIndex, board.getPiece(x, y - 1));
-                    boolean down = !board.isInBounds(x, y + 1) || isFriendlyTo(currentPlayerIndex, board.getPiece(x, y + 1));
-                    boolean left = !board.isInBounds(x - 1, y) || isFriendlyTo(currentPlayerIndex, board.getPiece(x - 1, y));
+                    boolean up    = !board.isInBounds(x, y - 1) || isFriendlyTo(currentPlayerIndex, board.getPiece(x, y - 1));
+                    boolean down  = !board.isInBounds(x, y + 1) || isFriendlyTo(currentPlayerIndex, board.getPiece(x, y + 1));
+                    boolean left  = !board.isInBounds(x - 1, y) || isFriendlyTo(currentPlayerIndex, board.getPiece(x - 1, y));
                     boolean right = !board.isInBounds(x + 1, y) || isFriendlyTo(currentPlayerIndex, board.getPiece(x + 1, y));
 
                     if (up && down && left && right) {
                         board.removePiece(x, y);
-                        captureOccurred = true;
-
-                        winner = (currentPlayerIndex == 0) ? "You" : "AI";
-                        gameOver = true;
-                        return;
+                        capture = true;
+                        winner     = (currentPlayerIndex == 0) ? "You" : "AI";
+                        gameOver   = true;
+                        break;
                     }
                     continue;
                 }
 
-                boolean horizontalCapture = isCaptureLine(x, y, -1, 0, 1, 0, currentPlayerIndex)
-                        && captureCausedByMove(x, y, -1, 0, 1, 0);
-                boolean verticalCapture = isCaptureLine(x, y, 0, -1, 0, 1, currentPlayerIndex)
+                /* ---------- ordinary pawn capture ---------- */
+                boolean horiz = isCaptureLine(x, y, -1,  0, +1, 0, currentPlayerIndex)
+                        && captureCausedByMove(x, y, -1, 0, +1, 0);
+                boolean vert  = isCaptureLine(x, y,  0, -1,  0, 1, currentPlayerIndex)
                         && captureCausedByMove(x, y, 0, -1, 0, 1);
 
-                if (horizontalCapture || verticalCapture) {
+                if (horiz || vert) {
                     board.removePiece(x, y);
-                    captureOccurred = true;
+                    capture = true;
                 }
             }
         }
 
-        // after scanning the whole board update movesWithoutCapture
-        if (captureOccurred) {
-            movesWithoutCapture = 0;
-        } else {
-            movesWithoutCapture++;
-        }
+        board.exportBoardToCSV("resources/output/board.csv");
 
-        // check for game over state
+        movesWithoutCapture = capture ? 0 : movesWithoutCapture + 1;
+        checkGameState();
+    }
+
+
+
+    /**
+     * <h3>Checks if the game is in a winning or end state.</h3>
+     * @return true always for now.
+     */
+    @Override
+    public boolean checkGameState() {
+        if (gameOver) return true; // already over, no need to continue
+
         int playerCount = countPiecesForOwner(0);
         int aiCount = countPiecesForOwner(1);
 
@@ -140,12 +150,13 @@ public class Game implements Rules {
             } else if (aiCount > playerCount) {
                 winner = "AI";
             } else {
-                winner = "You";
+                winner = "Draw";
             }
             gameOver = true;
         }
-    }
 
+        return gameOver;
+    }
 
 
     /**
@@ -247,8 +258,8 @@ public class Game implements Rules {
     public int countPiecesForOwner(int owner) {
 
         int count = 0;
-        for (int x = 0; x < board.getSize(); x++) {
-            for (int y = 0; y < board.getSize(); y++) {
+        for (int x = 0; x < board.getBoardLength(); x++) {
+            for (int y = 0; y < board.getBoardHeight(); y++) {
                 Piece piece = board.getBoard()[x][y];
                 if (piece != null && piece.getOwner() == owner) {
                     count++;
@@ -259,21 +270,14 @@ public class Game implements Rules {
     }
 
 
-    /**
-     * <h3>Checks if the game is in a winning or end state.</h3>
-     * @return true always for now.
-     */
-    @Override
-    public boolean checkGameState() {
-        // Implement later
-        return true;
-    }
+
+
     /**
      * <h3>Applies a player move and updates the game state.</h3>
      * @param place The move to apply
      */
     @Override
-    public void processMove(Placement place) {
+    public void makeMove(Placement place) {
         currentPlayerIndex = 0;
         if (!movePiece(place.getStartPos(), place.getEndPos())) {
             return;

@@ -7,18 +7,21 @@ import java.io.IOException;
 import java.io.File;
 
 /**
- * <h3>Represents the 8x8 game board.</h3>
+ * <h3>Represents the game board with configurable size.</h3>
  */
 public class Board {
-    private final int SIZE = 8;
+    private int boardHeight;
+    private int boardLength;
     private Piece[][] board;
     private boolean isAnyPieceSurrounded = false;
     private boolean isDuxSurrounded = false;
     private InferenceEngine inferenceEngine;
     private int testVar;
 
-    public Board() {
-        board = new Piece[SIZE][SIZE];
+    public Board(int boardHeight, int boardLength) {
+        this.boardHeight = boardHeight;
+        this.boardLength = boardLength;
+        this.board = new Piece[boardLength][boardHeight];
     }
 
     /**
@@ -30,7 +33,6 @@ public class Board {
     public boolean isCellEmpty(int x, int y) {
         return board[x][y] == null;
     }
-
 
     /**
      * <h3>Moves a piece from one position to another, updating its position and exporting the board state.</h3>
@@ -54,24 +56,25 @@ public class Board {
     /**
      * <h3>Sets up the board with default pieces for both players.</h3>
      */
-    public void initializeDefaultPieces() {
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
+    public void initialiseBoard() {
+        for (int x = 0; x < boardLength; x++) {
+            for (int y = 0; y < boardHeight; y++) {
                 board[x][y] = null;
             }
         }
         for (int y = 0; y < 1; y++) {
-            for (int x = 0; x < SIZE; x++) {
-                board[x][y] = new Piece(x, y, 1);
+            for (int x = 0; x < boardLength; x++) {
+                board[x][0] = new Piece(x, 0, 1);
             }
         }
-        for (int y = SIZE - 1; y < SIZE; y++) {
-            for (int x = 0; x < SIZE; x++) {
-                board[x][y] = new Piece(x, y, 0);
+        for (int y = boardHeight - 1; y < boardHeight; y++) {
+            for (int x = 0; x < boardLength; x++) {
+                board[x][boardHeight - 1] = new Piece(x, boardHeight - 1, 0);
             }
         }
-        board[4][1] = new Piece(4, 1, 3);
-        board[3][6] = new Piece(3, 6, 2);
+        board[boardLength / 2][1] = new Piece(boardLength / 2, 1, 3);
+        board[boardLength / 2 - 1][boardHeight - 2] = new Piece(boardLength / 2 - 1, boardHeight - 2, 2);
+
         exportBoardToCSV("resources/output/board.csv");
     }
 
@@ -82,15 +85,26 @@ public class Board {
      * @return The piece at the given position, or null if empty.
      */
     public Piece getPiece(int x, int y) {
+        if (!isInBounds(x, y)) {
+            return null;
+        }
         return board[x][y];
     }
 
     /**
-     * <h3>Returns the size of the board.</h3>
-     * @return The size of the board.
+     * <h3>Returns the board height.</h3>
+     * @return The height of the board.
      */
-    public int getSize() {
-        return SIZE;
+    public int getBoardHeight() {
+        return boardHeight;
+    }
+
+    /**
+     * <h3>Returns the board length.</h3>
+     * @return The length of the board.
+     */
+    public int getBoardLength() {
+        return boardLength;
     }
 
     /**
@@ -100,7 +114,7 @@ public class Board {
      * @return true if the coordinates are valid, false if they are out of bounds.
      */
     public boolean isInBounds(int x, int y) {
-        return x >= 0 && x < SIZE && y >= 0 && y < SIZE;
+        return x >= 0 && x < boardLength && y >= 0 && y < boardHeight;
     }
 
     /**
@@ -116,29 +130,32 @@ public class Board {
             }
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
-                for (int y = 0; y < SIZE; y++) {
-                    for (int x = 0; x < SIZE; x++) {
+                for (int x = 0; x < boardLength; x++) {
+                    writer.write("X" + x);
+                    if (x < boardLength - 1) {
+                        writer.write(",");
+                    }
+                }
+                writer.newLine();
+
+                for (int y = 0; y < boardHeight; y++) {
+                    for (int x = 0; x < boardLength; x++) {
                         Piece piece = board[x][y];
                         if (piece == null) {
                             writer.write("0");
                         } else {
                             if (piece.isDux()) {
-                                if (piece.getOwner() == 2) {
-                                    writer.write("3");
-                                } else if (piece.getOwner() == 3) {
-                                    writer.write("4");
-                                }
+                                writer.write(piece.getOwner() == 2 ? "3" : "4");
                             } else {
                                 writer.write(piece.getOwner() == 0 ? "1" : "2");
                             }
                         }
-                        if (x < SIZE - 1) {
+                        if (x < boardLength - 1) {
                             writer.write(",");
                         }
                     }
                     writer.newLine();
                 }
-                writer.newLine();
             }
         } catch (IOException e) {
             System.err.println("Failed to export board: " + e.getMessage());
@@ -153,6 +170,7 @@ public class Board {
     public void removePiece(int x, int y) {
         board[x][y] = null;
     }
+
 
     /**
      * <h3>Checks if any piece on the board is completely surrounded by enemy pieces or the board's edges.</h3>
@@ -236,8 +254,8 @@ public class Board {
     public boolean capturePieceAIPossible() {
         int[] dx = {-1, 1, 0, 0};
         int[] dy = {0, 0, -1, 1};
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < boardLength; x++) {
+            for (int y = 0; y < boardHeight; y++) {
                 Piece playerPiece = board[x][y];
                 if (playerPiece != null && playerPiece.getOwner() == 0 && !playerPiece.isDux()) {
                     for (int dir = 0; dir < 4; dir++) {
@@ -258,8 +276,8 @@ public class Board {
                                         if (board[currentX][currentY] != null) {
                                             break;
                                         }
-                                        for (int i = 0; i < SIZE; i++) {
-                                            for (int j = 0; j < SIZE; j++) {
+                                        for (int i = 0; i < boardLength; i++) {
+                                            for (int j = 0; j < boardHeight; j++) {
                                                 Piece potentialMover = board[i][j];
                                                 if (potentialMover != null && potentialMover.getOwner() == 1) {
                                                     if (isPathClear(i, j, currentX, currentY)) {
@@ -314,8 +332,8 @@ public class Board {
     public boolean capturePiecePlayerPossible() {
         int[] directionX = {-1, 1, 0, 0};
         int[] directionY = {0, 0, -1, 1};
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < boardLength; x++) {
+            for (int y = 0; y < boardHeight; y++) {
                 Piece aiPiece = board[x][y];
                 if (aiPiece != null && aiPiece.getOwner() == 1 && !aiPiece.isDux()) {
                     for (int direction = 0; direction < 4; direction++) {
@@ -327,8 +345,8 @@ public class Board {
                             Piece adjacent = board[adjecentX][adjecentY];
                             if (adjacent != null && adjacent.getOwner() == 0) {
                                 if (isInBounds(oppositeX, oppositeY) && board[oppositeX][oppositeY] == null) {
-                                    for (int i = 0; i < SIZE; i++) {
-                                        for (int j = 0; j < SIZE; j++) {
+                                    for (int i = 0; i < boardLength; i++) {
+                                        for (int j = 0; j < boardHeight; j++) {
                                             Piece potentialMover = board[i][j];
                                             if (potentialMover != null && potentialMover.getOwner() == 0) {
                                                 if (isPathClear(i, j, oppositeX, oppositeY)) {
@@ -354,8 +372,8 @@ public class Board {
      */
     public boolean endMoveAIPossible() {
         int remainingPlayerPieces = 0;
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < boardLength; x++) {
+            for (int y = 0; y < boardHeight; y++) {
                 Piece p = board[x][y];
                 if (p != null && p.getOwner() == 0 && !p.isDux()) {
                     remainingPlayerPieces++;
@@ -371,8 +389,8 @@ public class Board {
      */
     public boolean endMovePlayerPossible() {
         int remainingAIPieces = 0;
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < boardLength; x++) {
+            for (int y = 0; y < boardHeight; y++) {
                 Piece p = board[x][y];
                 if (p != null && p.getOwner() == 1 && !p.isDux()) {
                     remainingAIPieces++;
@@ -392,16 +410,16 @@ public class Board {
     public boolean startCaptureAIPossible() {
         int[] dx = {-1, 1, 0, 0};
         int[] dy = {0, 0, -1, 1};
-        for (int x = 0; x < SIZE; x++) {
-            for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < boardLength; x++) {
+            for (int y = 0; y < boardHeight; y++) {
                 Piece playerPiece = board[x][y];
                 if (playerPiece != null && playerPiece.getOwner() == 0) {
                     for (int dir = 0; dir < 4; dir++) {
                         int adjX = x + dx[dir];
                         int adjY = y + dy[dir];
                         if (isInBounds(adjX, adjY) && board[adjX][adjY] == null) {
-                            for (int i = 0; i < SIZE; i++) {
-                                for (int j = 0; j < SIZE; j++) {
+                            for (int i = 0; i < boardLength; i++) {
+                                for (int j = 0; j < boardHeight; j++) {
                                     Piece aiPiece = board[i][j];
                                     if (aiPiece != null && aiPiece.getOwner() == 1) {
                                         if (isPathClear(i, j, adjX, adjY)) {
@@ -445,15 +463,20 @@ public class Board {
      * @return A copy of the current board.
      */
     public Piece[][] copyBoard() {
-        Piece[][] newBoard = new Piece[8][8];
-        for (int i = 0; i < 8; i++) {
-            System.arraycopy(board[i], 0, newBoard[i], 0, 8);
+        int len = boardLength;
+        int hei = boardHeight;
+        Piece[][] clone = new Piece[len][hei];
+        for (int x = 0; x < len; x++) {
+            System.arraycopy(board[x], 0, clone[x], 0, hei);
         }
-        return newBoard;
+        return clone;
     }
+
+
 
     public void setBoard(Piece[][] newBoard) {
         this.board = newBoard;
     }
+
 
 }

@@ -6,14 +6,16 @@ public class Model {
     private final GameSession gameSession;
     private final GameController gameController;
     private String playername;
+    private static final int boardX = 12;
+    private static final int boardY = 8;
 
     public Model(String playername) {
-        this.gameSession = new GameSession(new Game(new Board()));
+        this.gameSession = new GameSession(new Game(new Board(boardX, boardY)));
         this.gameController = new GameController(gameSession);
         this.playername = playername;
     }
     public Model() {
-        this.gameSession = new GameSession(new Game(new Board()));
+        this.gameSession = new GameSession(new Game(new Board(boardX, boardY)));
         this.gameController = new GameController(gameSession);
     }
 
@@ -35,5 +37,13 @@ public class Model {
 
     public String getPlayername() {
         return playername;
+    }
+
+    public static int getBoardX() {
+        return boardX;
+    }
+
+    public static int getBoardY() {
+        return boardY;
     }
 }
