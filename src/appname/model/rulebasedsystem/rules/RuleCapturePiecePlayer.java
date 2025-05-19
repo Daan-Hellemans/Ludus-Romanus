@@ -1,8 +1,6 @@
 package appname.model.rulebasedsystem.rules;
-import appname.model.Board;
-import appname.model.Move;
-import appname.model.Piece;
-import appname.model.Pos;
+
+import appname.model.*;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
 import java.util.ArrayList;
@@ -10,99 +8,68 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * <h3>A rule that allows the AI to react defensively when one of its pieces is in danger of being captured.</h3>
- * <h4>This rule scans the board to find AI pieces (owner 1) that are threatened by an opponent's potential capture move. If a piece is in danger, the rule evaluates all possible legal moves for that piece to find a "safe" position where it is no longer under immediate threat. If multiple safe positions are found, one is chosen at random.</h4>
+ * <h3>RuleCapturePiecePlayer &ndash; escape from imminent capture.</h3>
+ *
+ * <h4>
+ *     Detects AI pawns flanked on one side by a player pawn with an empty
+ *     square on the opposite side (classic capture pattern).
+ *     Attempts to move that AI pawn to a safe square where it will no longer
+ *     be flanked.
+ * </h4>
  */
 public class RuleCapturePiecePlayer extends Rule {
 
-    /**
-     * <h3>Executes the defensive rule for the AI player.</h3>
-     * <h4>The method identifies AI-controlled pieces that are in danger of being captured. For each endangered piece, it looks for legal moves to escape danger. A move is considered safe if the destination position does not leave the piece immediately threatened again. If a safe move is found, the piece is moved, and the game board is updated accordingly.</h4>
-     * @param factsHandler The handler for current fact states
-     * @param board The current game board state.
-     * @return true if a defensive move was made, false otherwise.
-     */
     @Override
     public boolean actionRule(FactsHandler factsHandler, Board board) {
-        int[] dx = {-1, 1, 0, 0};
-        int[] dy = {0, 0, -1, 1};
-        Random random = new Random();
 
-        for (int x = 0; x < 8; x++) {
-            for (int y = 0; y < 8; y++) {
-                Piece aiPiece = board.getBoard()[x][y];
+        int len = board.getBoardLength();
+        int hei = board.getBoardHeight();
+        List<Move> safe = new ArrayList<>();
 
-                if (aiPiece != null && aiPiece.getOwner() == 1) {
-                    boolean inDanger = false;
-                    for (int dir = 0; dir < 4; dir++) {
-                        int adjX = x + dx[dir];
-                        int adjY = y + dy[dir];
+        for (int x = 0; x < len; x++) {
+            for (int y = 0; y < hei; y++) {
+                Piece ai = board.getPiece(x, y);
+                if (ai == null || ai.getOwner() != 1) continue;
+                if (!inDanger(board, x, y)) continue;
 
-                        if (board.isInBounds(adjX, adjY)) {
-                            Piece adjPiece = board.getBoard()[adjX][adjY];
+                // explore all empty squares
+                for (int tx = 0; tx < len; tx++) {
+                    for (int ty = 0; ty < hei; ty++) {
+                        if (board.getPiece(tx, ty) != null) continue;
+                        if (!board.isPathClear(x, y, tx, ty)) continue;
+                        if (stillInDanger(board, x, y, tx, ty)) continue;
 
-                            if (adjPiece != null && adjPiece.getOwner() == 0) {
-                                int oppX = x - dx[dir];
-                                int oppY = y - dy[dir];
-
-                                if (board.isInBounds(oppX, oppY) && board.getBoard()[oppX][oppY] == null) {
-                                    inDanger = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    if (inDanger) {
-                        List<Pos> safeMoves = new ArrayList<>();
-
-                        for (int i = 0; i < 8; i++) {
-                            for (int j = 0; j < 8; j++) {
-                                if (board.getBoard()[i][j] == null && board.isPathClear(x, y, i, j)) {
-                                    Piece[][] backup = board.copyBoard();
-                                    board.movePiece(new Pos(x, y), new Pos(i, j));
-
-                                    boolean stillInDanger = false;
-                                    for (int dir = 0; dir < 4; dir++) {
-                                        int adjX = i + dx[dir];
-                                        int adjY = j + dy[dir];
-
-                                        if (board.isInBounds(adjX, adjY)) {
-                                            Piece adjPiece = board.getBoard()[adjX][adjY];
-
-                                            if (adjPiece != null && adjPiece.getOwner() == 0) {
-                                                int oppX = i - dx[dir];
-                                                int oppY = j - dy[dir];
-
-                                                if (board.isInBounds(oppX, oppY) && board.getBoard()[oppX][oppY] == null) {
-                                                    stillInDanger = true;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                    }
-
-                                    board.setBoard(backup);
-
-                                    if (!stillInDanger) {
-                                        safeMoves.add(new Pos(i, j));
-                                    }
-                                }
-                            }
-                        }
-
-                        if (!safeMoves.isEmpty()) {
-                            Pos chosenMove = safeMoves.get(random.nextInt(safeMoves.size()));
-                            board.movePiece(new Pos(x, y), chosenMove);
-                            board.isAnyPieceSurrounded(board.getBoard());
-
-                            return true;
-                        }
+                        safe.add(new Move(
+                                new Placement(new Pos(x, y), new Pos(tx, ty)), 0));
                     }
                 }
             }
         }
+        if (safe.isEmpty()) return false;
 
+        Move m = safe.get(new Random().nextInt(safe.size()));
+        board.movePiece(m.getStartPos(), m.getEndPos());
+        board.isAnyPieceSurrounded(board.getBoard());
+        return true;
+    }
+
+    // helpers
+    private boolean stillInDanger(Board b, int sx, int sy, int tx, int ty) {
+        Piece[][] backup = b.copyBoard();
+        b.movePiece(new Pos(sx, sy), new Pos(tx, ty));
+        boolean danger = inDanger(b, tx, ty);
+        b.setBoard(backup);
+        return danger;
+    }
+    private boolean inDanger(Board b, int x, int y) {
+        final int[] dx={0,1,0,-1}, dy={-1,0,1,0};
+        for (int d=0; d<4; d++) {
+            int nx=x+dx[d], ny=y+dy[d],
+                    bx=x-dx[d], by=y-dy[d];
+            if(!b.isInBounds(nx,ny)||!b.isInBounds(bx,by)) continue;
+            Piece player=b.getPiece(nx,ny);
+            if(player!=null&&player.getOwner()==0&&b.getPiece(bx,by)==null) return true;
+        }
         return false;
     }
 }

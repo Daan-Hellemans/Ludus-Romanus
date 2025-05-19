@@ -58,7 +58,7 @@ body {
             opacity 1.2s ease-out,
             transform 1.2s ease-out,
             box-shadow 0.3s ease,
-            transform 0.3s ease; /* added transform here for hover */
+            transform 0.3s ease;
 }
 
 .card1.visible, .card2.visible, .card3.visible {

@@ -13,6 +13,8 @@ import java.util.List;
 public class GameSession {
     private final Game game;
     private List<Integer> durationList = Collections.synchronizedList(new ArrayList<>());
+    private List<Move> moves = new ArrayList<>();
+
 
     /**
      * <h3>Constructs a new GameSession with the specified game instance.</h3>
@@ -37,9 +39,14 @@ public class GameSession {
      */
     public void saveMove(Placement placement, int duration) {
         durationList.add(duration);
-            Move move = new Move(placement, duration);
+        Move move = new Move(placement, duration);
+        moves.add(move);
     }
     public List<Integer> getDurationList() {
         return durationList;
+    }
+
+    public List<Move> getMoves() {
+        return moves;
     }
 }

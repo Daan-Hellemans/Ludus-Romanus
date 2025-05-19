@@ -1,4 +1,5 @@
 package appname.model.rulebasedsystem.rules;
+
 import appname.model.*;
 import appname.model.rulebasedsystem.facts.FactsHandler;
 
@@ -7,65 +8,57 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * <h3>This rule governs the AI's behavior when it attempts to capture an opponent's piece. The AI checks for adjacent empty spaces to an opponent's piece and attempts to move towards them if possible. The rule ensures that the AI can only move its pieces into valid spaces where the path is clear and the destination is unoccupied.</h3>
- * <h4>The action is executed by iterating over the board, finding the opponent's pieces, and checking for possible valid moves. If a valid move is found, a random move is selected and executed.</h4>
+ * <h3>RuleStartCapturePieceAI &ndash; set-up a future capture.</h3>
+ *
+ * <h4>
+ *     Finds an empty square directly orthogonal to a player pawn and slides an
+ *     AI pawn next to it, preparing a custodian trap for the following turn.
+ * </h4>
  */
 public class RuleStartCapturePieceAI extends Rule {
 
-    /**
-     * <h3>Executes the rule's action to make the AI attempt to start capturing an opponent's piece. The method will iterate through the board, check if the AI can move adjacent to an opponent's piece, and make a move to that space if possible.</h3>
-     * <h4>It looks for all opponent's pieces and tries to move to an adjacent empty space. For each valid move, the AI will attempt to clear a path and execute the move. If successful, the AI will execute the move and check if any pieces are surrounded.</h4>
-     * @param factsHandler The facts handler that holds all game facts
-     * @param board The game board representing the current state of the game
-     * @return true if the AI successfully made a move to capture a piece, otherwise false.
-     */
     @Override
     public boolean actionRule(FactsHandler factsHandler, Board board) {
-        int[] dx = {-1, 1, 0, 0};
-        int[] dy = {0, 0, -1, 1};
-        List<Move> validMoves = new ArrayList<>();
 
-        for (int x = 0; x < 8; x++) {
-            for (int y = 0; y < 8; y++) {
-                Piece opponentPiece = board.getBoard()[x][y];
+        final int[] dx = { 0,  1, 0, -1};
+        final int[] dy = {-1,  0, 1,  0};
 
-                if (opponentPiece != null && opponentPiece.getOwner() == 0) {
-                    for (int dir = 0; dir < 4; dir++) {
-                        int adjX = x + dx[dir];
-                        int adjY = y + dy[dir];
+        int len = board.getBoardLength();
+        int hei = board.getBoardHeight();
+        List<Move> moves = new ArrayList<>();
 
-                        if (board.isInBounds(adjX, adjY) && board.getBoard()[adjX][adjY] == null) {
-                            for (int i = 0; i < 8; i++) {
-                                for (int j = 0; j < 8; j++) {
-                                    Piece aiPiece = board.getBoard()[i][j];
+        for (int x = 0; x < len; x++) {
+            for (int y = 0; y < hei; y++) {
 
-                                    if (aiPiece != null && aiPiece.getOwner() == 1) {
-                                        if (board.isPathClear(i, j, adjX, adjY)) {
-                                            validMoves.add(new Move(new Placement( new Pos(i, j), new Pos(adjX, adjY)),0));
-                                        }
-                                    }
-                                }
+                Piece enemy = board.getPiece(x, y);
+                if (enemy == null || enemy.getOwner() != 0) continue;
+
+                for (int dir = 0; dir < 4; dir++) {
+                    int adjX = x + dx[dir];
+                    int adjY = y + dy[dir];
+                    if (!board.isInBounds(adjX, adjY)) continue;
+                    if (board.getPiece(adjX, adjY) != null) continue;
+
+                    // path-find every AI pawn to that empty square
+                    for (int i = 0; i < len; i++) {
+                        for (int j = 0; j < hei; j++) {
+                            Piece ai = board.getPiece(i, j);
+                            if (ai == null || ai.getOwner() != 1) continue;
+
+                            if (board.isPathClear(i, j, adjX, adjY)) {
+                                moves.add(new Move(
+                                        new Placement(new Pos(i, j), new Pos(adjX, adjY)), 0));
                             }
                         }
                     }
                 }
             }
         }
+        if (moves.isEmpty()) return false;
 
-        if (!validMoves.isEmpty()) {
-            Random random = new Random();
-            Move chosenMove = validMoves.get(random.nextInt(validMoves.size()));
-
-            Pos startPos = chosenMove.getStartPos();
-            Pos endPos = chosenMove.getEndPos();
-
-            board.movePiece(startPos, endPos);
-            board.isAnyPieceSurrounded(board.getBoard());
-
-
-            return true;
-        }
-
-        return false;
+        Move chosen = moves.get(new Random().nextInt(moves.size()));
+        board.movePiece(chosen.getStartPos(), chosen.getEndPos());
+        board.isAnyPieceSurrounded(board.getBoard());
+        return true;
     }
 }
