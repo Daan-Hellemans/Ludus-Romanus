@@ -19,7 +19,7 @@ public interface Rules {
      * <h3>Processes the specified move, applying any necessary changes to the game state.</h3>
      * @param placement The placement
      */
-    void processMove(Placement placement);
+    void makeMove(Placement placement);
     /**
      * <h3>Determines whether the game has ended.</h3>
      * @return true if the game is over, false if its ongoing.

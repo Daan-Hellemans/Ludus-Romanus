@@ -22,9 +22,13 @@ public class GameController {
      * @param duration  the duration taken to make the move
      */
     public void makeMove(Placement placement, int duration) {
-        gameSession.getGame().processMove(placement);
+        gameSession.getGame().makeMove(placement);
 
         gameSession.saveMove(placement, duration);
+    }
+
+    public void play() {
+        // no use
     }
 
     /**

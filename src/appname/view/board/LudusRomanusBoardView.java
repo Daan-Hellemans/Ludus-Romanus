@@ -1,9 +1,7 @@
 package appname.view.board;
+
 import appname.model.Model;
-import appname.view.mainmenu.LudusRomanusMainMenuView;
-import appname.view.mainmenu.MenuPresenter;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -11,77 +9,70 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
-import javafx.stage.Stage;
 
-/**
- * <h3>Responsible for rendering the board and its components.</h3>
- */
 public class LudusRomanusBoardView extends VBox {
 
-    private static final int SIZE = 8;
-    private static final int TILE_SIZE = 50;
-    private static final StackPane[][] grid = new StackPane[SIZE][SIZE];
-    private Button dummyButton;
+    private final int boardLen;    // X  (columns)
+    private final int boardHei;    // Y  (rows)
+    private final StackPane[][] grid;
+    private final Button mainMenuBtn;
 
-    public LudusRomanusBoardView() {
-        initialiseNodes();
-        layoutNodes();
-    }
+    public LudusRomanusBoardView(Model model) {
+        this.boardLen = model.getGameSession().getGame().getBoard().getBoardLength();
+        this.boardHei = model.getGameSession().getGame().getBoard().getBoardHeight();
+        this.grid     = new StackPane[boardLen][boardHei];
 
-    private void initialiseNodes() {
-        Font customFont = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
+        Font font = Font.loadFont(getClass().getResourceAsStream("/Frostbite Boss Fight.otf"), 14);
+        Image tile = new Image(getClass().getResource("/tile.jpg").toExternalForm());
 
-        Image image = new Image(getClass().getResource("/tile.jpg").toExternalForm());
+        mainMenuBtn = new Button("Main Menu");
+        mainMenuBtn.setStyle("-fx-font-family:'" + font.getName() + "';");
 
-        dummyButton = new Button("Main Menu");
-        dummyButton.setStyle("-fx-font-family: '" + customFont.getName() + "';");
+        GridPane gp = new GridPane();
+        gp.setAlignment(Pos.CENTER);
 
-        GridPane gridPane = new GridPane();
-        gridPane.setAlignment(Pos.CENTER);
-        for (int row = 0; row < SIZE; row++) {
-            for (int col = 0; col < SIZE; col++) {
-                StackPane square = new StackPane();
-                square.setPrefSize(TILE_SIZE, TILE_SIZE);
-                square.setAlignment(Pos.CENTER);
+        // after some modifications had to correct orientation: y first (rows) then x axis (cols)
+        for (int row = 0; row < boardHei; row++) {
+            for (int col = 0; col < boardLen; col++) {
+                StackPane cell = new StackPane();
+                cell.setPrefSize(50, 50);
+                cell.setAlignment(Pos.CENTER);
 
-                Rectangle background = new Rectangle(TILE_SIZE, TILE_SIZE);
-                background.setFill(Color.TRANSPARENT);
+                ImageView iv = new ImageView(tile);
+                iv.setFitWidth(50);
+                iv.setFitHeight(50);
+                iv.setPreserveRatio(true);
 
-                ImageView imageView = new ImageView(image);
-                imageView.setFitWidth(TILE_SIZE);
-                imageView.setFitHeight(TILE_SIZE);
-                imageView.setPreserveRatio(true);
+                Rectangle bg = new Rectangle(50, 50);
+                bg.setFill(Color.TRANSPARENT);
 
-                square.getChildren().addAll(imageView, background);
-                grid[row][col] = square;
-                gridPane.add(square, col, row);
+                cell.getChildren().addAll(iv, bg);
+                grid[col][row] = cell;
+                gp.add(cell, col, row);
             }
         }
-
-        gridPane.setGridLinesVisible(true);
+        gp.setGridLinesVisible(true);
 
         Region spacer = new Region();
         spacer.setPrefWidth(150);
-        HBox hbox = new HBox(10);
+        HBox hbox = new HBox(10, gp, spacer, mainMenuBtn);
         hbox.setAlignment(Pos.CENTER);
-        hbox.getChildren().addAll(gridPane, spacer, dummyButton);
 
-        this.getChildren().add(hbox);
-        this.setAlignment(Pos.CENTER);
+        getChildren().add(hbox);
+        setAlignment(Pos.CENTER);
     }
 
-    private void layoutNodes() {
-    }
 
-    Button getButton() {
-        return dummyButton;
-    }
-
-    public static StackPane[][] getGrid() {
+    public StackPane[][] getGrid(){
         return grid;
     }
-
-    public int getSize() {
-        return SIZE;
+    public int getBoardLength(){
+        return boardLen;
+    }
+    public int getBoardHeight(){
+        return boardHei;
+    }
+    Button getButton(){
+        return mainMenuBtn;
     }
 }
